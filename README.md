@@ -1,6 +1,6 @@
 # KYC Desk
 
-A merchant onboarding (KYB) and transaction-monitoring review desk for payments compliance teams. French by default, with an English switch.
+A merchant onboarding (KYB) and transaction-monitoring review desk for payments compliance teams. English by default, with a full French switch.
 
 **Training and portfolio simulator: synthetic data only.** It does not connect to real sanctions, PEP, news or company registries, does not receive real transactions, and never files anything with Tracfin or any other financial intelligence unit.
 
@@ -35,6 +35,8 @@ A public read-only demo runs on a fictional payments firm, Northwind Payments. I
 ## Stack
 
 Built with [Lovable](https://lovable.dev): TanStack Start, TypeScript, Tailwind CSS, shadcn/ui, Lovable Cloud (Postgres with row-level security, auth, storage) and Lovable AI. Installable as a PWA.
+
+**Data residency:** the database, auth and file storage run in the EU (Ireland region).
 
 ## Status
 
