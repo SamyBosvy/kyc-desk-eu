@@ -41,3 +41,7 @@ use the editor.
 - Keep invite delivery optional: persist the invitation before sending through Resend, and return a manual setup link on missing sender credentials or delivery failure.
 - Keep entity TIN checks structural and jurisdiction-scoped; never label a format pass as tax authority verification.
 - Use dedicated desk modules for evidence, ownership, tax, lifecycle and exports; keep server writes in actions.functions.ts and tests outside routes.
+- Format every date with the desk time zone (Europe/Dublin, src/lib/clock.ts) so server and client render the same text; the public demo uses the frozen DEMO_NOW, private desks use the real clock.
+- Alert explanations are computed from the alert's linked transactions and stored facts (src/lib/alert-explain.ts); never hard-code example figures.
+- Timelines hide automatic row-change audit events with no actor (src/lib/audit-labels.ts); the audit table itself stays append-only and complete.
+- Keep the VitePWA outDir at "dist/client": that is where Lovable's build writes client assets (a local build writes .output/public, so the PWA step fails locally only).

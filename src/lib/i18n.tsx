@@ -12,4 +12,4 @@ export function I18nProvider({children}:{children:ReactNode}){
 }
 export const useI18n=()=>useContext(Context);
 export const currency=(n:number,lang:string)=>new Intl.NumberFormat(lang==='fr'?'fr-FR':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
-export const dateLabel=(d:string,lang:string)=>new Intl.DateTimeFormat(lang==='fr'?'fr-FR':'en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(d));
+export const dateLabel=(d:string,lang:string)=>new Intl.DateTimeFormat(lang==='fr'?'fr-FR':'en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Europe/Dublin'}).format(new Date(d));
