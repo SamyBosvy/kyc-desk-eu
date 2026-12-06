@@ -35,3 +35,11 @@
 .risk-total strong{font-variant-numeric:tabular-nums;font-size:18px}
 .override-note{background:#fffbeb;border-left:3px solid #d97706;padding:8px 10px}
 .sla.done{color:var(--muted-foreground, #64748b)}
+
+/* Alert transaction chart */
+.alert-chart-svg{margin:0}
+.alert-chart-svg svg{width:100%;height:auto;display:block;color:var(--foreground, #0F172A)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12px;color:var(--muted-foreground, #64748b)}
+.chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.chart-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.chart-legend i.dash{height:0;border-top:2px dashed #DC2626;border-radius:0}
