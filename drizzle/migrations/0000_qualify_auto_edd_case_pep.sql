@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION public.auto_edd_case()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$ DECLARE s public.workspace_settings; pep boolean; high_country boolean; complex boolean; BEGIN IF TG_OP='UPDATE' AND OLD.status IN ('approved','conditions','rejected') THEN RETURN NEW; END IF; SELECT * INTO s FROM public.workspace_settings WHERE workspace_id=NEW.workspace_id; SELECT EXISTS(SELECT 1 FROM public.persons AS p WHERE merchant_id=NEW.id AND p.pep<>'none') INTO pep; high_country=NEW.country=ANY(s.high_risk_countries); complex=coalesce((NEW.facts->>'complex_structure')::boolean,false); NEW.edd_required=NEW.edd_required OR pep OR high_country OR complex OR NEW.mcc=ANY(s.high_risk_mcc) OR NOT coalesce((NEW.facts->>'source_of_funds')::boolean,false) OR NEW.expected_volume>coalesce((s.sector_norms->>NEW.sector)::numeric,100000)*s.volume_edd_multiple; IF pep OR high_country OR (complex AND NOT coalesce((NEW.facts->>'edd_complete')::boolean,false)) THEN NEW.risk='high'; END IF; RETURN NEW; END; $function$;
