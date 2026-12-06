@@ -11,7 +11,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
-  vite: { plugins: [VitePWA({ outDir: "dist/client", strategies: "generateSW", filename: "sw.js", injectRegister: null, registerType: "autoUpdate", manifest: false, devOptions: { enabled: false }, workbox: { navigateFallback: null, globPatterns: ["**/*.{js,css,png,svg,woff2}"], runtimeCaching: [] } })] },
+  vite: { plugins: [VitePWA({ outDir: ".output/public", strategies: "generateSW", filename: "sw.js", injectRegister: null, registerType: "autoUpdate", manifest: false, devOptions: { enabled: false }, workbox: { navigateFallback: null, globPatterns: ["**/*.{js,css,png,svg,woff2}"], runtimeCaching: [] } })] },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
