@@ -45,3 +45,4 @@ use the editor.
 - Alert explanations are computed from the alert's linked transactions and stored facts (src/lib/alert-explain.ts); never hard-code example figures.
 - Timelines hide automatic row-change audit events with no actor (src/lib/audit-labels.ts); the audit table itself stays append-only and complete.
 - Keep the VitePWA outDir at "dist/client": that is where Lovable's build writes client assets (a local build writes .output/public, so the PWA step fails locally only).
+- Sidebar counts come from the desk data, never hard-coded numbers; decided cases show no SLA and no decision, AI or save buttons.
