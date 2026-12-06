@@ -46,3 +46,4 @@ use the editor.
 - Timelines hide automatic row-change audit events with no actor (src/lib/audit-labels.ts); the audit table itself stays append-only and complete.
 - Keep the VitePWA outDir at "dist/client": that is where Lovable's build writes client assets (a local build writes .output/public, so the PWA step fails locally only).
 - Sidebar counts come from the desk data, never hard-coded numbers; decided cases show no SLA and no decision, AI or save buttons.
+- French copy is French as used in France for LCB-FT: commerçant (not marchand), vigilance renforcée, bénéficiaire effectif, PPE nationale, indices d’américanité, NIF, impayé, responsable LCB-FT; no anglicisms (escalader, diligence renforcée).
