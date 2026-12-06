@@ -22,7 +22,8 @@ async function readCase(client:ReturnType<typeof publicClient>,id:string){
  const [documents,persons,links,hits,risk,memo]=await Promise.all([client.from('documents').select('*').eq('merchant_id',id),client.from('persons').select('*').eq('merchant_id',id),client.from('ownership_links').select('*').eq('merchant_id',id),client.from('screening_hits').select('*').eq('merchant_id',id),client.from('risk_assessments').select('*').eq('merchant_id',id),client.from('memos').select('*').eq('merchant_id',id)]);
  const [audit,alerts,decisions]=await Promise.all([client.from('audit_events').select('*').eq('merchant_id',id).order('created_at',{ascending:false}).limit(100),client.from('alerts').select('*').eq('merchant_id',id),client.from('decisions').select('*').eq('merchant_id',id)]);
  for(const response of [documents,persons,links,hits,risk,memo,audit,alerts,decisions])if(response.error)throw new Error(response.error.message);
- return {merchant,documents:documents.data??[],persons:persons.data??[],links:links.data??[],hits:hits.data??[],risk:risk.data??[],memo:memo.data??[],audit:audit.data??[],alerts:alerts.data??[],decisions:decisions.data??[]};
+ const {data:settings}=await client.from('workspace_settings').select('*').eq('workspace_id',merchant.workspace_id).maybeSingle();
+ return {merchant,settings:settings??null,documents:documents.data??[],persons:persons.data??[],links:links.data??[],hits:hits.data??[],risk:risk.data??[],memo:memo.data??[],audit:audit.data??[],alerts:alerts.data??[],decisions:decisions.data??[]};
 }
 export const getDemoCase=createServerFn({method:'GET'}).inputValidator(idSchema).handler(({data})=>readCase(publicClient(),data.id));
 export const getPrivateCase=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(idSchema).handler(({context,data})=>readCase(context.supabase,data.id));

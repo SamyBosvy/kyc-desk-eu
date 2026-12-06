@@ -47,3 +47,4 @@ use the editor.
 - Keep the VitePWA outDir at "dist/client": that is where Lovable's build writes client assets (a local build writes .output/public, so the PWA step fails locally only).
 - Sidebar counts come from the desk data, never hard-coded numbers; decided cases show no SLA and no decision, AI or save buttons.
 - French copy is French as used in France for LCB-FT: commerçant (not marchand), vigilance renforcée, bénéficiaire effectif, PPE nationale, indices d’américanité, NIF, impayé, responsable LCB-FT; no anglicisms (escalader, diligence renforcée).
+- Case tabs explain their verdicts from src/lib/case-insights.ts: UBO paths with the multiplication, complex-structure reasons, EDD triggers with reasons, US indicia with values, TIN format check (format only), weighted risk score and forced-High rules. Settings (threshold, weights, lists) come from workspace_settings.

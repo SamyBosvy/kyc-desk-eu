@@ -23,3 +23,15 @@
 .export-select{background:var(--card);border:1px solid var(--border);padding:7px 12px;border-radius:5px;font-size:11px;color:var(--foreground)}@media(max-width:600px){.export-select{min-height:48px}.page-heading>.flex-actions{max-width:180px;justify-content:flex-end}}
 .audit-json{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;max-height:300px;overflow:auto;padding:14px;background:var(--background);border:1px solid var(--border);border-radius:5px}.timeline-event details{margin-top:12px;font-size:10px;color:var(--muted-foreground)}
 .dynamic-tree{overflow-x:auto;display:block;padding:30px}.tree-branch{display:flex;flex-direction:column;align-items:center}.tree-parents{display:flex;gap:30px;align-items:flex-end;justify-content:center}.tree-parent{display:flex;flex-direction:column;align-items:center}.dynamic-tree .tree-node{cursor:pointer;min-width:215px;max-width:280px;color:var(--foreground)}.dynamic-tree .tree-node>svg{margin-inline:auto}.checkbox-row{display:flex!important;align-items:center;gap:9px}.checkbox-row input{width:18px;min-height:18px;height:18px}
+
+/* Case insight blocks (UBO calculation, reasons, risk total) */
+.reason-list{margin:8px 0 0;padding-left:18px;list-style:disc}
+.reason-list li{margin:2px 0}
+.ubo-calc{border-top:1px solid var(--border, #e2e8f0);padding:10px 0}
+.ubo-calc:first-of-type{border-top:0}
+.ubo-calc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.ubo-calc .mono{font-size:13px;line-height:1.6;word-break:break-word}
+.risk-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border, #e2e8f0)}
+.risk-total strong{font-variant-numeric:tabular-nums;font-size:18px}
+.override-note{background:#fffbeb;border-left:3px solid #d97706;padding:8px 10px}
+.sla.done{color:var(--muted-foreground, #64748b)}
