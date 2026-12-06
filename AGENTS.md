@@ -1,0 +1,43 @@
+<!-- LOVABLE:BEGIN -->
+> [!IMPORTANT]
+> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
+> published git history — force pushing, or rebasing/amending/squashing commits
+> that are already pushed — as it rewrites history on Lovable's side and the
+> user will likely lose their project history.
+>
+> Commits you push to the connected branch sync back to Lovable and show up in
+> the editor, so keep the branch in a working state.
+
+## What Lovable manages
+
+Rules outside this block are the project's own. Change the pieces below in
+Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
+connected, `send_message` asks Lovable to do it; otherwise ask the user to
+use the editor.
+
+- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
+  Ask Lovable to change the schema.
+- **Generated files.** Do not edit a file whose header says it is automatically
+  generated.
+- **AI gateway.** Keep model calls on Lovable's gateway, and keep
+  `LOVABLE_API_KEY` out of browser code.
+- **Connectors.** Lovable provides native connectors. `list_connectors` shows
+  which are enabled; `add_connector` only returns the dashboard link. When a
+  connector is enabled, calls go through the connector gateway and need
+  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
+  own key and store it in Secrets.
+- **Secrets.** Lovable manages them. Do not put secret values in the repo.
+<!-- LOVABLE:END -->
+
+## KYC Desk architecture
+- Keep French and English interface copy in src/locales; use the shared i18n context for labels and preferences.
+- Public routes read only the demo workspace via publishable-key server functions; /desk routes sit under the authenticated layout and read with the caller's RLS client.
+- Keep roles in user_roles, and verify every protected action server-side; owner bootstrap compares only OWNER_EMAIL inside the registration handler.
+- Use database triggers for final-state locks, four-eyes decisions and append-only audit; UI disablement is not authorization.
+- Store all persistent business data in Lovable Cloud; demo preferences are session-only, private preferences live in profiles.
+- AI drafts are sourced suggestions only, using the server-only Gateway SDK; no AI action may mutate decisions or risk.
+- Install support uses generated VitePWA worker with one preview-guarded registration module; never cache authenticated pages or API responses.
+
+- Keep invite delivery optional: persist the invitation before sending through Resend, and return a manual setup link on missing sender credentials or delivery failure.
+- Keep entity TIN checks structural and jurisdiction-scoped; never label a format pass as tax authority verification.
+- Use dedicated desk modules for evidence, ownership, tax, lifecycle and exports; keep server writes in actions.functions.ts and tests outside routes.

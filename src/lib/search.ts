@@ -1,0 +1,7 @@
+import {zodValidator,fallback} from '@tanstack/zod-adapter';
+import {z} from 'zod';
+export const queueSchema=z.object({q:fallback(z.string(),'').default(''),status:fallback(z.string(),'').default(''),risk:fallback(z.string(),'').default(''),type:fallback(z.string(),'').default(''),analyst:fallback(z.string(),'').default(''),page:fallback(z.number(),1).default(1)});
+export const queueSearch=zodValidator(queueSchema);
+export const authSearch=zodValidator(z.object({setup:z.number().optional(),email:z.string().optional()}));
+export const indexSearch=zodValidator(queueSchema.extend({setup:z.number().optional(),email:z.string().optional()}));
+export const tabSearch=zodValidator(z.object({tab:fallback(z.string(),'summary').default('summary')}));

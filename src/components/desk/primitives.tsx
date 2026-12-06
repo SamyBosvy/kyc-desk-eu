@@ -1,0 +1,12 @@
+import type {ReactNode} from 'react';
+import {Check,ChevronRight,Clock3,ShieldCheck,AlertTriangle} from 'lucide-react';
+import {useI18n,dateLabel} from '@/lib/i18n';
+export function Brand(){return <div className="brand"><span className="brand-mark"><ShieldCheck size={23} strokeWidth={1.8}/></span><div><strong>KYC<span> Desk</span></strong><small>{useI18n().t('tagline')}</small></div></div>;}
+export function Badge({value,kind='status'}:{value:string;kind?:'status'|'risk'}){const {t}=useI18n();return <span className={`badge ${kind==='risk'?'risk-':''}${value}`}><span className="badge-dot"/>{t(value)}</span>;}
+export function Sla({date}:{date:string}){const {t,language}=useI18n();const days=Math.ceil((new Date(date).getTime()-new Date('2026-12-06T12:00:00Z').getTime())/86400000);return <span className={`sla ${days<=1?'urgent':''}`}><Clock3 size={12}/>{days<0?t('overdue'):days<=1?t('tomorrow'):dateLabel(date,language).replace(' 2026','')}</span>;}
+export function Avatar({name,small=false}:{name:string;small?:boolean}){return <span className={`avatar ${small?'small':''} avatar-${name.length%4}`}>{name.split(' ').map(s=>s[0]).slice(0,2).join('')}</span>;}
+export function Panel({title,subtitle,children,action}:{title:string;subtitle?:string;children:ReactNode;action?:ReactNode}){return <section className="panel"><div className="panel-heading"><div><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{action}</div>{children}</section>;}
+export function Empty(){return <div className="empty"><ShieldCheck size={28}/><p>{useI18n().t('noRecords')}</p></div>;}
+export function Notice({children,warning=false}:{children:ReactNode;warning?:boolean}){return <div className={`notice ${warning?'warning':''}`}>{warning?<AlertTriangle size={18}/>:<ShieldCheck size={18}/>}<div>{children}</div></div>;}
+export function Progress({value}:{value:number}){return <span className="progress-cell"><span className="progress-track"><span style={{width:`${value}%`}}/></span><small>{value===100?<Check size={14}/>:`${value}%`}</small></span>;}
+export function Arrow(){return <ChevronRight size={16} className="row-arrow"/>;}
