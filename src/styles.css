@@ -43,3 +43,5 @@
 .chart-legend span{display:inline-flex;align-items:center;gap:6px}
 .chart-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
 .chart-legend i.dash{height:0;border-top:2px dashed #DC2626;border-radius:0}
+.doc-warning{display:flex;align-items:flex-start;gap:6px;margin-top:10px;font-size:12px;line-height:1.4;color:var(--warning)}
+.doc-warning svg{flex:none;margin-top:2px}

@@ -50,3 +50,4 @@ use the editor.
 - Case tabs explain their verdicts from src/lib/case-insights.ts: UBO paths with the multiplication, complex-structure reasons, EDD triggers with reasons, US indicia with values, TIN format check (format only), weighted risk score and forced-High rules. Settings (threshold, weights, lists) come from workspace_settings.
 - The Awaiting approval page (src/components/desk/approvals.tsx) lists only pending decisions and submitted report drafts with preparer, waiting time and required approver; alert charts use a real time axis (src/components/desk/alert-chart.tsx).
 - Document name checks compare a person's documents with that person's full_name; only company documents are compared with the merchant legal name.
+- Document warnings show the specific reason (days to/since expiry, issue date over 3 months, both names on mismatch) via src/lib/document-reasons.ts; no generic warning line.
