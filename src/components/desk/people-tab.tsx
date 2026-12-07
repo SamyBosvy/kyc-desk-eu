@@ -51,7 +51,7 @@ export function PeopleTab({ persons, documents, hits, ubos, now, docLabel, pct }
               {ubo ? (
                 <>
                   <p>
-                    <strong>{pct(ubo.shares)}</strong> {ubo.paths.length === 1 && ubo.paths[0]!.steps.length === 1 ? t('p_direct') : t('p_indirect')} · {ubo.qualifies ? t('uboVerdict') : t('notUbo')}
+                    <strong>{pct(ubo.shares)}</strong> {ubo.paths.every((x) => x.steps.length === 1) ? t('p_direct') : ubo.paths.every((x) => x.steps.length > 1) ? t('p_indirectOnly') : t('p_indirect')} · {ubo.qualifies ? t('uboVerdict') : t('notUbo')}
                   </p>
                   {ubo.paths.filter((path) => path.steps.length > 1 || ubo.paths.length > 1).map((path, i) => (
                     <p key={i} className="mono small">{path.steps.map((s) => `${s.name} (${pct(s.pct)})`).join(' × ')} = {pct(path.total)}</p>
