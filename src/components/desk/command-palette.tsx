@@ -39,7 +39,7 @@ export function CommandPalette({ data, demo, open, onClose }: { data: Data | und
     onClose();
     if (h.kind === 'page') navigate({ to: h.id });
     else if (h.kind === 'alert') navigate({ to: demo ? '/monitoring/$id' : '/desk/monitoring/$id', params: { id: h.id } });
-    else navigate({ to: demo ? '/cases/$id' : '/desk/cases/$id', params: { id: h.caseId ?? h.id }, search: h.kind === 'person' ? { tab: 'ownership' } : {} });
+    else navigate({ to: demo ? '/cases/$id' : '/desk/cases/$id', params: { id: h.caseId ?? h.id }, search: h.kind === 'person' ? { tab: 'people' } : {} });
   };
   const icon = { page: LayoutGrid, case: FolderOpen, person: UserRound, alert: Activity };
   return (
