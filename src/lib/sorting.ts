@@ -26,7 +26,7 @@ type CaseRow = { legal_name: string; status: string; risk: string; country: stri
 export const CASE_SORTS = ['merchant', 'status', 'risk', 'country', 'deadline', 'analyst', 'progress'] as const;
 
 /** Sorts the case list by a column; unknown keys keep the deadline order. */
-export function sortCases<T extends CaseRow>(rows: T[], key: string, dir: SortDir, countryName: (c: string) => string = (c) => c): T[] {
+export function sortCases<T extends CaseRow>(rows: T[], key: string, dir: SortDir, countryName: (c: string) => string = (c) => c, progressOf?: (r: T) => number): T[] {
   const getters: Record<string, (r: T) => string | number> = {
     merchant: (r) => r.legal_name,
     status: (r) => rank('caseStatus', r.status),
@@ -34,7 +34,7 @@ export function sortCases<T extends CaseRow>(rows: T[], key: string, dir: SortDi
     country: (r) => countryName(r.country),
     deadline: (r) => r.sla_due,
     analyst: (r) => r.analyst_name,
-    progress: (r) => Number(((r.facts ?? {}) as Record<string, unknown>)['completion'] ?? 0),
+    progress: (r) => (progressOf ? progressOf(r) : Number(((r.facts ?? {}) as Record<string, unknown>)['completion'] ?? 0)),
   };
   return sortBy(rows, getters[key] ?? getters['deadline']!, getters[key] ? dir : 'asc', (r) => r.reference);
 }

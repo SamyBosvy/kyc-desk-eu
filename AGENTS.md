@@ -51,7 +51,7 @@ use the editor.
 - The Awaiting approval page (src/components/desk/approvals.tsx) lists only pending decisions and submitted report drafts with preparer, waiting time and required approver; alert charts use a real time axis (src/components/desk/alert-chart.tsx).
 - Document name checks compare a person's documents with that person's full_name; only company documents are compared with the merchant legal name.
 - Document warnings show the specific reason (days to/since expiry, issue date over 3 months, both names on mismatch) via src/lib/document-reasons.ts; no generic warning line.
-- Case control status warns on any unfinished control (pending/flagged documents, missing people or ownership links, open hits, tax flag, EDD incomplete, no risk assessment, no memo); decided cases never warn.
+- Case controls, the progress bar (case page + queue) and tab ticks all come from src/lib/case-controls.ts; facts.completion is no longer used. Decided cases count as complete.
 - Top-right avatar shows the signed-in user's display name (links to settings); only the public demo shows Demo Visitor.
 - Settings for the demo and non-owners show the live workspace_settings and monitoring_rules read-only (config-summary.tsx); rule text comes from rule parameters, never fixed copy.
 - Queue 'Needs attention' is computed from live data (src/lib/attention.ts): overdue cases, confirmed PEPs, overdue alerts, open hits, EDD outstanding, tax mismatches; never hard-coded IDs.
