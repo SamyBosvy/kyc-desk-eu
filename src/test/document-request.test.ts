@@ -9,18 +9,18 @@ const doc = (o: Record<string, unknown>) => ({ id: 'd', status: 'verified', type
 describe('document request checklist', () => {
   const base = {
     merchant: { legal_name: 'Acme', edd_required: true, facts: {} },
-    persons: [{ id: 'p', full_name: 'Ann Lee' }],
+    persons: [{ id: 'p', full_name: 'Ann Lee', roles: ['ubo'] }],
     documents: [doc({ id: 'r' }), doc({ id: 't', type: 'tax' }), doc({ id: 'i', type: 'id', person_id: 'p', name_on_document: 'Ann Lee', status: 'pending', expiry_date: '2030-01-01' })],
   };
   const items = requestItems(base, now, t, (x) => x, () => 'reason');
   it('pre-selects problem documents and missing person documents', () => {
     expect(items.find((i) => i.id === 'doc:i')?.checked).toBe(true);
-    expect(items.find((i) => i.id === 'missing:p:address')?.checked).toBe(true);
-    expect(items.some((i) => i.id === 'missing:company:register')).toBe(false);
+    expect(items.find((i) => i.id === 'missing:p:p:address')?.checked).toBe(true);
+    expect(items.some((i) => i.id === 'missing:co:register')).toBe(false);
   });
-  it('adds EDD evidence when EDD is open, and optional standard documents unticked', () => {
-    expect(items.find((i) => i.id === 'edd:funds')?.checked).toBe(true);
-    expect(items.find((i) => i.id === 'std:articles')?.checked).toBe(false);
+  it('adds missing required documents, including EDD evidence', () => {
+    expect(items.find((i) => i.id === 'missing:edd:funds')?.checked).toBe(true);
+    expect(items.find((i) => i.id === 'missing:co:articles')?.checked).toBe(true);
   });
   it('writes a neutral message listing the items and the date', () => {
     const msg = requestMessage('Acme', ['Proof of address · Ann Lee'], '18 Dec 2026', t);
