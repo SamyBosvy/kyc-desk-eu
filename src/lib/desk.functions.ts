@@ -31,10 +31,10 @@ async function readAlert(client:ReturnType<typeof publicClient>,id:string){
  const {data:alert,error}=await client.from('alerts').select('*').eq('id',id).single();if(error||!alert)throw new Error('ALERT_NOT_FOUND');
  const {data:merchant}=await client.from('merchants').select('*').eq('id',alert.merchant_id).single();
  const {data:linked,error:linkError}=await client.from('alert_transactions').select('transactions(*)').eq('alert_id',id).limit(250);if(linkError)throw new Error(linkError.message);const transactions=(linked??[]).map(l=>l.transactions).filter(t=>t!==null);
- const {data:searches}=await client.from('adverse_media_searches').select('*').eq('alert_id',id);
+ const {data:merchantTxs}=await client.from('transactions').select('amount,occurred_at,type').eq('merchant_id',alert.merchant_id).in('type',['card_payment','payment']).limit(5000);const {data:searches}=await client.from('adverse_media_searches').select('*').eq('alert_id',id);
  const {data:reports}=await client.from('report_drafts').select('*').eq('alert_id',id);
  const {data:news}=await client.from('news_items').select('*').eq('workspace_id',merchant?.workspace_id??DEMO).limit(10);
- const {data:audit}=await client.from('audit_events').select('*').eq('alert_id',id).order('created_at',{ascending:false}).limit(100);return {alert,merchant,audit:audit??[],transactions:transactions??[],searches:searches??[],reports:reports??[],news:news??[]};
+ const {data:audit}=await client.from('audit_events').select('*').eq('alert_id',id).order('created_at',{ascending:false}).limit(100);return {alert,merchant,audit:audit??[],transactions:transactions??[],merchantTxs:merchantTxs??[],searches:searches??[],reports:reports??[],news:news??[]};
 }
 export const getDemoAlert=createServerFn({method:'GET'}).inputValidator(idSchema).handler(({data})=>readAlert(publicClient(),data.id));
 export const getPrivateAlert=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(idSchema).handler(({context,data})=>readAlert(context.supabase,data.id));

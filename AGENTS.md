@@ -58,3 +58,4 @@ use the editor.
 - Case and alert tables sort by any column via ?sort=&dir= (src/lib/sorting.ts); status and risk sort by severity order, not alphabetically.
 - Request documents opens RequestDocsDialog (checklist built by src/lib/document-request.ts, reply-by date, neutral editable message); stored in merchants.facts requested_items/requested_due. The demo can open it; sending is blocked.
 - Document cards: 'Fictional document · metadata only' shows in the demo only; the private desk shows '{PDF|Image} attached' or 'No file attached yet' from documents.file_path.
+- Bell = deskNotifications (src/lib/notifications.ts): approvals waiting, cases due today/tomorrow, overdue cases/alerts, confirmed PEPs. Alert volume panel = volumeProfile over all the merchant's card payments per calendar month vs the declared MONTHLY volume (facts.actual_volume is not used).
