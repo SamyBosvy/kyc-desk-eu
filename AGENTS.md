@@ -64,3 +64,4 @@ use the editor.
 - While a case is awaiting approval (status 'approval'), the header shows 'Awaiting second approval' (link to Approvals) instead of 'Propose a decision'.
 - Case tab 'people' (people-tab.tsx): per person roles, PEP, identity, ownership share/paths from ownershipAnalysis, own documents (checked against their own name), missing ID/address, screening hits by person_id.
 - Required documents (src/lib/required-documents.ts) by legal form, roles and risk feed the Documents control, progress, the request dialog and the checklist panel on the Documents tab.
+- Document cards show whose document it is, a document-specific status label (docStatus_*), Verify/Reject only on pending documents of open cases, company documents first.

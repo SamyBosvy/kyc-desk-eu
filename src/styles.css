@@ -210,3 +210,6 @@
 .required-docs li.problem em,.required-docs .warn{color:var(--warning)}
 .required-docs li.missing em,.required-docs .ko{color:var(--danger)}
 @media (max-width:640px){.required-docs li{grid-template-columns:16px 1fr auto}.required-docs li small{display:none}}
+.doc-owner{display:flex;align-items:center;gap:5px;margin:-2px 0 8px;font-size:12px;color:var(--muted-foreground)}
+.doc-owner svg{flex:none}
+.doc-next{font-size:12px;margin-top:10px}
