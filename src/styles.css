@@ -70,3 +70,5 @@
 .field label svg{vertical-align:-2px}
 .link-button{all:unset;cursor:pointer;color:var(--primary);font-size:12px;margin-top:6px;text-decoration:underline;text-underline-offset:2px}
 .request-banner{display:flex;align-items:center;gap:8px;margin:0 0 16px;padding:10px 12px;border-radius:8px;font-size:12px;color:var(--warning);background:var(--warning-bg)}
+.doc-thumbnail.has-file{color:var(--success)}
+.doc-thumbnail.has-file small{color:var(--success)}
