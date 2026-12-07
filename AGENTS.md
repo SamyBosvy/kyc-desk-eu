@@ -51,3 +51,4 @@ use the editor.
 - The Awaiting approval page (src/components/desk/approvals.tsx) lists only pending decisions and submitted report drafts with preparer, waiting time and required approver; alert charts use a real time axis (src/components/desk/alert-chart.tsx).
 - Document name checks compare a person's documents with that person's full_name; only company documents are compared with the merchant legal name.
 - Document warnings show the specific reason (days to/since expiry, issue date over 3 months, both names on mismatch) via src/lib/document-reasons.ts; no generic warning line.
+- Case control status warns on any unfinished control (pending/flagged documents, missing people or ownership links, open hits, tax flag, EDD incomplete, no risk assessment, no memo); decided cases never warn.
