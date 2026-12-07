@@ -48,3 +48,8 @@
 .topbar-avatar{display:inline-flex;border-radius:999px;outline-offset:2px}
 .topbar-avatar:hover{opacity:.85}
 .topbar-avatar:focus-visible{outline:2px solid var(--primary)}
+.sort-header{all:unset;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;border-radius:4px}
+.sort-header svg{opacity:.45}
+.sort-header:hover svg,.sort-header.active svg{opacity:1}
+.sort-header.active{color:var(--foreground)}
+.sort-header:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
