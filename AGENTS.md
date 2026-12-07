@@ -61,3 +61,4 @@ use the editor.
 - Bell = deskNotifications (src/lib/notifications.ts): approvals waiting, cases due today/tomorrow, overdue cases/alerts, confirmed PEPs. Alert volume panel = volumeProfile over all the merchant's card payments per calendar month vs the declared MONTHLY volume (facts.actual_volume is not used).
 - /about is the public landing page (outside the desk layout). Guided tour = src/components/desk/tour.tsx (sessionStorage step, demo only; step targets are fixed demo IDs).
 - Training mode: reference answer from src/lib/training.ts (derived from case data, nothing saved). Legal basis per control: src/lib/legal-basis.ts (EN + FR, PEP = CMF L. 561-10 1° since the 5th AMLD transposition). Ctrl/Cmd+K = command-palette.tsx over desk data.
+- While a case is awaiting approval (status 'approval'), the header shows 'Awaiting second approval' (link to Approvals) instead of 'Propose a decision'.
