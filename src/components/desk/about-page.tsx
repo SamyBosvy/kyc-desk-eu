@@ -1,0 +1,95 @@
+import { Link } from '@tanstack/react-router';
+import { Compass, PlayCircle, LogIn, Users, ScrollText, Sparkles, Scale, FolderSearch, Activity, Newspaper, ClipboardCheck, GraduationCap, Globe, Database, ShieldCheck } from 'lucide-react';
+import { useI18n } from '@/lib/i18n';
+import { Brand } from './primitives';
+import { useStartTour } from './tour';
+
+/** Public landing page for recruiters and visitors: what the desk is, what it proves, how to try it. */
+export function AboutPage() {
+  const { t, language, setLanguage } = useI18n();
+  const startTour = useStartTour();
+  const proofs = [
+    { icon: Users, title: 'proofFourEyes', body: 'proofFourEyesBody' },
+    { icon: ScrollText, title: 'proofAudit', body: 'proofAuditBody' },
+    { icon: Sparkles, title: 'proofAi', body: 'proofAiBody' },
+    { icon: Scale, title: 'proofLaw', body: 'proofLawBody' },
+  ];
+  const inside = [
+    { icon: FolderSearch, key: 'insideKyb' },
+    { icon: Activity, key: 'insideTm' },
+    { icon: Newspaper, key: 'insideMedia' },
+    { icon: ClipboardCheck, key: 'insideApprovals' },
+    { icon: GraduationCap, key: 'insideTraining' },
+    { icon: Globe, key: 'insideBilingual' },
+  ];
+  return (
+    <div className="about">
+      <header className="about-top">
+        <Brand />
+        <button className="language-button" onClick={() => setLanguage(language === 'fr' ? 'en' : 'fr')} aria-label={t('language')}>
+          <Globe size={14} /> {language === 'fr' ? 'EN' : 'FR'}
+        </button>
+      </header>
+      <section className="about-hero">
+        <p className="about-eyebrow">{t('aboutEyebrow')}</p>
+        <h1>{t('aboutHeadline')}</h1>
+        <p className="about-lede">{t('aboutLede')}</p>
+        <div className="flex-actions about-ctas">
+          <button className="button primary" onClick={startTour}>
+            <Compass size={15} />
+            {t('aboutTour')}
+          </button>
+          <Link to="/" className="button secondary">
+            <PlayCircle size={15} />
+            {t('aboutDemo')}
+          </Link>
+          <Link to="/auth" className="button ghost">
+            <LogIn size={15} />
+            {t('aboutSignIn')}
+          </Link>
+        </div>
+        <p className="about-note">
+          <ShieldCheck size={13} /> {t('aboutFictional')}
+        </p>
+      </section>
+      <section className="about-section">
+        <h2>{t('aboutProves')}</h2>
+        <div className="about-grid four">
+          {proofs.map(({ icon: Icon, title, body }) => (
+            <article key={title} className="about-card">
+              <span className="about-icon">
+                <Icon size={18} />
+              </span>
+              <h3>{t(title)}</h3>
+              <p>{t(body)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="about-section">
+        <h2>{t('aboutInside')}</h2>
+        <div className="about-grid three">
+          {inside.map(({ icon: Icon, key }) => (
+            <div key={key} className="about-item">
+              <Icon size={16} />
+              <span>
+                <strong>{t(key)}</strong>
+                <small>{t(key + 'Body')}</small>
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="about-section about-stack">
+        <h2>
+          <Database size={16} /> {t('aboutStack')}
+        </h2>
+        <p>{t('aboutStackBody')}</p>
+      </section>
+      <footer className="about-footer">
+        <span>{t('aboutAuthor')}</span>
+        <span>{t('aboutDisclaimer')}</span>
+      </footer>
+    </div>
+  );
+}
