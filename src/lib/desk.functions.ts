@@ -41,3 +41,4 @@ export const getPrivateAlert=createServerFn({method:'GET'}).middleware([requireS
 export type DeskData=Awaited<ReturnType<typeof getDemoDesk>>;
 export type CaseData=Awaited<ReturnType<typeof getDemoCase>>;
 export type AlertData=Awaited<ReturnType<typeof getDemoAlert>>;
+export const getDemoConfiguration=createServerFn({method:'GET'}).handler(async()=>{const client=publicClient();const {data:settings,error}=await client.from('workspace_settings').select('*').eq('workspace_id',DEMO).single();const {data:rules,error:rulesError}=await client.from('monitoring_rules').select('*').eq('workspace_id',DEMO);if(error||rulesError)throw new Error('CONFIGURATION_UNAVAILABLE');return {settings,rules:rules??[]};});
