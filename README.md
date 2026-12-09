@@ -28,6 +28,22 @@ A merchant onboarding (KYB) and transaction-monitoring review desk for payments 
 - Role-based access (Owner, Analyst, Reviewer, Viewer) enforced with row-level security
 - AI only drafts text; it never dispositions, rates, approves or escalates anything
 
+**Investigation tools**
+- Network view: cards that pay at several merchants and people who appear on several cases, on a map and in lists
+- Transaction explorer per merchant with filters, monthly totals and CSV export
+- What-if: replay the demo transactions against edited rule settings before saving them
+- Required-documents checklist built from legal form, roles and risk, plus a document request with due date
+- Approval with conditions (volume cap, restrictions, expiry, follow-up date) tracked on the case
+- Memo version history with changed sections, and a rule-based memo check before submission
+- Report draft structured like a Tracfin declaration (reporter, persons concerned, operations, typology)
+- Legal basis shown for each control (French Monetary and Financial Code, EU AML directives)
+
+**Desk experience**
+- Dashboard with weekly trends, SLA compliance, a periodic-review planner and clickable breakdowns
+- Training mode: work a case blind, then compare with the reference answer and get a score
+- Ctrl+K search, keyboard shortcuts, notification bell, guided tour and a landing page
+- PDF case file with cover page and watermark; dark mode; phone and print layouts
+
 ## Demo
 
 A public read-only demo runs on a fictional payments firm, Northwind Payments. It has 20 merchant case files, about 6 months of synthetic transactions for 8 approved merchants, 12 monitoring alerts and fictional news items.
@@ -38,9 +54,13 @@ Built with [Lovable](https://lovable.dev): TanStack Start, TypeScript, Tailwind 
 
 **Data residency:** the database, auth and file storage run in the EU (Ireland region).
 
+## Screenshots
+
+Screenshots are added once the demo is published (queue, case file, ownership tree, alert, network, dashboard).
+
 ## Status
 
-In progress (December 2026). First build complete; upgrades and polish come next, before publishing.
+December 2026: feature-complete demo, 79 automated tests. Publishing next.
 
 ---
 
