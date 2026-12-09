@@ -92,3 +92,5 @@ use the editor.
 - A load error whose message contains NOT_FOUND shows "This case/alert does not exist" (errors.tsx), not the generic error.
 - Report sections render through orderedSections(); the demo's translated copy is only for ALT-2026-006, every other draft shows its own text.
 - The documents control separates missing required documents from documents to review (ControlState.missing, controlCountLabel). The tax control also needs the FATCA/CRS self-certification on file.
+- Network links group people by company (registration number), so an onboarding and its periodic review are one company.
+- The PDF dossier uses the same labels as the screen: visible audit events only, readable action names, dates via dateLabel, one language per note.

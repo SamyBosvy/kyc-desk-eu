@@ -49,11 +49,18 @@ export function sharedCards(txs: Tx[]) {
 }
 
 /** The same person (name and date of birth) on more than one merchant: nominee or front-person signal. */
-export function sharedPeople(persons: { id: string; merchant_id: string; full_name: string; date_of_birth?: string | null; roles?: string[] | null }[]) {
+/**
+ * People who appear on cases of more than one company. Cases of the same company (an onboarding and its
+ * periodic review) are one company, so they never count as a link; each company keeps its first case.
+ */
+export function sharedPeople(persons: { id: string; merchant_id: string; full_name: string; date_of_birth?: string | null; roles?: string[] | null }[], companyOf: (merchantId: string) => string = (id) => id) {
   const key = (p: { full_name: string; date_of_birth?: string | null }) => `${p.full_name.trim().toLowerCase()}|${p.date_of_birth ?? ''}`;
   const groups = new Map<string, typeof persons>();
   for (const p of persons) groups.set(key(p), [...(groups.get(key(p)) ?? []), p]);
-  return [...groups.values()].filter((g) => new Set(g.map((p) => p.merchant_id)).size > 1).map((g) => ({ name: g[0]!.full_name, dob: g[0]!.date_of_birth ?? null, entries: g }));
+  return [...groups.values()]
+    .map((g) => { const seen = new Set<string>(); return g.filter((p) => { const c = companyOf(p.merchant_id); if (seen.has(c)) return false; seen.add(c); return true; }); })
+    .filter((g) => g.length > 1)
+    .map((g) => ({ name: g[0]!.full_name, dob: g[0]!.date_of_birth ?? null, entries: g }));
 }
 
 type Rule = { code: string; enabled: boolean; parameters: RuleParameters };

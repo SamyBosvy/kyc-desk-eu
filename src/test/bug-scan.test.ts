@@ -19,3 +19,20 @@ describe('bug scan fixes',()=>{
     expect(errorKind('DESK_UNAVAILABLE','/cases/x')).toBe('other');
   });
 });
+import {sharedPeople} from '@/lib/tx-tools';
+import {pickLanguage,tidyPercent} from '@/lib/pdf-text';
+describe('network and PDF fixes',()=>{
+  it('does not link a company to its own review case',()=>{
+    const p=(id:string,m:string)=>({id,merchant_id:m,full_name:'Leon Brumere',date_of_birth:'1979-08-25'});
+    const company=(m:string)=>({a:'co1',a2:'co1',b:'co2'} as Record<string,string>)[m]!;
+    expect(sharedPeople([p('1','a'),p('2','a2')],company)).toHaveLength(0);
+    const r=sharedPeople([p('1','a'),p('2','a2'),p('3','b')],company);
+    expect(r[0]!.entries.map(e=>e.merchant_id)).toEqual(['a','b']);
+  });
+  it('keeps one language of a bilingual note and tidies percentages',()=>{
+    expect(pickLanguage('Evidence reviewed / Pièce examinée','fr')).toBe('Pièce examinée');
+    expect(pickLanguage('Evidence reviewed / Pièce examinée','en')).toBe('Evidence reviewed');
+    expect(pickLanguage('No slash here','en')).toBe('No slash here');
+    expect(tidyPercent('A (100%) x B (60%) = 60.00%')).toBe('A (100%) x B (60%) = 60%');
+  });
+});

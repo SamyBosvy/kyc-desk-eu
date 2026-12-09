@@ -17,7 +17,8 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
   const startStory = useStartTour('story');
   const tx = useQuery(txQuery(demo));
   const cards = sharedCards(tx.data ?? []);
-  const people = sharedPeople(data.persons);
+  const company = (id: string) => { const m = data.merchants.find((x) => x.id === id); return m ? `${m.registration_number || m.legal_name}`.toLowerCase() : id; };
+  const people = sharedPeople([...data.persons].sort((a, b) => (data.merchants.find((m) => m.id === a.merchant_id)?.reference ?? '').localeCompare(data.merchants.find((m) => m.id === b.merchant_id)?.reference ?? '')), company);
   const name = (id: string) => data.merchants.find((m) => m.id === id);
   const caseLink = (id: string) => {
     const m = name(id);
