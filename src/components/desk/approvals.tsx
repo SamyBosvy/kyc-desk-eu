@@ -1,3 +1,4 @@
+import {approvalOverdue} from '@/lib/approval-sla';
 import {Link} from '@tanstack/react-router';
 import {useSuspenseQuery} from '@tanstack/react-query';
 import {ArrowRight} from 'lucide-react';
@@ -51,7 +52,7 @@ export function ApprovalsPage({demo = true}: {demo?: boolean}) {
                     <td>{d ? <Badge value={d.outcome} label={t(`propose_${d.outcome}`)} /> : '—'}</td>
                     <td><Badge value={m.risk} kind="risk" /></td>
                     <td><span className="merchant-cell"><Avatar name={m.analyst_name || t('unassigned')} small />{m.analyst_name || t('unassigned')}</span></td>
-                    <td title={dateLabel(since, language)}>{waiting(since)}</td>
+                    <td title={dateLabel(since, language)}><span className={approvalOverdue(since, now) ? 'sla urgent' : ''}>{waiting(since)}{approvalOverdue(since, now) && <> · {t('av_late')}</>}</span></td>
                     <td>{t(m.edd_required ? 'owner' : 'reviewer')}</td>
                     <td><Link className="button secondary" to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{id: m.id}}>{t('openToReview')}<ArrowRight size={12} /></Link></td>
                   </tr>
