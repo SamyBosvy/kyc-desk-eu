@@ -57,3 +57,34 @@ export function reviewPlan(merchants: { id: string; legal_name: string; referenc
   for (const r of rows.filter((x) => x.next >= today)) byMonth.set(r.next.slice(0, 7), [...(byMonth.get(r.next.slice(0, 7)) ?? []), r]);
   return { overdue, months: [...byMonth.entries()].map(([month, items]) => ({ month, items })), missing: decided.length - rows.length };
 }
+
+export type DueItem = { id: string; legal_name: string; reference: string; risk: string; date: string; kind: 'review' | 'followUp' | 'conditionsEnd' | 'idExpiry'; detail?: string | undefined };
+/**
+ * Ongoing due diligence for live relationships within `horizon` days, overdue first:
+ * periodic reviews, condition follow-ups and end dates, and identity documents that expire.
+ */
+export function dueItems(
+  merchants: { id: string; legal_name: string; reference: string; status: string; risk: string; facts?: unknown }[],
+  risk: { merchant_id: string; next_review: string | null }[],
+  documents: { merchant_id: string; type: string; expiry_date: string | null; person_id?: string | null }[],
+  persons: { id: string; full_name: string }[],
+  now: Date,
+  horizon = 120,
+) {
+  const today = dayKey(now);
+  const limit = dayKey(new Date(now.getTime() + horizon * 86400000));
+  const live = merchants.filter((m) => ['approved', 'conditions'].includes(m.status));
+  const items: DueItem[] = [];
+  for (const m of live) {
+    const base = { id: m.id, legal_name: m.legal_name, reference: m.reference, risk: m.risk };
+    const next = risk.find((r) => r.merchant_id === m.id)?.next_review;
+    if (next && next.slice(0, 10) <= limit) items.push({ ...base, date: next.slice(0, 10), kind: 'review' });
+    const c = ((m.facts ?? {}) as { conditions?: { follow_up_on?: string; expires_on?: string } }).conditions;
+    if (c?.follow_up_on && c.follow_up_on <= limit) items.push({ ...base, date: c.follow_up_on, kind: 'followUp' });
+    if (c?.expires_on && c.expires_on <= limit) items.push({ ...base, date: c.expires_on, kind: 'conditionsEnd' });
+    for (const d of documents.filter((x) => x.merchant_id === m.id && x.type === 'id' && x.expiry_date && x.expiry_date <= limit))
+      items.push({ ...base, date: d.expiry_date!.slice(0, 10), kind: 'idExpiry', detail: persons.find((p) => p.id === d.person_id)?.full_name });
+  }
+  items.sort((a, b) => a.date.localeCompare(b.date));
+  return { overdue: items.filter((i) => i.date < today), soon: items.filter((i) => i.date >= today) };
+}

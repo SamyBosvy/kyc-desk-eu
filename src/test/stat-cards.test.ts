@@ -28,3 +28,18 @@ describe('loading placeholder',()=>{
     expect(skeletonKind('/cases')).toBe('list');
   });
 });
+import {dueItems} from '@/lib/trends';
+import {relationshipStart} from '@/lib/tx-tools';
+describe('ongoing due diligence',()=>{
+  it('lists reviews, condition follow-ups and expiring IDs on live relationships, overdue first',()=>{
+    const ms=[{id:'a',legal_name:'A',reference:'R1',status:'approved',risk:'low',facts:{}},{id:'b',legal_name:'B',reference:'R2',status:'conditions',risk:'medium',facts:{conditions:{follow_up_on:'2026-12-04',expires_on:'2027-06-30'}}},{id:'c',legal_name:'C',reference:'R3',status:'review',risk:'high',facts:{}}];
+    const docs=[{merchant_id:'a',type:'id',expiry_date:'2027-01-20',person_id:'p1'},{merchant_id:'c',type:'id',expiry_date:'2027-01-01',person_id:'p2'}];
+    const r=dueItems(ms,[{merchant_id:'a',next_review:'2029-11-25'}],docs,[{id:'p1',full_name:'Ann'}],new Date('2026-12-06T09:00:00Z'));
+    expect(r.overdue.map(i=>i.kind)).toEqual(['followUp']);
+    expect(r.soon.map(i=>[i.kind,i.detail])).toEqual([['idExpiry','Ann']]);
+  });
+  it('uses the relationship start date when there is one',()=>{
+    expect(relationshipStart({created_at:'2026-11-19',facts:{relationship_established_at:'2026-08-24'}})).toBe('2026-08-24');
+    expect(relationshipStart({created_at:'2026-11-19'})).toBe('2026-11-19');
+  });
+});

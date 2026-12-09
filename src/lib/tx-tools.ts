@@ -59,13 +59,20 @@ export function sharedPeople(persons: { id: string; merchant_id: string; full_na
 type Rule = { code: string; enabled: boolean; parameters: RuleParameters };
 
 /** Re-runs the monitoring rules over every merchant with changed parameters, without saving anything. */
-export function whatIf(txs: Tx[], merchants: { id: string; expected_volume: number | string; created_at: string; legal_name: string }[], rules: Rule[], code: string, params: RuleParameters, now: Date) {
+export function whatIf(txs: Tx[], merchants: { id: string; expected_volume: number | string; created_at: string; legal_name: string; facts?: unknown }[], rules: Rule[], code: string, params: RuleParameters, now: Date) {
   const byMerchant = new Map<string, SyntheticTransaction[]>();
   for (const t of txs) byMerchant.set(t.merchant_id, [...(byMerchant.get(t.merchant_id) ?? []), toSynthetic(t)]);
   const run = (rs: Rule[]) =>
-    merchants.filter((m) => detectMonitoring(byMerchant.get(m.id) ?? [], Number(m.expected_volume), m.created_at, rs, now).some((f) => f.rule === code)).map((m) => m.legal_name);
+    merchants.filter((m) => detectMonitoring(byMerchant.get(m.id) ?? [], Number(m.expected_volume), relationshipStart(m), rs, now).some((f) => f.rule === code)).map((m) => m.legal_name);
   const only = rules.filter((r) => r.code === code).map((r) => ({ ...r, enabled: true }));
   const before = run(only);
   const after = run(only.map((r) => ({ ...r, parameters: { ...r.parameters, ...params } })));
   return { before, after, added: after.filter((n) => !before.includes(n)), removed: before.filter((n) => !after.includes(n)) };
+}
+
+/** When the relationship began: the established date for existing merchants, else when the case was opened. */
+export function relationshipStart(m: { created_at: string; facts?: unknown }): string {
+  const f = (m.facts ?? {}) as Record<string, unknown>;
+  const v = f['relationship_established_at'];
+  return typeof v === 'string' && v ? v : m.created_at;
 }

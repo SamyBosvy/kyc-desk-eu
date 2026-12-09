@@ -435,3 +435,9 @@ a.chart-row:hover{background:var(--muted)}
 
 .about-link{display:inline-flex;align-items:center;gap:4px;color:var(--primary);text-decoration:none}
 .about-link:hover{text-decoration:underline}
+
+.plan-sub{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground);margin:14px 0 8px;border-top:1px solid var(--border);padding-top:12px}
+.due-kind{font-style:normal;font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:6px;background:var(--muted);color:var(--muted-foreground);vertical-align:middle}
+.due-kind.idExpiry{background:color-mix(in srgb,oklch(0.75 0.15 75) 22%,transparent);color:oklch(0.5 0.12 70)}
+.due-kind.followUp,.due-kind.conditionsEnd{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)}
+.plan-month.overdue .due-kind{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}

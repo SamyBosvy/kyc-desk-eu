@@ -79,3 +79,4 @@ use the editor.
 - Each page has its own stat cards (lib/stat-cards.ts): queue = cases, monitoring = alerts, dashboard = live relationships + SLA.
 - Empty accepts a text prop: every empty state says what is empty and what to do next (em_* keys).
 - Loading placeholders are shaped per page (skeletonKind). Phone bottom bar uses short_* labels; analyst names use shortName().
+- Live relationships carry facts.relationship_established_at; rules that look at merchant age use relationshipStart(). The dashboard's due-diligence panel (dueItems) lists reviews, condition dates and IDs expiring within 120 days.
