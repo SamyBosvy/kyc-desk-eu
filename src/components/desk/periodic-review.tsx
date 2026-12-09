@@ -4,7 +4,8 @@ import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
 import { RefreshCw, History } from 'lucide-react';
 import { useI18n, currency } from '@/lib/i18n';
-import { caseQuery } from '@/lib/desk.queries';
+import { caseQuery, deskQuery } from '@/lib/desk.queries';
+import { openReviews } from '@/lib/trends';
 import { startPeriodicReview } from '@/lib/actions.functions';
 import { reviewChanges } from '@/lib/periodic-review';
 import { fill } from '@/lib/alert-explain';
@@ -13,9 +14,12 @@ import { Panel } from './primitives';
 /** On a live relationship: open its periodic review as a new case. */
 export function StartReviewButton({ id, demo }: { id: string; demo: boolean }) {
   const { t } = useI18n();
+  const desk = useQuery(deskQuery(demo));
+  const open = desk.data ? openReviews(desk.data.merchants as { id: string; reference: string; status: string; sla_due?: string; facts?: unknown }[]).get(id) : undefined;
   const navigate = useNavigate();
   const start = useServerFn(startPeriodicReview);
   const mutation = useMutation({ mutationFn: start, onSuccess: (r) => navigate({ to: '/desk/cases/$id', params: { id: r.id }, search: { tab: 'summary' } }), onError: () => toast.error(t('error')) });
+  if (open) return <Link className="button secondary" to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{ id: open.id }} search={{ tab: 'summary' }}><RefreshCw size={14} /> {fill(t('pr_inProgress'), { ref: open.reference })}</Link>;
   return (
     <button className="button secondary" disabled={mutation.isPending} onClick={() => (demo ? toast.info(t('demoWrite')) : mutation.mutate({ data: { id } }))}>
       <RefreshCw size={14} /> {t('pr_start')}

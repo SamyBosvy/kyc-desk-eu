@@ -50,7 +50,7 @@ export function ReviewPlanner({ data, demo }: { data: Data; demo: boolean }) {
   const plan = reviewPlan(data.merchants, data.risk, deskNow(demo));
   const due = dueItems(data.merchants, data.risk, data.documents ?? [], data.persons ?? [], deskNow(demo));
   const dueRow = (d: DueItem) => (
-    <Link key={d.kind + d.id + d.date + (d.detail ?? '')} to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{ id: d.id }} search={{ tab: d.kind === 'idExpiry' ? 'documents' : 'summary' }} className="plan-item">
+    <Link key={d.kind + d.id + d.date + (d.detail ?? '')} to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{ id: d.caseId ?? d.id }} search={{ tab: d.kind === 'idExpiry' ? 'documents' : 'summary' }} className="plan-item">
       <strong>{d.legal_name} <em className={`due-kind ${d.kind}`}>{t('due_' + d.kind)}</em></strong>
       <small>{d.reference} · {d.detail ? d.detail + ' · ' : ''}{dateLabel(d.date, language)}</small>
     </Link>

@@ -43,3 +43,13 @@ describe('ongoing due diligence',()=>{
     expect(relationshipStart({created_at:'2026-11-19'})).toBe('2026-11-19');
   });
 });
+import {reviewPlan,openReviews} from '@/lib/trends';
+describe('event-driven reviews',()=>{
+  const ms=[{id:'a',legal_name:'A',reference:'R1',status:'approved',risk:'low',facts:{}},{id:'r',legal_name:'A',reference:'R9',status:'review',risk:'high',sla_due:'2026-12-07T17:00:00Z',facts:{previous_case_id:'a'}}];
+  it('finds the open review case of a live relationship',()=>{expect(openReviews(ms).get('a')?.reference).toBe('R9');});
+  it('shows the review in progress instead of the cycle date',()=>{
+    const r=dueItems(ms,[{merchant_id:'a',next_review:'2029-11-25'}],[],[],new Date('2026-12-06T09:00:00Z'));
+    expect(r.soon.map(i=>[i.kind,i.detail,i.caseId])).toEqual([['reviewOpen','R9','r']]);
+    expect(reviewPlan(ms,[{merchant_id:'a',next_review:'2029-11-25'}],new Date('2026-12-06T09:00:00Z')).months).toEqual([]);
+  });
+});

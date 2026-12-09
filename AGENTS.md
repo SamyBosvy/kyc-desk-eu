@@ -88,3 +88,4 @@ use the editor.
 - Official high-risk country lists live in lib/risk-lists.ts with their dates and sources: update after each FATF plenary and EU amendment. EDD countries = FATF call for action + EU list (grey list is a risk factor only).
 - Case-level screens load only their merchant's transactions (txForQuery); transaction pages are fetched in parallel after a count.
 - Two guided tours share tour.tsx: 'tour' (product tour) and 'story' (investigation from the network view to the report awaiting validation); state is stored as name:step.
+- A live relationship with an open review case (facts.previous_case_id) shows 'Review in progress' in the planner and on its case, instead of its cycle date.

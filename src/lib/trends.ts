@@ -45,8 +45,19 @@ export function slaCompliance(rows: { decided: number; onTime: number }[]) {
 }
 
 /** Periodic reviews of decided relationships, grouped by month; overdue ones first. */
-export function reviewPlan(merchants: { id: string; legal_name: string; reference: string; status: string; risk: string }[], risk: { merchant_id: string; next_review: string | null }[], now: Date) {
-  const decided = merchants.filter((m) => ['approved', 'conditions'].includes(m.status));
+/** Live relationships that already have a review case open (a case whose facts.previous_case_id points to them). */
+export function openReviews(merchants: { id: string; reference: string; status: string; sla_due?: string; facts?: unknown }[]) {
+  const out = new Map<string, { id: string; reference: string; sla_due?: string | undefined }>();
+  for (const m of merchants) {
+    const prev = ((m.facts ?? {}) as { previous_case_id?: unknown }).previous_case_id;
+    if (typeof prev === 'string' && !['approved', 'conditions', 'rejected'].includes(m.status)) out.set(prev, { id: m.id, reference: m.reference, sla_due: m.sla_due });
+  }
+  return out;
+}
+
+export function reviewPlan(merchants: { id: string; legal_name: string; reference: string; status: string; risk: string; sla_due?: string; facts?: unknown }[], risk: { merchant_id: string; next_review: string | null }[], now: Date) {
+  const reviewing = openReviews(merchants);
+  const decided = merchants.filter((m) => ['approved', 'conditions'].includes(m.status) && !reviewing.has(m.id));
   const rows = decided
     .map((m) => ({ ...m, next: risk.find((r) => r.merchant_id === m.id)?.next_review ?? null }))
     .filter((m): m is typeof m & { next: string } => !!m.next)
@@ -58,13 +69,13 @@ export function reviewPlan(merchants: { id: string; legal_name: string; referenc
   return { overdue, months: [...byMonth.entries()].map(([month, items]) => ({ month, items })), missing: decided.length - rows.length };
 }
 
-export type DueItem = { id: string; legal_name: string; reference: string; risk: string; date: string; kind: 'review' | 'followUp' | 'conditionsEnd' | 'idExpiry'; detail?: string | undefined };
+export type DueItem = { id: string; legal_name: string; reference: string; risk: string; date: string; kind: 'review' | 'reviewOpen' | 'followUp' | 'conditionsEnd' | 'idExpiry'; detail?: string | undefined; caseId?: string | undefined };
 /**
  * Ongoing due diligence for live relationships within `horizon` days, overdue first:
  * periodic reviews, condition follow-ups and end dates, and identity documents that expire.
  */
 export function dueItems(
-  merchants: { id: string; legal_name: string; reference: string; status: string; risk: string; facts?: unknown }[],
+  merchants: { id: string; legal_name: string; reference: string; status: string; risk: string; sla_due?: string; facts?: unknown }[],
   risk: { merchant_id: string; next_review: string | null }[],
   documents: { merchant_id: string; type: string; expiry_date: string | null; person_id?: string | null }[],
   persons: { id: string; full_name: string }[],
@@ -74,11 +85,14 @@ export function dueItems(
   const today = dayKey(now);
   const limit = dayKey(new Date(now.getTime() + horizon * 86400000));
   const live = merchants.filter((m) => ['approved', 'conditions'].includes(m.status));
+  const reviewing = openReviews(merchants as { id: string; reference: string; status: string; sla_due?: string; facts?: unknown }[]);
   const items: DueItem[] = [];
   for (const m of live) {
     const base = { id: m.id, legal_name: m.legal_name, reference: m.reference, risk: m.risk };
+    const open = reviewing.get(m.id);
     const next = risk.find((r) => r.merchant_id === m.id)?.next_review;
-    if (next && next.slice(0, 10) <= limit) items.push({ ...base, date: next.slice(0, 10), kind: 'review' });
+    if (open) items.push({ ...base, date: (open.sla_due ?? today).slice(0, 10), kind: 'reviewOpen', detail: open.reference, caseId: open.id });
+    else if (next && next.slice(0, 10) <= limit) items.push({ ...base, date: next.slice(0, 10), kind: 'review' });
     const c = ((m.facts ?? {}) as { conditions?: { follow_up_on?: string; expires_on?: string } }).conditions;
     if (c?.follow_up_on && c.follow_up_on <= limit) items.push({ ...base, date: c.follow_up_on, kind: 'followUp' });
     if (c?.expires_on && c.expires_on <= limit) items.push({ ...base, date: c.expires_on, kind: 'conditionsEnd' });
