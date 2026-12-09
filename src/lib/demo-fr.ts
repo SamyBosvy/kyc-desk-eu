@@ -1,6 +1,11 @@
 // French versions of the English text stored in the demo data (audit notes, risk overrides,
 // approval conditions, EDD answers). Text the user types on their own desk is shown as typed.
 const FR: Record<string, string> = {
+  'Event-driven review opened after the suspicious-activity report on ALT-2026-006: risk raised to high, payout hold, enhanced due diligence on the shared owner and the card pattern.': 'Revue déclenchée par la déclaration de soupçon sur ALT-2026-006\u202f: risque relevé à élevé, blocage des reversements, vigilance renforcée sur le bénéficiaire commun et le schéma de cartes.',
+  'Company and both owners rescreened against the fictional lists: no match.': 'Société et bénéficiaires filtrés à nouveau sur les listes fictives\u202f: aucune correspondance.',
+  'Review memo drafted: payout hold until the owners explain the shared cards and the refunds.': 'Mémo de revue rédigé\u202f: blocage des reversements jusqu’à ce que les bénéficiaires expliquent les cartes communes et les remboursements.',
+  'Event-driven review opened after mule-pattern alert ALT-2026-007: risk raised to high, payout hold recommended pending the report validation.': 'Revue déclenchée par l’alerte «\u202fmule\u202f» ALT-2026-007\u202f: risque relevé à élevé, blocage des reversements recommandé dans l’attente de la validation de la déclaration.',
+  'Review memo drafted: keep the payout hold and complete enhanced due diligence before deciding on the relationship.': 'Mémo de revue rédigé\u202f: maintenir le blocage des reversements et terminer la vigilance renforcée avant de décider de la relation.',
   'Eight payments from fictional high-risk country ZZ, on the configured synthetic corridor list.': 'Huit paiements en provenance du pays fictif à haut risque ZZ, inscrit sur la liste des corridors configurée.',
   'Three EUR 20,000 receipts followed by EUR 19,000 payouts within 24 hours, repeated within 30 days.': 'Trois encaissements de 20 000 € suivis de reversements de 19 000 € sous 24 h, répétés sur 30 jours.',
   'Independent fictional reviewer, distinct from preparer, verified evidence and confirmed the documented outcome. No automated decision.': 'Un réviseur fictif indépendant, distinct du préparateur, a vérifié les pièces et confirmé la décision documentée. Aucune décision automatisée.',
