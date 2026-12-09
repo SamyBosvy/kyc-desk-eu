@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { CreditCard, Users, Info } from 'lucide-react';
+import { CreditCard, Users } from 'lucide-react';
 import { useI18n, currency, dateLabel } from '@/lib/i18n';
 import { deskQuery, txQuery } from '@/lib/desk.queries';
 import { sharedCards, sharedPeople } from '@/lib/tx-tools';
@@ -25,7 +25,7 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
   return (
     <>
       <div className="page-heading"><div><div className="eyebrow">{t('monitoring')}</div><h1>{t('net_title')}</h1><p>{t('net_sub')}</p></div></div>
-      <Notice><Info size={14} />{t('net_explain')}</Notice>
+      <Notice>{t('net_explain')}</Notice>
       {links.length > 0 && (
         <Panel title={t('net_map')}>
           <svg className="network-map" viewBox={`0 0 760 ${H}`} role="img" aria-label={t('net_map')}>

@@ -52,5 +52,9 @@ export function sortAlerts<T extends AlertRow>(rows: T[], key: string, dir: Sort
     deadline: (r) => r.sla_due,
     analyst: (r) => r.analyst_name,
   };
-  return sortBy(rows, getters[key] ?? getters['deadline']!, getters[key] ? dir : 'asc', (r) => r.reference);
+  const sorted = sortBy(rows, getters[key] ?? getters['deadline']!, getters[key] ? dir : 'asc', (r) => r.reference);
+  if (getters[key] && key !== 'deadline') return sorted;
+  // A finished alert has no live deadline: keep it below the open ones.
+  const done = (r: T) => r.status === 'closed' || r.status === 'report';
+  return [...sorted.filter((r) => !done(r)), ...sorted.filter(done)];
 }

@@ -73,3 +73,6 @@ use the editor.
 - Polish: theme follows prefers-color-scheme unless the user picks one (localStorage kyc-theme); defaultPendingComponent = PageSkeleton; keyboard shortcuts in layout (g+q/c/m/a/d/n, j/k, ?); stable merchant tile colour = tileTone(id); print and phone styles in styles.css. The "Edit with Lovable" badge is hidden from Lovable's project settings, never with CSS.
 - 'ZZ' is the training data's fictional high-risk jurisdiction; show it with countryCode() (src/lib/country.ts), never as a bare code.
 - The database API returns at most 1000 rows per request: page with .range() for anything that can exceed it (see readTransactions).
+- Queue search params are stripped from URLs when they equal their defaults (queueStrip / indexStrip in lib/search.ts).
+- A finished alert (closed or report) always sorts below open alerts when sorting by deadline.
+- Notice already draws its own icon: never put another icon inside <Notice>.

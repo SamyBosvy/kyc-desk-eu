@@ -1,6 +1,6 @@
 import {Link} from '@tanstack/react-router';
 import {useSuspenseQuery} from '@tanstack/react-query';
-import {ArrowRight, ShieldCheck} from 'lucide-react';
+import {ArrowRight} from 'lucide-react';
 import {deskQuery} from '@/lib/desk.queries';
 import {useI18n, dateLabel} from '@/lib/i18n';
 import {deskNow, daysUntil, longDateLabel} from '@/lib/clock';
@@ -34,7 +34,7 @@ export function ApprovalsPage({demo = true}: {demo?: boolean}) {
           <p>{t('approvalSub')}</p>
         </div>
       </div>
-      <Notice><ShieldCheck size={16} />{t('fourEyesHint')}</Notice>
+      <Notice>{t('fourEyesHint')}</Notice>
       <Panel title={t('casesToApprove')} subtitle={fill(t('itemsCount'), {n: cases.length})}>
         {cases.length === 0 ? (
           <p className="muted">{t('nothingToApprove')}</p>
@@ -48,7 +48,7 @@ export function ApprovalsPage({demo = true}: {demo?: boolean}) {
                 {cases.map(({m, d, since}) => (
                   <tr key={m.id}>
                     <td><strong>{m.legal_name}</strong><br /><small className="muted mono">{m.reference}</small></td>
-                    <td>{d ? <Badge value={d.outcome} /> : '—'}</td>
+                    <td>{d ? <Badge value={d.outcome} label={t(`propose_${d.outcome}`)} /> : '—'}</td>
                     <td><Badge value={m.risk} kind="risk" /></td>
                     <td><span className="merchant-cell"><Avatar name={m.analyst_name || t('unassigned')} small />{m.analyst_name || t('unassigned')}</span></td>
                     <td title={dateLabel(since, language)}>{waiting(since)}</td>
