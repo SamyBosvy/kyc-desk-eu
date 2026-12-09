@@ -1,0 +1,20 @@
+import {describe,it,expect} from 'vitest';
+import {alertCards,dashboardCards} from '@/lib/stat-cards';
+import {sortAlerts} from '@/lib/sorting';
+const now=new Date('2026-12-06T09:00:00Z');
+describe('stat cards',()=>{
+  it('counts open, overdue, high-score alerts and their average age',()=>{
+    const a=[{status:'open',created_at:'2026-12-01T00:00:00Z',sla_due:'2026-12-03T00:00:00Z',score:90},{status:'review',created_at:'2026-12-05T09:00:00Z',sla_due:'2026-12-10T00:00:00Z',score:50},{status:'closed',created_at:'2026-11-01T00:00:00Z',sla_due:'2026-11-03T00:00:00Z',score:95}];
+    const c=Object.fromEntries(alertCards(a,now).map(x=>[x.key,x.value]));
+    expect(c).toEqual({openAlerts:2,as_overdue:1,as_high:1,as_age:3});
+  });
+  it('dashboard cards count live relationships and show SLA',()=>{
+    const m=[{status:'approved',created_at:'2026-11-01',sla_due:'2026-11-05',risk:'low'},{status:'conditions',created_at:'2026-11-01',sla_due:'2026-11-05',risk:'low'},{status:'review',created_at:'2026-12-05',sla_due:'2026-12-09',risk:'high'}];
+    const c=Object.fromEntries(dashboardCards(m,[],75,now).map(x=>[x.key,x.value]));
+    expect(c).toEqual({ds_live:2,activeCases:1,openAlerts:0,ds_sla:'75%'});
+  });
+  it('finished alerts sort below open ones by deadline',()=>{
+    const rows=[{reference:'A1',rule:'x',score:1,status:'closed',sla_due:'2026-11-01',analyst_name:''},{reference:'A2',rule:'x',score:1,status:'open',sla_due:'2026-12-10',analyst_name:''}];
+    expect(sortAlerts(rows,'deadline','asc',()=>'').map(r=>r.reference)).toEqual(['A2','A1']);
+  });
+});

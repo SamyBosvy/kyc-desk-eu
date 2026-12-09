@@ -32,9 +32,9 @@ export function Trends({ data, demo }: { data: Data; demo: boolean }) {
         {rows.map((r) => (
           <div key={r.week} className="trend-week" title={`${label(r.week)} · ${t('tr_opened')} ${r.opened} · ${t('tr_decided')} ${r.decided} · ${t('tr_alerts')} ${r.alerts}`}>
             <div className="trend-bars">
-              <span className="opened" style={{ height: `${(r.opened / max) * 100}%` }} />
-              <span className="decided" style={{ height: `${(r.decided / max) * 100}%` }} />
-              <span className="alerts" style={{ height: `${(r.alerts / max) * 100}%` }} />
+              <span className="opened" data-v={r.opened || undefined} style={{ height: `${(r.opened / max) * 100}%` }} />
+              <span className="decided" data-v={r.decided || undefined} style={{ height: `${(r.decided / max) * 100}%` }} />
+              <span className="alerts" data-v={r.alerts || undefined} style={{ height: `${(r.alerts / max) * 100}%` }} />
             </div>
             <small>{label(r.week)}</small>
           </div>

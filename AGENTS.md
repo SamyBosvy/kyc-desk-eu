@@ -76,3 +76,4 @@ use the editor.
 - Queue search params are stripped from URLs when they equal their defaults (queueStrip / indexStrip in lib/search.ts).
 - A finished alert (closed or report) always sorts below open alerts when sorting by deadline.
 - Notice already draws its own icon: never put another icon inside <Notice>.
+- Each page has its own stat cards (lib/stat-cards.ts): queue = cases, monitoring = alerts, dashboard = live relationships + SLA.

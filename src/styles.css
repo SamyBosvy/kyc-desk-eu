@@ -383,3 +383,12 @@ a.chart-row:hover{background:var(--muted)}
   body{background:#fff!important;color:#000!important}
   a{color:inherit!important;text-decoration:none!important}
 }
+
+/* Trend chart: values on bars, light gridlines, hover column */
+.trend-bars{position:relative;padding-top:16px;background-image:linear-gradient(to top,color-mix(in srgb,var(--border) 70%,transparent) 1px,transparent 1px);background-size:100% 25%}
+.trend-bars span{position:relative}
+.trend-bars span[data-v]::after{content:attr(data-v);position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:600;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+.trend-week{border-radius:6px;padding:0 2px;transition:background .15s}
+.trend-week:hover{background:color-mix(in srgb,var(--muted) 70%,transparent)}
+.plan-month h3{padding-right:2px}
+.plan-month h3 span{background:var(--muted);color:var(--foreground);border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:0}
