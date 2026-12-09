@@ -83,3 +83,4 @@ use the editor.
 - EDD needs every questionnaire answer (lib/edd-questions.ts, stored in facts.edd_answers) with evidence before it can be completed.
 - Decided cases are read-only in the database, so a periodic review is a new case (startPeriodicReview) that carries profile, people and ownership, links back via facts.previous_case_id, and collects documents again.
 - Approvers see ApproverView (proposal vs control state); a decision waiting more than 2 business days is flagged (lib/approval-sla.ts).
+- Each screening run is appended to facts.screening_runs (last 20); the Screening tab shows the log per subject.
