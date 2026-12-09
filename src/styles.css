@@ -392,3 +392,17 @@ a.chart-row:hover{background:var(--muted)}
 .trend-week:hover{background:color-mix(in srgb,var(--muted) 70%,transparent)}
 .plan-month h3{padding-right:2px}
 .plan-month h3 span{background:var(--muted);color:var(--foreground);border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:0}
+
+/* Network map: focus a node to follow its links */
+.network-map .net-g{cursor:pointer;transition:opacity .2s}
+.network-map .net-g:focus-visible rect{outline:2px solid var(--primary);outline-offset:2px}
+.network-map.focused .net-g.off{opacity:.25}
+.network-map .net-edge{transition:opacity .2s,stroke-width .2s}
+.network-map.focused .net-edge.off{opacity:.08}
+.network-map.focused .net-edge.on{stroke-width:2.5}
+.network-map .net-g.picked rect{stroke:var(--primary);stroke-width:2}
+.network-map .net-dot.risk-high{fill:var(--danger)}
+.network-map .net-dot.risk-medium{fill:oklch(0.75 0.15 75)}
+.network-map .net-dot.risk-low{fill:oklch(0.65 0.14 150)}
+.net-focus{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--muted)}
+.net-focus .button{margin-left:auto}
