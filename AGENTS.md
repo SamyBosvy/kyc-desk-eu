@@ -94,3 +94,6 @@ use the editor.
 - The documents control separates missing required documents from documents to review (ControlState.missing, controlCountLabel). The tax control also needs the FATCA/CRS self-certification on file.
 - Network links group people by company (registration number), so an onboarding and its periodic review are one company.
 - The PDF dossier uses the same labels as the screen: visible audit events only, readable action names, dates via dateLabel, one language per note.
+- Escape closes the dialog on top by clicking its Close button (lib/dialogs.ts); every dialog must keep a button with aria-label t('close').
+- The interface language is remembered in localStorage ('kyc-lang'), read after mount.
+- Decided cases sort below open ones by deadline, like finished alerts. The bell includes condition breaches and names reports waiting for validation.

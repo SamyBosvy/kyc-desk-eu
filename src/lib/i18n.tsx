@@ -4,8 +4,11 @@ import {en} from '@/locales/en';
 type Language='fr'|'en';
 const Context=createContext({language:'en' as Language,setLanguage:(_l:Language)=>{},theme:'light',setTheme:(_t:string)=>{},t:(k:string):string=>k});
 export function I18nProvider({children}:{children:ReactNode}){
- const [language,setLanguage]=useState<Language>('en'); const [theme,setTheme]=useState('light');
+ const [language,setLanguageState]=useState<Language>('en'); const [theme,setTheme]=useState('light');
  useEffect(()=>{document.documentElement.lang=language;},[language]);
+ // The language is remembered per browser; read after mount so the server render (English) hydrates cleanly.
+ useEffect(()=>{let saved:string|null=null;try{saved=localStorage.getItem('kyc-lang');}catch{/* storage unavailable */}if(saved==='fr'||saved==='en')setLanguageState(saved);},[]);
+ const setLanguage=(l:Language)=>{setLanguageState(l);try{localStorage.setItem('kyc-lang',l);}catch{/* storage unavailable */}};
  const [themeChosen,setThemeChosen]=useState(false);
  useEffect(()=>{let saved:string|null=null;try{saved=localStorage.getItem('kyc-theme');}catch{/* storage unavailable */}if(saved==='dark'||saved==='light'){setTheme(saved);setThemeChosen(true);return;}const mq=window.matchMedia('(prefers-color-scheme: dark)');setTheme(mq.matches?'dark':'light');const on=(e:MediaQueryListEvent)=>{setTheme(e.matches?'dark':'light');};mq.addEventListener('change',on);return ()=>mq.removeEventListener('change',on);},[]);
  useEffect(()=>{document.documentElement.classList.toggle('dark',theme==='dark');},[theme]);

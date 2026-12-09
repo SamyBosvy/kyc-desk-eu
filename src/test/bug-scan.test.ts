@@ -36,3 +36,18 @@ describe('network and PDF fixes',()=>{
     expect(tidyPercent('A (100%) x B (60%) = 60.00%')).toBe('A (100%) x B (60%) = 60%');
   });
 });
+import {sortCases} from '@/lib/sorting';
+import {deskNotifications} from '@/lib/notifications';
+describe('sorting and bell',()=>{
+  it('keeps decided cases below open ones by deadline',()=>{
+    const r=(reference:string,status:string,sla_due:string)=>({reference,status,sla_due,legal_name:reference,risk:'low',country:'FR',analyst_name:'',facts:{}});
+    expect(sortCases([r('A','approved','2026-11-01'),r('B','review','2026-12-09')],'deadline','asc').map(x=>x.reference)).toEqual(['B','A']);
+  });
+  it('names the reports waiting and flags condition breaches',()=>{
+    const m=(id:string,status:string,extra:object={})=>({id,legal_name:id.toUpperCase(),status,sla_due:'2027-01-10T00:00:00Z',edd_required:false,facts:{},...extra});
+    const data={merchants:[m('a','approval'),m('f','approved'),m('s','conditions',{facts:{conditions:{volume_cap:0,restrictions:'',expires_on:'2027-06-30',follow_up_on:'2026-12-04'}}})],alerts:[],hits:[],reports:[{status:'submitted',merchant_id:'f'}]};
+    const n=deskNotifications(data as never,new Date('2026-12-06T09:00:00Z'));
+    expect(n.find(x=>x.key==='approvals')?.names).toEqual(['A','F']);
+    expect(n.find(x=>x.key==='conditions')?.names).toEqual(['S']);
+  });
+});

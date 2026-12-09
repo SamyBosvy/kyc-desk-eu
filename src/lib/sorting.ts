@@ -36,7 +36,11 @@ export function sortCases<T extends CaseRow>(rows: T[], key: string, dir: SortDi
     analyst: (r) => r.analyst_name,
     progress: (r) => (progressOf ? progressOf(r) : Number(((r.facts ?? {}) as Record<string, unknown>)['completion'] ?? 0)),
   };
-  return sortBy(rows, getters[key] ?? getters['deadline']!, getters[key] ? dir : 'asc', (r) => r.reference);
+  const sorted = sortBy(rows, getters[key] ?? getters['deadline']!, getters[key] ? dir : 'asc', (r) => r.reference);
+  if (getters[key] && key !== 'deadline') return sorted;
+  // A decided case has no live deadline: keep it below the open ones.
+  const done = (r: T) => ['approved', 'conditions', 'rejected'].includes(r.status);
+  return [...sorted.filter((r) => !done(r)), ...sorted.filter(done)];
 }
 
 type AlertRow = { reference: string; rule: string; score: number; status: string; sla_due: string; analyst_name: string };
