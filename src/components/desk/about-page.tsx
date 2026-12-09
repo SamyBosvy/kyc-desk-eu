@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Compass, PlayCircle, LogIn, Users, ScrollText, Sparkles, Scale, FolderSearch, Activity, Newspaper, ClipboardCheck, GraduationCap, Globe, Database, ShieldCheck } from 'lucide-react';
+import { Compass, PlayCircle, LogIn, Users, ScrollText, Sparkles, Scale, FolderSearch, Activity, Newspaper, ClipboardCheck, GraduationCap, Globe, Database, ShieldCheck, Waypoints, SlidersHorizontal, CalendarClock, Github } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { Brand } from './primitives';
 import { useStartTour } from './tour';
@@ -21,6 +21,9 @@ export function AboutPage() {
     { icon: ClipboardCheck, key: 'insideApprovals' },
     { icon: GraduationCap, key: 'insideTraining' },
     { icon: Globe, key: 'insideBilingual' },
+    { icon: Waypoints, key: 'insideNetwork' },
+    { icon: SlidersHorizontal, key: 'insideWhatIf' },
+    { icon: CalendarClock, key: 'insideLifecycle' },
   ];
   return (
     <div className="about">
@@ -87,7 +90,7 @@ export function AboutPage() {
         <p>{t('aboutStackBody')}</p>
       </section>
       <footer className="about-footer">
-        <span>{t('aboutAuthor')}</span>
+        <span>{t('aboutAuthor')} · <a href="https://github.com/SamyBosvy" target="_blank" rel="noopener noreferrer" className="about-link"><Github size={13} /> GitHub</a></span>
         <span>{t('aboutDisclaimer')}</span>
       </footer>
     </div>

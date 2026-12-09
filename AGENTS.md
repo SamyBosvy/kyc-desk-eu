@@ -78,3 +78,4 @@ use the editor.
 - Notice already draws its own icon: never put another icon inside <Notice>.
 - Each page has its own stat cards (lib/stat-cards.ts): queue = cases, monitoring = alerts, dashboard = live relationships + SLA.
 - Empty accepts a text prop: every empty state says what is empty and what to do next (em_* keys).
+- Loading placeholders are shaped per page (skeletonKind). Phone bottom bar uses short_* labels; analyst names use shortName().

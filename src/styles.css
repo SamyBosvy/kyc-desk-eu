@@ -406,3 +406,32 @@ a.chart-row:hover{background:var(--muted)}
 .network-map .net-dot.risk-low{fill:oklch(0.65 0.14 150)}
 .net-focus{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--muted)}
 .net-focus .button{margin-left:auto}
+
+.fact-link{display:inline-flex;align-items:center;gap:4px;color:var(--primary);text-decoration:none}
+.fact-link:hover{text-decoration:underline}
+
+/* Page-shaped loading placeholders */
+.sk-head{display:flex;align-items:center;gap:14px}
+.sk-avatar{width:46px;height:46px;border-radius:10px}
+.sk-strip{height:56px;border-radius:12px}
+.sk-tabs{display:flex;gap:10px;flex-wrap:wrap}
+.sk-tab{width:84px;height:14px}
+.sk-two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.sk-col{display:grid;gap:10px;align-content:start}
+.sk-line{height:22px}
+.sk-panel{height:260px;border-radius:12px}
+.sk-map{height:300px;border-radius:12px}
+@media (max-width:760px){.sk-two{grid-template-columns:1fr}.sk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Phone: calmer bottom bar, case tabs stay in reach */
+@media(max-width:760px){
+.mobile-nav{min-height:60px;padding-top:6px;box-shadow:0 -6px 18px color-mix(in srgb,var(--foreground) 6%,transparent)}
+.mobile-nav a{font-size:10px;gap:4px;min-width:44px;flex:1}
+.mobile-nav a.selected{font-weight:600}
+.mobile-nav a.selected svg{background:color-mix(in srgb,var(--primary) 14%,transparent);border-radius:999px;padding:3px 10px;box-sizing:content-box}
+.case-tabs{position:sticky;top:0;z-index:20;background:var(--background);margin-inline:-16px;padding-inline:16px}
+.case-tabs a{font-size:12px}
+}
+
+.about-link{display:inline-flex;align-items:center;gap:4px;color:var(--primary);text-decoration:none}
+.about-link:hover{text-decoration:underline}

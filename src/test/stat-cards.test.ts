@@ -18,3 +18,13 @@ describe('stat cards',()=>{
     expect(sortAlerts(rows,'deadline','asc',()=>'').map(r=>r.reference)).toEqual(['A2','A1']);
   });
 });
+import {skeletonKind} from '@/components/desk/skeleton';
+describe('loading placeholder',()=>{
+  it('matches the page that is loading',()=>{
+    expect(skeletonKind('/cases/abc')).toBe('detail');
+    expect(skeletonKind('/desk/monitoring/abc')).toBe('detail');
+    expect(skeletonKind('/network')).toBe('network');
+    expect(skeletonKind('/desk/dashboard')).toBe('dashboard');
+    expect(skeletonKind('/cases')).toBe('list');
+  });
+});

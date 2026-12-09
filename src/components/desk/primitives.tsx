@@ -13,3 +13,6 @@ export function Empty({text}:{text?:string}){const {t}=useI18n();return <div cla
 export function Notice({children,warning=false}:{children:ReactNode;warning?:boolean}){return <div className={`notice ${warning?'warning':''}`}>{warning?<AlertTriangle size={18}/>:<ShieldCheck size={18}/>}<div>{children}</div></div>;}
 export function Progress({value}:{value:number}){return <span className="progress-cell"><span className="progress-track"><span style={{width:`${value}%`}}/></span><small>{value===100?<Check size={14}/>:`${value}%`}</small></span>;}
 export function Arrow(){return <ChevronRight size={16} className="row-arrow"/>;}
+
+/** Analyst name as shown in tables: first name and initial ("Mila V."). */
+export function shortName(name:string){const [first,last]=name.trim().split(/\s+/);return last?`${first} ${last[0]}.`:first??'';}
