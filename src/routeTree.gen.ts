@@ -17,6 +17,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CasesRouteImport } from './routes/cases'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as MonitoringRouteImport } from './routes/monitoring'
+import { Route as NetworkRouteImport } from './routes/network'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as CasesIndexRouteImport } from './routes/cases.index'
@@ -28,6 +29,7 @@ import { Route as AuthenticatedDeskAuditRouteImport } from './routes/_authentica
 import { Route as AuthenticatedDeskCasesRouteImport } from './routes/_authenticated.desk.cases'
 import { Route as AuthenticatedDeskDashboardRouteImport } from './routes/_authenticated.desk.dashboard'
 import { Route as AuthenticatedDeskMonitoringRouteImport } from './routes/_authenticated.desk.monitoring'
+import { Route as AuthenticatedDeskNetworkRouteImport } from './routes/_authenticated.desk.network'
 import { Route as AuthenticatedDeskQueueRouteImport } from './routes/_authenticated.desk.queue'
 import { Route as AuthenticatedDeskSettingsRouteImport } from './routes/_authenticated.desk.settings'
 import { Route as AuthenticatedDeskCasesIndexRouteImport } from './routes/_authenticated.desk.cases.index'
@@ -72,6 +74,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const MonitoringRoute = MonitoringRouteImport.update({
   id: '/monitoring',
   path: '/monitoring',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetworkRoute = NetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -132,6 +139,12 @@ const AuthenticatedDeskMonitoringRoute =
     path: '/desk/monitoring',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedDeskNetworkRoute =
+  AuthenticatedDeskNetworkRouteImport.update({
+    id: '/desk/network',
+    path: '/desk/network',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedDeskQueueRoute = AuthenticatedDeskQueueRouteImport.update({
   id: '/desk/queue',
   path: '/desk/queue',
@@ -176,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/cases': typeof CasesRouteWithChildren
   '/dashboard': typeof DashboardRoute
   '/monitoring': typeof MonitoringRouteWithChildren
+  '/network': typeof NetworkRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/cases/$id': typeof CasesIdRoute
@@ -187,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/desk/cases': typeof AuthenticatedDeskCasesRouteWithChildren
   '/desk/dashboard': typeof AuthenticatedDeskDashboardRoute
   '/desk/monitoring': typeof AuthenticatedDeskMonitoringRouteWithChildren
+  '/desk/network': typeof AuthenticatedDeskNetworkRoute
   '/desk/queue': typeof AuthenticatedDeskQueueRoute
   '/desk/settings': typeof AuthenticatedDeskSettingsRoute
   '/desk/cases/$id': typeof AuthenticatedDeskCasesIdRoute
@@ -200,6 +215,7 @@ export interface FileRoutesByTo {
   '/approvals': typeof ApprovalsRoute
   '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
+  '/network': typeof NetworkRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/cases/$id': typeof CasesIdRoute
@@ -209,6 +225,7 @@ export interface FileRoutesByTo {
   '/desk/approvals': typeof AuthenticatedDeskApprovalsRoute
   '/desk/audit': typeof AuthenticatedDeskAuditRoute
   '/desk/dashboard': typeof AuthenticatedDeskDashboardRoute
+  '/desk/network': typeof AuthenticatedDeskNetworkRoute
   '/desk/queue': typeof AuthenticatedDeskQueueRoute
   '/desk/settings': typeof AuthenticatedDeskSettingsRoute
   '/desk/cases/$id': typeof AuthenticatedDeskCasesIdRoute
@@ -226,6 +243,7 @@ export interface FileRoutesById {
   '/cases': typeof CasesRouteWithChildren
   '/dashboard': typeof DashboardRoute
   '/monitoring': typeof MonitoringRouteWithChildren
+  '/network': typeof NetworkRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/cases/$id': typeof CasesIdRoute
@@ -237,6 +255,7 @@ export interface FileRoutesById {
   '/_authenticated/desk/cases': typeof AuthenticatedDeskCasesRouteWithChildren
   '/_authenticated/desk/dashboard': typeof AuthenticatedDeskDashboardRoute
   '/_authenticated/desk/monitoring': typeof AuthenticatedDeskMonitoringRouteWithChildren
+  '/_authenticated/desk/network': typeof AuthenticatedDeskNetworkRoute
   '/_authenticated/desk/queue': typeof AuthenticatedDeskQueueRoute
   '/_authenticated/desk/settings': typeof AuthenticatedDeskSettingsRoute
   '/_authenticated/desk/cases/$id': typeof AuthenticatedDeskCasesIdRoute
@@ -254,6 +273,7 @@ export interface FileRouteTypes {
     | '/cases'
     | '/dashboard'
     | '/monitoring'
+    | '/network'
     | '/reset-password'
     | '/settings'
     | '/cases/$id'
@@ -265,6 +285,7 @@ export interface FileRouteTypes {
     | '/desk/cases'
     | '/desk/dashboard'
     | '/desk/monitoring'
+    | '/desk/network'
     | '/desk/queue'
     | '/desk/settings'
     | '/desk/cases/$id'
@@ -278,6 +299,7 @@ export interface FileRouteTypes {
     | '/approvals'
     | '/auth'
     | '/dashboard'
+    | '/network'
     | '/reset-password'
     | '/settings'
     | '/cases/$id'
@@ -287,6 +309,7 @@ export interface FileRouteTypes {
     | '/desk/approvals'
     | '/desk/audit'
     | '/desk/dashboard'
+    | '/desk/network'
     | '/desk/queue'
     | '/desk/settings'
     | '/desk/cases/$id'
@@ -303,6 +326,7 @@ export interface FileRouteTypes {
     | '/cases'
     | '/dashboard'
     | '/monitoring'
+    | '/network'
     | '/reset-password'
     | '/settings'
     | '/cases/$id'
@@ -314,6 +338,7 @@ export interface FileRouteTypes {
     | '/_authenticated/desk/cases'
     | '/_authenticated/desk/dashboard'
     | '/_authenticated/desk/monitoring'
+    | '/_authenticated/desk/network'
     | '/_authenticated/desk/queue'
     | '/_authenticated/desk/settings'
     | '/_authenticated/desk/cases/$id'
@@ -331,6 +356,7 @@ export interface RootRouteChildren {
   CasesRoute: typeof CasesRouteWithChildren
   DashboardRoute: typeof DashboardRoute
   MonitoringRoute: typeof MonitoringRouteWithChildren
+  NetworkRoute: typeof NetworkRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
 }
@@ -391,6 +417,13 @@ declare module '@tanstack/react-router' {
       path: '/monitoring'
       fullPath: '/monitoring'
       preLoaderRoute: typeof MonitoringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/network': {
+      id: '/network'
+      path: '/network'
+      fullPath: '/network'
+      preLoaderRoute: typeof NetworkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -468,6 +501,13 @@ declare module '@tanstack/react-router' {
       path: '/desk/monitoring'
       fullPath: '/desk/monitoring'
       preLoaderRoute: typeof AuthenticatedDeskMonitoringRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/desk/network': {
+      id: '/_authenticated/desk/network'
+      path: '/desk/network'
+      fullPath: '/desk/network'
+      preLoaderRoute: typeof AuthenticatedDeskNetworkRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/desk/queue': {
@@ -554,6 +594,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedDeskCasesRoute: typeof AuthenticatedDeskCasesRouteWithChildren
   AuthenticatedDeskDashboardRoute: typeof AuthenticatedDeskDashboardRoute
   AuthenticatedDeskMonitoringRoute: typeof AuthenticatedDeskMonitoringRouteWithChildren
+  AuthenticatedDeskNetworkRoute: typeof AuthenticatedDeskNetworkRoute
   AuthenticatedDeskQueueRoute: typeof AuthenticatedDeskQueueRoute
   AuthenticatedDeskSettingsRoute: typeof AuthenticatedDeskSettingsRoute
 }
@@ -565,6 +606,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedDeskDashboardRoute: AuthenticatedDeskDashboardRoute,
   AuthenticatedDeskMonitoringRoute:
     AuthenticatedDeskMonitoringRouteWithChildren,
+  AuthenticatedDeskNetworkRoute: AuthenticatedDeskNetworkRoute,
   AuthenticatedDeskQueueRoute: AuthenticatedDeskQueueRoute,
   AuthenticatedDeskSettingsRoute: AuthenticatedDeskSettingsRoute,
 }
@@ -608,6 +650,7 @@ const rootRouteChildren: RootRouteChildren = {
   CasesRoute: CasesRouteWithChildren,
   DashboardRoute: DashboardRoute,
   MonitoringRoute: MonitoringRouteWithChildren,
+  NetworkRoute: NetworkRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
 }

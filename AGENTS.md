@@ -65,3 +65,5 @@ use the editor.
 - Case tab 'people' (people-tab.tsx): per person roles, PEP, identity, ownership share/paths from ownershipAnalysis, own documents (checked against their own name), missing ID/address, screening hits by person_id.
 - Required documents (src/lib/required-documents.ts) by legal form, roles and risk feed the Documents control, progress, the request dialog and the checklist panel on the Documents tab.
 - Document cards show whose document it is, a document-specific status label (docStatus_*), Verify/Reject only on pending documents of open cases, company documents first.
+- Workspace transactions load once via txQuery (getDemoTransactions/getPrivateTransactions); used by the case transaction explorer, /network (shared cards, shared people) and the settings what-if tester (re-runs detectMonitoring, never saves).
+- Dashboard: weekly trends + SLA compliance (src/lib/trends.ts), periodic review planner from risk_assessments.next_review, bars link to the filtered lists.

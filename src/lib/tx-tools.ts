@@ -1,0 +1,71 @@
+import { detectMonitoring, type SyntheticTransaction, type RuleParameters } from '@/lib/monitoring-engine';
+
+export type Tx = { id: string; merchant_id: string; amount: number | string; occurred_at: string; type: string; payer_country: string | null; card_fingerprint: string | null; channel: string | null };
+
+export const toSynthetic = (t: Tx): SyntheticTransaction => ({ id: t.id, amount: Number(t.amount), at: t.occurred_at, type: t.type, country: t.payer_country ?? '', card: t.card_fingerprint ?? '', channel: t.channel ?? '' });
+
+export type TxFilter = { type: string; country: string; card: string };
+
+export function filterTx(txs: Tx[], f: TxFilter): Tx[] {
+  const card = f.card.trim().toLowerCase();
+  return txs.filter((t) => (!f.type || t.type === f.type) && (!f.country || t.payer_country === f.country) && (!card || (t.card_fingerprint ?? '').toLowerCase().includes(card)));
+}
+
+/** Totals per calendar month, in date order. */
+export function monthlyTotals(txs: Tx[]): { month: string; total: number; count: number }[] {
+  const m = new Map<string, { total: number; count: number }>();
+  for (const t of txs) {
+    const k = t.occurred_at.slice(0, 7);
+    const cur = m.get(k) ?? { total: 0, count: 0 };
+    cur.total += Number(t.amount);
+    cur.count += 1;
+    m.set(k, cur);
+  }
+  return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([month, v]) => ({ month, ...v }));
+}
+
+export function toCsv(txs: Tx[]): string {
+  const head = 'date,type,amount,payer_country,card_fingerprint,channel';
+  const esc = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  return [head, ...txs.map((t) => [t.occurred_at, t.type, String(t.amount), t.payer_country ?? '', t.card_fingerprint ?? '', t.channel ?? ''].map(esc).join(','))].join('\n');
+}
+
+/** Cards used at more than one merchant: the classic mule / collusion signal. */
+export function sharedCards(txs: Tx[]) {
+  const byCard = new Map<string, Map<string, { count: number; amount: number }>>();
+  for (const t of txs) {
+    if (!t.card_fingerprint) continue;
+    const per = byCard.get(t.card_fingerprint) ?? new Map();
+    const cur = per.get(t.merchant_id) ?? { count: 0, amount: 0 };
+    cur.count += 1;
+    cur.amount += Number(t.amount);
+    per.set(t.merchant_id, cur);
+    byCard.set(t.card_fingerprint, per);
+  }
+  return [...byCard.entries()]
+    .filter(([, per]) => per.size > 1)
+    .map(([card, per]) => ({ card, merchants: [...per.entries()].map(([merchantId, v]) => ({ merchantId, ...v })), count: [...per.values()].reduce((s, v) => s + v.count, 0), amount: [...per.values()].reduce((s, v) => s + v.amount, 0) }))
+    .sort((a, b) => b.merchants.length - a.merchants.length || b.count - a.count);
+}
+
+/** The same person (name and date of birth) on more than one merchant: nominee or front-person signal. */
+export function sharedPeople(persons: { id: string; merchant_id: string; full_name: string; date_of_birth?: string | null; roles?: string[] | null }[]) {
+  const key = (p: { full_name: string; date_of_birth?: string | null }) => `${p.full_name.trim().toLowerCase()}|${p.date_of_birth ?? ''}`;
+  const groups = new Map<string, typeof persons>();
+  for (const p of persons) groups.set(key(p), [...(groups.get(key(p)) ?? []), p]);
+  return [...groups.values()].filter((g) => new Set(g.map((p) => p.merchant_id)).size > 1).map((g) => ({ name: g[0]!.full_name, dob: g[0]!.date_of_birth ?? null, entries: g }));
+}
+
+type Rule = { code: string; enabled: boolean; parameters: RuleParameters };
+
+/** Re-runs the monitoring rules over every merchant with changed parameters, without saving anything. */
+export function whatIf(txs: Tx[], merchants: { id: string; expected_volume: number | string; created_at: string; legal_name: string }[], rules: Rule[], code: string, params: RuleParameters, now: Date) {
+  const byMerchant = new Map<string, SyntheticTransaction[]>();
+  for (const t of txs) byMerchant.set(t.merchant_id, [...(byMerchant.get(t.merchant_id) ?? []), toSynthetic(t)]);
+  const run = (rs: Rule[]) =>
+    merchants.filter((m) => detectMonitoring(byMerchant.get(m.id) ?? [], Number(m.expected_volume), m.created_at, rs, now).some((f) => f.rule === code)).map((m) => m.legal_name);
+  const only = rules.filter((r) => r.code === code).map((r) => ({ ...r, enabled: true }));
+  const before = run(only);
+  const after = run(only.map((r) => ({ ...r, parameters: { ...r.parameters, ...params } })));
+  return { before, after, added: after.filter((n) => !before.includes(n)), removed: before.filter((n) => !after.includes(n)) };
+}

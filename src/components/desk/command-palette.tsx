@@ -19,6 +19,7 @@ export function CommandPalette({ data, demo, open, onClose }: { data: Data | und
       { kind: 'page', id: demo ? '/cases' : '/desk/cases', title: t('cases'), subtitle: t('page') },
       { kind: 'page', id: demo ? '/monitoring' : '/desk/monitoring', title: t('monitoring'), subtitle: t('page') },
       { kind: 'page', id: demo ? '/approvals' : '/desk/approvals', title: t('approvals'), subtitle: t('page') },
+      { kind: 'page', id: demo ? '/network' : '/desk/network', title: t('net_title'), subtitle: t('page') },
       { kind: 'page', id: demo ? '/dashboard' : '/desk/dashboard', title: t('dashboard'), subtitle: t('page') },
       { kind: 'page', id: demo ? '/settings' : '/desk/settings', title: t('settings'), subtitle: t('page') },
       ...(demo ? [{ kind: 'page' as const, id: '/about', title: t('aboutTitle'), subtitle: t('page') }] : []),

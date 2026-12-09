@@ -8,12 +8,16 @@ import { fill } from '@/lib/alert-explain';
 import { percent, ruleText, sortRules } from '@/lib/config-text';
 import { Panel, Notice, Badge } from './primitives';
 
+export function useConfiguration(demo: boolean) {
+  const demoFn = useServerFn(getDemoConfiguration);
+  const privateFn = useServerFn(getConfiguration);
+  return useQuery({ queryKey: ['configuration', demo ? 'demo' : 'private'], queryFn: () => (demo ? demoFn() : privateFn()) });
+}
+
 /** Read-only view of the live workspace configuration for the demo and for non-owners. */
 export function ConfigSummary({ demo }: { demo: boolean }) {
   const { t, language } = useI18n();
-  const demoFn = useServerFn(getDemoConfiguration);
-  const privateFn = useServerFn(getConfiguration);
-  const config = useQuery({ queryKey: ['configuration', demo ? 'demo' : 'private'], queryFn: () => (demo ? demoFn() : privateFn()) });
+  const config = useConfiguration(demo);
   const s = config.data?.settings;
   const rules = sortRules(config.data?.rules ?? []);
   const years = (n: number) => fill(t(n === 1 ? 'yearOne' : 'yearMany'), { n });
