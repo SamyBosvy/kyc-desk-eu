@@ -89,3 +89,6 @@ use the editor.
 - Case-level screens load only their merchant's transactions (txForQuery); transaction pages are fetched in parallel after a count.
 - Two guided tours share tour.tsx: 'tour' (product tour) and 'story' (investigation from the network view to the report awaiting validation); state is stored as name:step.
 - A live relationship with an open review case (facts.previous_case_id) shows 'Review in progress' in the planner and on its case, instead of its cycle date.
+- A load error whose message contains NOT_FOUND shows "This case/alert does not exist" (errors.tsx), not the generic error.
+- Report sections render through orderedSections(); the demo's translated copy is only for ALT-2026-006, every other draft shows its own text.
+- The documents control separates missing required documents from documents to review (ControlState.missing, controlCountLabel). The tax control also needs the FATCA/CRS self-certification on file.
