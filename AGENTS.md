@@ -67,3 +67,6 @@ use the editor.
 - Document cards show whose document it is, a document-specific status label (docStatus_*), Verify/Reject only on pending documents of open cases, company documents first.
 - Workspace transactions load once via txQuery (getDemoTransactions/getPrivateTransactions); used by the case transaction explorer, /network (shared cards, shared people) and the settings what-if tester (re-runs detectMonitoring, never saves).
 - Dashboard: weekly trends + SLA compliance (src/lib/trends.ts), periodic review planner from risk_assessments.next_review, bars link to the filtered lists.
+- Memo saves insert a new memos row (sections._saved_at, ai_used = AI suggestion accepted); latestMemo/memoVersions in src/lib/memo-history.ts. Never update memos in place.
+- Approval conditions are stored in merchants.facts.conditions by submitDecision; ConditionsPanel computes cap breaches from transactions. "Check my memo" is rule-based (src/lib/memo-check.ts), not AI.
+- Screening: company name hits have person_id null; MatchExplain shows which identifiers agree. Report drafts show the Tracfin-style fixed blocks (report-structure.tsx); typology is stored in sections.typology.
