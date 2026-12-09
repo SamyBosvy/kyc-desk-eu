@@ -6,9 +6,12 @@ const Context=createContext({language:'en' as Language,setLanguage:(_l:Language)
 export function I18nProvider({children}:{children:ReactNode}){
  const [language,setLanguage]=useState<Language>('en'); const [theme,setTheme]=useState('light');
  useEffect(()=>{document.documentElement.lang=language;},[language]);
+ const [themeChosen,setThemeChosen]=useState(false);
+ useEffect(()=>{let saved:string|null=null;try{saved=localStorage.getItem('kyc-theme');}catch{/* storage unavailable */}if(saved==='dark'||saved==='light'){setTheme(saved);setThemeChosen(true);return;}const mq=window.matchMedia('(prefers-color-scheme: dark)');setTheme(mq.matches?'dark':'light');const on=(e:MediaQueryListEvent)=>{setTheme(e.matches?'dark':'light');};mq.addEventListener('change',on);return ()=>mq.removeEventListener('change',on);},[]);
  useEffect(()=>{document.documentElement.classList.toggle('dark',theme==='dark');},[theme]);
+ const chooseTheme=(value:string)=>{setTheme(value);setThemeChosen(true);try{localStorage.setItem('kyc-theme',value);}catch{/* storage unavailable */}};void themeChosen;
  const t=(key:string)=>{const k=key as TranslationKey;return (language==='fr'?fr[k]:en[k])??key;};
- return <Context.Provider value={{language,setLanguage,theme,setTheme,t}}>{children}</Context.Provider>;
+ return <Context.Provider value={{language,setLanguage,theme,setTheme:chooseTheme,t}}>{children}</Context.Provider>;
 }
 export const useI18n=()=>useContext(Context);
 export const currency=(n:number,lang:string)=>new Intl.NumberFormat(lang==='fr'?'fr-FR':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);

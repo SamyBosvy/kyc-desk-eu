@@ -70,3 +70,4 @@ use the editor.
 - Memo saves insert a new memos row (sections._saved_at, ai_used = AI suggestion accepted); latestMemo/memoVersions in src/lib/memo-history.ts. Never update memos in place.
 - Approval conditions are stored in merchants.facts.conditions by submitDecision; ConditionsPanel computes cap breaches from transactions. "Check my memo" is rule-based (src/lib/memo-check.ts), not AI.
 - Screening: company name hits have person_id null; MatchExplain shows which identifiers agree. Report drafts show the Tracfin-style fixed blocks (report-structure.tsx); typology is stored in sections.typology.
+- Polish: theme follows prefers-color-scheme unless the user picks one (localStorage kyc-theme); defaultPendingComponent = PageSkeleton; keyboard shortcuts in layout (g+q/c/m/a/d/n, j/k, ?); stable merchant tile colour = tileTone(id); print and phone styles in styles.css. The "Edit with Lovable" badge is hidden from Lovable's project settings, never with CSS.
