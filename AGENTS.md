@@ -72,3 +72,4 @@ use the editor.
 - Screening: company name hits have person_id null; MatchExplain shows which identifiers agree. Report drafts show the Tracfin-style fixed blocks (report-structure.tsx); typology is stored in sections.typology.
 - Polish: theme follows prefers-color-scheme unless the user picks one (localStorage kyc-theme); defaultPendingComponent = PageSkeleton; keyboard shortcuts in layout (g+q/c/m/a/d/n, j/k, ?); stable merchant tile colour = tileTone(id); print and phone styles in styles.css. The "Edit with Lovable" badge is hidden from Lovable's project settings, never with CSS.
 - 'ZZ' is the training data's fictional high-risk jurisdiction; show it with countryCode() (src/lib/country.ts), never as a bare code.
+- The database API returns at most 1000 rows per request: page with .range() for anything that can exceed it (see readTransactions).
