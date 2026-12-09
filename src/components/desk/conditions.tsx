@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { ShieldCheck, AlertTriangle } from 'lucide-react';
 import { useI18n, currency, dateLabel } from '@/lib/i18n';
-import { txQuery } from '@/lib/desk.queries';
+import { txForQuery } from '@/lib/desk.queries';
 import { deskNow, dayKey } from '@/lib/clock';
 import { conditionStatus, type CaseConditions } from '@/lib/conditions';
 import { fill } from '@/lib/alert-explain';
@@ -23,7 +23,7 @@ export function ConditionsFields({ value, onChange }: { value: CaseConditions; o
 /** The conditions agreed at approval and whether the merchant is keeping to them. */
 export function ConditionsPanel({ conditions, merchantId, demo }: { conditions: CaseConditions; merchantId: string; demo: boolean }) {
   const { t, language } = useI18n();
-  const tx = useQuery(txQuery(demo));
+  const tx = useQuery(txForQuery(demo, [merchantId]));
   const st = conditionStatus(conditions, (tx.data ?? []).filter((x) => x.merchant_id === merchantId), dayKey(deskNow(demo)));
   const month = (k: string) => new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(k + '-01T00:00:00Z'));
   const ok = !st.breaches.length && !st.expired && !st.followUpDue;

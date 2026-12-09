@@ -86,3 +86,4 @@ use the editor.
 - Each screening run is appended to facts.screening_runs (last 20); the Screening tab shows the log per subject.
 - Approval conditions are checked live (attention item 'conditions'): cap breach from transactions, overdue follow-up or expired conditions.
 - Official high-risk country lists live in lib/risk-lists.ts with their dates and sources: update after each FATF plenary and EU amendment. EDD countries = FATF call for action + EU list (grey list is a risk factor only).
+- Case-level screens load only their merchant's transactions (txForQuery); transaction pages are fetched in parallel after a count.

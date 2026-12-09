@@ -2,16 +2,16 @@ import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Download, Search } from 'lucide-react';
 import { useI18n, currency } from '@/lib/i18n';
-import { txQuery } from '@/lib/desk.queries';
+import { txForQuery } from '@/lib/desk.queries';
 import { filterTx, monthlyTotals, toCsv, type TxFilter } from '@/lib/tx-tools';
 import { downloadText } from '@/lib/download';
 import { countryCode } from '@/lib/country';
 import { Panel } from './primitives';
 
 /** Every transaction of one merchant, with filters, monthly totals against the declared volume and CSV export. */
-export function TxExplorer({ merchantId, reference, declared, demo }: { merchantId: string; reference: string; declared: number; demo: boolean }) {
+export function TxExplorer({ merchantId, reference, declared, demo, live = true }: { merchantId: string; reference: string; declared: number; demo: boolean; live?: boolean }) {
   const { t, language } = useI18n();
-  const q = useQuery(txQuery(demo));
+  const q = useQuery(txForQuery(demo, [merchantId]));
   const all = useMemo(() => (q.data ?? []).filter((x) => x.merchant_id === merchantId), [q.data, merchantId]);
   const [f, setF] = useState<TxFilter>({ type: '', country: '', card: '' });
   const [shown, setShown] = useState(25);
@@ -24,6 +24,7 @@ export function TxExplorer({ merchantId, reference, declared, demo }: { merchant
   const dt = (s: string) => new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Dublin' }).format(new Date(s));
   return (
     <Panel title={t('tx_title')} subtitle={q.isLoading ? t('loading') : `${rows.length} / ${all.length}`} action={<button className="button secondary" disabled={!rows.length} onClick={() => downloadText(`${reference}-transactions.csv`, toCsv(rows))}><Download size={14} />CSV</button>}>
+      {!q.isLoading && all.length === 0 ? <p className="muted">{t(live ? 'em_noTx' : 'em_notLive')}</p> : <>
       <div className="tx-filters">
         <select aria-label={t('txType')} value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>
           <option value="">{t('tx_allTypes')}</option>
@@ -55,6 +56,7 @@ export function TxExplorer({ merchantId, reference, declared, demo }: { merchant
         </table>
       </div>
       {rows.length > shown && <button className="button ghost" onClick={() => setShown(shown + 50)}>{t('tx_more')}</button>}
+    </>}
     </Panel>
   );
 }
