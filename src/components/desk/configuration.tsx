@@ -4,6 +4,7 @@ import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
 import { X, Plus } from 'lucide-react';
 import { getConfiguration, updateConfiguration, updateMonitoringRule } from '@/lib/actions.functions';
+import { eddCountries } from '@/lib/risk-lists';
 import { useI18n } from '@/lib/i18n';
 import { fill } from '@/lib/alert-explain';
 import { Panel, Notice } from './primitives';
@@ -80,7 +81,7 @@ export function ConfigurationEditor() {
           ))}
         </div>
         <h3 className="cfg-h">{t('highRiskCountries')}</h3>
-        <Chips values={cfg.high_risk_countries} onChange={(v) => set('high_risk_countries', v)} placeholder={t('cfg_countryHint')} />
+        <Chips values={cfg.high_risk_countries} onChange={(v) => set('high_risk_countries', v)} placeholder={t('cfg_countryHint')} /><button type="button" className="button ghost" onClick={() => set('high_risk_countries', eddCountries(cfg.high_risk_countries.filter((c) => c === 'ZZ')))}>{t('rl_apply')}</button>
         <h3 className="cfg-h">{t('riskMcc')}</h3>
         <Chips values={cfg.high_risk_mcc} onChange={(v) => set('high_risk_mcc', v)} placeholder={t('cfg_mccHint')} />
         <h3 className="cfg-h">{t('watchlists')}</h3>

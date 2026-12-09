@@ -478,3 +478,10 @@ a.chart-row:hover{background:var(--muted)}
 .sl-runs{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:12px}
 .sl-runs li{display:flex;gap:12px;flex-wrap:wrap}
 .sl-runs time{color:var(--muted-foreground);min-width:150px}
+
+.rl-lists{display:grid;gap:18px}
+.rl-lists h3{font-size:14px;margin:0 0 4px}
+.rl-lists .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rl-lists .chip{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--border);color:var(--muted-foreground)}
+.rl-lists .chip.on{background:color-mix(in srgb,var(--danger) 12%,transparent);border-color:color-mix(in srgb,var(--danger) 40%,var(--border));color:var(--foreground)}
+.rl-note{margin-top:14px;font-size:12px}
