@@ -51,3 +51,19 @@ describe('sorting and bell',()=>{
     expect(n.find(x=>x.key==='conditions')?.names).toEqual(['S']);
   });
 });
+import {localText} from '@/lib/demo-fr';
+import {en} from '@/locales/en';
+import {fr} from '@/locales/fr';
+describe('French text',()=>{
+  it('uses the French version of demo text and one half of bilingual notes',()=>{
+    expect(localText('Domestic PEP: regional tourism board member since 2021.','fr')).toBe('PPE nationale\u202f: membre du comité régional du tourisme depuis 2021.');
+    expect(localText('Domestic PEP: regional tourism board member since 2021.','en')).toBe('Domestic PEP: regional tourism board member since 2021.');
+    expect(localText('Same identity / Identité concordante','fr')).toBe('Identité concordante');
+    expect(localText('Typed by a user','fr')).toBe('Typed by a user');
+  });
+  it('French strings use a narrow space before : ; ? !',()=>{
+    const bad=Object.entries(fr as Record<string,string>).filter(([,v])=>typeof v==='string'&&/\S [:;?!](\s|$)/.test(v)).map(([k])=>k);
+    expect(bad).toEqual([]);
+    expect(Object.keys(en).length).toBe(Object.keys(fr).length);
+  });
+});

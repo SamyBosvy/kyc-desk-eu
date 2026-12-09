@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ShieldCheck, AlertTriangle } from 'lucide-react';
 import { useI18n, currency, dateLabel } from '@/lib/i18n';
 import { txForQuery } from '@/lib/desk.queries';
+import { localText } from '@/lib/demo-fr';
 import { deskNow, dayKey } from '@/lib/clock';
 import { conditionStatus, type CaseConditions } from '@/lib/conditions';
 import { fill } from '@/lib/alert-explain';
@@ -31,7 +32,7 @@ export function ConditionsPanel({ conditions, merchantId, demo }: { conditions: 
     <Panel title={t('cd_title')} action={ok ? <span className="badge risk-low"><ShieldCheck size={11} /> {t('cd_ok')}</span> : <span className="badge risk-high"><AlertTriangle size={11} /> {t('cd_attention')}</span>}>
       <dl className="person-facts">
         <div><dt>{t('cd_cap')}</dt><dd>{conditions.volume_cap ? currency(conditions.volume_cap, language) : '—'}</dd></div>
-        <div><dt>{t('cd_restrictions')}</dt><dd>{conditions.restrictions || '—'}</dd></div>
+        <div><dt>{t('cd_restrictions')}</dt><dd>{localText(conditions.restrictions, language) || '—'}</dd></div>
         <div><dt>{t('cd_expires')}</dt><dd>{conditions.expires_on ? dateLabel(conditions.expires_on, language) : '—'}{st.expired && <strong className="ko"> · {t('cd_expired')}</strong>}</dd></div>
         <div><dt>{t('cd_followUp')}</dt><dd>{conditions.follow_up_on ? dateLabel(conditions.follow_up_on, language) : '—'}{st.followUpDue && <strong className="ko"> · {t('cd_due')}</strong>}</dd></div>
       </dl>

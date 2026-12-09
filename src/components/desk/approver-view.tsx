@@ -2,6 +2,7 @@ import { CheckCircle2, AlertTriangle, MinusCircle } from 'lucide-react';
 import { useI18n, currency } from '@/lib/i18n';
 import type { ControlState } from '@/lib/case-controls';
 import type { CaseConditions } from '@/lib/conditions';
+import {localText} from '@/lib/demo-fr';
 import { Badge } from './primitives';
 
 /** What the approver needs side by side: the analyst's proposal on the left, the state of every control on the right. */
@@ -17,7 +18,7 @@ export function ApproverView({ outcome, rationale, preparedBy, controls, conditi
         {conditions && (
           <ul className="av-conditions">
             {conditions.volume_cap ? <li>{t('cd_cap')}: {currency(Number(conditions.volume_cap), language)}</li> : null}
-            {conditions.restrictions ? <li>{conditions.restrictions}</li> : null}
+            {conditions.restrictions ? <li>{localText(conditions.restrictions,language)}</li> : null}
           </ul>
         )}
       </section>

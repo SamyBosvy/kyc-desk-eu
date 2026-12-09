@@ -7,11 +7,12 @@ import { useI18n } from '@/lib/i18n';
 import { saveEddAnswers } from '@/lib/actions.functions';
 import { eddQuestions, eddProgress, MIN_ANSWER, type EddAnswers } from '@/lib/edd-questions';
 import { fill } from '@/lib/alert-explain';
+import {localText} from '@/lib/demo-fr';
 import { Panel } from './primitives';
 
 /** Enhanced due diligence questions for this case's triggers, each with its answer and an evidence tick. */
 export function EddQuestionnaire({ id, triggers, saved, readonly }: { id: string; triggers: { key: string }[]; saved: EddAnswers | undefined; readonly: boolean }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const questions = eddQuestions(triggers);
   const [answers, setAnswers] = useState<EddAnswers>(saved ?? {});
   const progress = eddProgress(questions, answers);
@@ -30,7 +31,7 @@ export function EddQuestionnaire({ id, triggers, saved, readonly }: { id: string
             <li key={q} className={ok ? 'done' : ''}>
               <div className="edd-q">{ok ? <CheckCircle2 size={15} /> : <Circle size={15} />}<div><strong>{t(q)}</strong><small>{t(q + 'Hint')}</small></div></div>
               {readonly ? (
-                <p className={a?.text ? 'edd-a' : 'edd-a muted'}>{a?.text || t('eq_noAnswer')}{a?.evidence && <em className="edd-ev">{t('eq_evidence')}</em>}</p>
+                <p className={a?.text ? 'edd-a' : 'edd-a muted'}>{localText(a?.text,language) || t('eq_noAnswer')}{a?.evidence && <em className="edd-ev">{t('eq_evidence')}</em>}</p>
               ) : (
                 <>
                   <textarea aria-label={t(q)} value={a?.text ?? ''} onChange={(e) => set(q, { text: e.target.value })} rows={2} />
