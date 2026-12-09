@@ -6,6 +6,7 @@ import { getDemoConfiguration } from '@/lib/desk.functions';
 import { useI18n, currency } from '@/lib/i18n';
 import { fill } from '@/lib/alert-explain';
 import { percent, ruleText, sortRules } from '@/lib/config-text';
+import { countryCode } from '@/lib/country';
 import { Panel, Notice, Badge } from './primitives';
 
 export function useConfiguration(demo: boolean) {
@@ -32,7 +33,7 @@ export function ConfigSummary({ demo }: { demo: boolean }) {
         ['reviewPeriods', ['high', 'medium', 'low'].filter((k) => review[k]).map((k) => `${t(k)} ${years(review[k]!)}`).join(' · ')],
         ['riskWeights', Object.entries(weights).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${t(weightLabel[k] ?? k)} ${percent(v, language)}`).join(' · ')],
         ['eddVolumeMultiple', `${s.volume_edd_multiple}×`],
-        ['highRiskCountries', (s.high_risk_countries ?? []).join(', ') || '—'],
+        ['highRiskCountries', (s.high_risk_countries ?? []).map((c: string) => countryCode(c, t)).join(', ') || '—'],
         ['riskMcc', (s.high_risk_mcc ?? []).join(', ') || '—'],
       ]
     : [];

@@ -5,6 +5,7 @@ import { useI18n, currency } from '@/lib/i18n';
 import { txQuery } from '@/lib/desk.queries';
 import { filterTx, monthlyTotals, toCsv, type TxFilter } from '@/lib/tx-tools';
 import { downloadText } from '@/lib/download';
+import { countryCode } from '@/lib/country';
 import { Panel } from './primitives';
 
 /** Every transaction of one merchant, with filters, monthly totals against the declared volume and CSV export. */
@@ -30,7 +31,7 @@ export function TxExplorer({ merchantId, reference, declared, demo }: { merchant
         </select>
         <select aria-label={t('country')} value={f.country} onChange={(e) => setF({ ...f, country: e.target.value })}>
           <option value="">{t('tx_allCountries')}</option>
-          {countries.map((x) => <option key={x} value={x}>{x}</option>)}
+          {countries.map((x) => <option key={x} value={x}>{countryCode(x, t)}</option>)}
         </select>
         <label className="tx-search"><Search size={13} /><input placeholder={t('tx_card')} value={f.card} onChange={(e) => setF({ ...f, card: e.target.value })} /></label>
       </div>
@@ -48,7 +49,7 @@ export function TxExplorer({ merchantId, reference, declared, demo }: { merchant
           <thead><tr><th>{t('date')}</th><th>{t('txType')}</th><th>{t('amount')}</th><th>{t('country')}</th><th>{t('tx_card')}</th></tr></thead>
           <tbody>
             {[...rows].reverse().slice(0, shown).map((x) => (
-              <tr key={x.id}><td>{dt(x.occurred_at)}</td><td>{t(x.type)}</td><td className="mono">{currency(Number(x.amount), language)}</td><td>{x.payer_country ?? '—'}</td><td className="mono">{x.card_fingerprint ?? '—'}</td></tr>
+              <tr key={x.id}><td>{dt(x.occurred_at)}</td><td>{t(x.type)}</td><td className="mono">{currency(Number(x.amount), language)}</td><td>{countryCode(x.payer_country, t)}</td><td className="mono">{x.card_fingerprint ?? '—'}</td></tr>
             ))}
           </tbody>
         </table>

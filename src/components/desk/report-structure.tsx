@@ -1,5 +1,6 @@
 import { Building2, Landmark, Receipt, Tag } from 'lucide-react';
 import { useI18n, currency } from '@/lib/i18n';
+import { countryCode } from '@/lib/country';
 
 type Tx = { id: string; occurred_at: string; type: string; amount: number | string; payer_country?: string | null; card_fingerprint?: string | null };
 
@@ -24,7 +25,7 @@ export function ReportStructure({ alertRef, rule, merchant, persons, txs, typolo
       </section>
       <section className="sar-block">
         <h3><Receipt size={14} /> 3. {t('sar_operations')} <span className="muted">· {txs.length} · {currency(Math.round(total), language)}</span></h3>
-        <div className="table-wrap"><table className="data-table compact"><thead><tr><th>{t('date')}</th><th>{t('txType')}</th><th>{t('amount')}</th><th>{t('country')}</th></tr></thead><tbody>{txs.slice(0, 40).map((x) => <tr key={x.id}><td>{dt(x.occurred_at)}</td><td>{t(x.type)}</td><td className="mono">{currency(Number(x.amount), language)}</td><td>{x.payer_country ?? '—'}</td></tr>)}</tbody></table></div>
+        <div className="table-wrap"><table className="data-table compact"><thead><tr><th>{t('date')}</th><th>{t('txType')}</th><th>{t('amount')}</th><th>{t('country')}</th></tr></thead><tbody>{txs.slice(0, 40).map((x) => <tr key={x.id}><td>{dt(x.occurred_at)}</td><td>{t(x.type)}</td><td className="mono">{currency(Number(x.amount), language)}</td><td>{countryCode(x.payer_country, t)}</td></tr>)}</tbody></table></div>
       </section>
       <section className="sar-block">
         <h3><Tag size={14} /> 4. {t('sar_typology')}</h3>

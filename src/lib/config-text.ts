@@ -1,4 +1,5 @@
 import { fill } from '@/lib/alert-explain';
+import { countryCode } from '@/lib/country';
 
 type Params = Record<string, unknown>;
 const RULE_ORDER = ['structuring', 'rapid', 'mule', 'corridor', 'spike', 'refund'];
@@ -23,7 +24,7 @@ export function ruleText(code: string, params: Params, t: (k: string) => string,
     case 'mule':
       return fill(t('rule_mule'), { cards: num('cards'), countries: num('countries'), age: num('merchant_age_days') });
     case 'corridor':
-      return fill(t('rule_corridor'), { countries: Array.isArray(p['countries']) ? (p['countries'] as string[]).join(', ') : '—' });
+      return fill(t('rule_corridor'), { countries: Array.isArray(p['countries']) ? (p['countries'] as string[]).map((c) => countryCode(c, t)).join(', ') : '—' });
     case 'spike':
       return fill(t('rule_spike'), { multiple: num('multiple') });
     case 'refund':
