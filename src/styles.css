@@ -441,3 +441,18 @@ a.chart-row:hover{background:var(--muted)}
 .due-kind.idExpiry{background:color-mix(in srgb,oklch(0.75 0.15 75) 22%,transparent);color:oklch(0.5 0.12 70)}
 .due-kind.followUp,.due-kind.conditionsEnd{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)}
 .plan-month.overdue .due-kind{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
+
+/* EDD questionnaire */
+.edd-meter{height:6px;border-radius:999px;background:var(--muted);overflow:hidden;margin-bottom:14px}
+.edd-meter span{display:block;height:100%;background:var(--primary);transition:width .3s}
+.edd-questions{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:14px}
+.edd-questions li{border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.edd-questions li.done{border-color:color-mix(in srgb,oklch(0.65 0.14 150) 45%,var(--border))}
+.edd-q{display:flex;gap:10px;align-items:flex-start}
+.edd-q svg{margin-top:2px;flex:none;color:var(--muted-foreground)}
+.edd-questions li.done .edd-q svg{color:oklch(0.6 0.14 150)}
+.edd-q small{display:block;color:var(--muted-foreground);font-size:12px;margin-top:2px}
+.edd-a{margin:0;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.edd-ev{display:inline-block;font-style:normal;font-size:10px;font-weight:600;margin-left:8px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,oklch(0.65 0.14 150) 18%,transparent);color:oklch(0.45 0.12 150)}
+.edd-questions textarea{width:100%}
+.check-line{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted-foreground)}
