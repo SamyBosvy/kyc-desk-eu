@@ -7,12 +7,14 @@ import { deskQuery, txQuery } from '@/lib/desk.queries';
 import { sharedCards, sharedPeople } from '@/lib/tx-tools';
 import { fill } from '@/lib/alert-explain';
 import { Panel, Empty, Notice } from './primitives';
+import { useStartTour } from './tour';
 
 /** Links between merchants: cards paying at several merchants and the same person on several cases. */
 export function NetworkPage({ demo = true }: { demo?: boolean }) {
   const { t, language } = useI18n();
   const { data } = useSuspenseQuery(deskQuery(demo));
   const [focus, setFocus] = useState<string | null>(null);
+  const startStory = useStartTour('story');
   const tx = useQuery(txQuery(demo));
   const cards = sharedCards(tx.data ?? []);
   const people = sharedPeople(data.persons);
@@ -33,7 +35,7 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
   const focused = focus ? name(focus) : undefined;
   return (
     <>
-      <div className="page-heading"><div><div className="eyebrow">{t('monitoring')}</div><h1>{t('net_title')}</h1><p>{t('net_sub')}</p></div></div>
+      <div className="page-heading"><div><div className="eyebrow">{t('monitoring')}</div><h1>{t('net_title')}</h1><p>{t('net_sub')}</p></div>{demo && <button className="button secondary" onClick={startStory}>{t('aboutStory')}</button>}</div>
       <Notice>{t('net_explain')}</Notice>
       {links.length > 0 && (
         <Panel title={t('net_map')} subtitle={t('net_mapHint')} action={focus ? <button className="button ghost small" onClick={() => setFocus(null)}>{t('net_clear')}</button> : undefined}>

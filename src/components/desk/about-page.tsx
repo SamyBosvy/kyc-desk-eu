@@ -8,6 +8,7 @@ import { useStartTour } from './tour';
 export function AboutPage() {
   const { t, language, setLanguage } = useI18n();
   const startTour = useStartTour();
+  const startStory = useStartTour('story');
   const proofs = [
     { icon: Users, title: 'proofFourEyes', body: 'proofFourEyesBody' },
     { icon: ScrollText, title: 'proofAudit', body: 'proofAuditBody' },
@@ -41,6 +42,10 @@ export function AboutPage() {
           <button className="button primary" onClick={startTour}>
             <Compass size={15} />
             {t('aboutTour')}
+          </button>
+          <button className="button secondary" onClick={startStory}>
+            <Waypoints size={15} />
+            {t('aboutStory')}
           </button>
           <Link to="/" className="button secondary">
             <PlayCircle size={15} />
