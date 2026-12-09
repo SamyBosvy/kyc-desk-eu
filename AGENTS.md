@@ -99,3 +99,4 @@ use the editor.
 - Decided cases sort below open ones by deadline, like finished alerts. The bell includes condition breaches and names reports waiting for validation.
 - Stored demo text is shown through localText() (lib/demo-fr.ts): French version when the interface is French, one half of "English / Français" notes. Add new demo strings there.
 - French strings put a narrow no-break space ( ) before : ; ? ! (a test checks it).
+- Detail loaders wrap the query in orNotFound(): a missing case or alert is a 404 with its own message.
