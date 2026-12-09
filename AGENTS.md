@@ -81,3 +81,4 @@ use the editor.
 - Loading placeholders are shaped per page (skeletonKind). Phone bottom bar uses short_* labels; analyst names use shortName().
 - Live relationships carry facts.relationship_established_at; rules that look at merchant age use relationshipStart(). The dashboard's due-diligence panel (dueItems) lists reviews, condition dates and IDs expiring within 120 days.
 - EDD needs every questionnaire answer (lib/edd-questions.ts, stored in facts.edd_answers) with evidence before it can be completed.
+- Decided cases are read-only in the database, so a periodic review is a new case (startPeriodicReview) that carries profile, people and ownership, links back via facts.previous_case_id, and collects documents again.
