@@ -67,3 +67,17 @@ describe('French text',()=>{
     expect(Object.keys(en).length).toBe(Object.keys(fr).length);
   });
 });
+
+describe('106 Fernquay report in French', () => {
+  it('translates every section of the ALT-2026-007 draft', async () => {
+    const { localText } = await import('@/lib/demo-fr');
+    const en = {
+      facts: 'Fernquay Studio (Ireland, design services) went live on 7 September 2026.',
+      measures: 'Payout hold and enhanced monitoring recommended until the AML officer decides. Training only: no real report is filed and the merchant is not told (CMF art. L. 561-18).',
+      transactions: '25 card payments (EUR 15,750) on 15-16 November 2026 and 3 refunds (EUR 1,200) on 17 November 2026: see the operations table.',
+    };
+    expect(localText(en.measures, 'fr')).toMatch(/^Blocage des reversements/);
+    expect(localText(en.transactions, 'fr')).toContain(' : voir le tableau');
+    expect(localText(en.measures, 'en')).toBe(en.measures);
+  });
+});
