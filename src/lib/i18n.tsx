@@ -1,6 +1,7 @@
 import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
 import {fr,type TranslationKey} from '@/locales/fr';
 import {en} from '@/locales/en';
+import {extraEn,extraFr} from '@/locales/extra';
 type Language='fr'|'en';
 const Context=createContext({language:'en' as Language,setLanguage:(_l:Language)=>{},theme:'light',setTheme:(_t:string)=>{},t:(k:string):string=>k});
 export function I18nProvider({children}:{children:ReactNode}){
@@ -13,7 +14,7 @@ export function I18nProvider({children}:{children:ReactNode}){
  useEffect(()=>{let saved:string|null=null;try{saved=localStorage.getItem('kyc-theme');}catch{/* storage unavailable */}if(saved==='dark'||saved==='light'){setTheme(saved);setThemeChosen(true);return;}const mq=window.matchMedia('(prefers-color-scheme: dark)');setTheme(mq.matches?'dark':'light');const on=(e:MediaQueryListEvent)=>{setTheme(e.matches?'dark':'light');};mq.addEventListener('change',on);return ()=>mq.removeEventListener('change',on);},[]);
  useEffect(()=>{document.documentElement.classList.toggle('dark',theme==='dark');},[theme]);
  const chooseTheme=(value:string)=>{setTheme(value);setThemeChosen(true);try{localStorage.setItem('kyc-theme',value);}catch{/* storage unavailable */}};void themeChosen;
- const t=(key:string)=>{const k=key as TranslationKey;return (language==='fr'?fr[k]:en[k])??key;};
+ const t=(key:string)=>{const k=key as TranslationKey;return (language==='fr'?fr[k]??extraFr[key]:en[k]??extraEn[key])??key;};
  return <Context.Provider value={{language,setLanguage,theme,setTheme:chooseTheme,t}}>{children}</Context.Provider>;
 }
 export const useI18n=()=>useContext(Context);

@@ -100,3 +100,6 @@ use the editor.
 - Stored demo text is shown through localText() (lib/demo-fr.ts): French version when the interface is French, one half of "English / Français" notes. Add new demo strings there.
 - French strings put a narrow no-break space ( ) before : ; ? ! (a test checks it).
 - Detail loaders wrap the query in orNotFound(): a missing case or alert is a 404 with its own message.
+- Quality & MI (/quality, /desk/quality; src/lib/quality.ts): QA sample = seeded random share + every report-filed, overridden or deadline-closed file; QA reviews are append-only audit_events (action 'qa.review', after_data) by a reviewer/owner who did not work the file; the demo uses lib/demo-qa.ts.
+- Rule changes are maker-checker: proposals live in monitoring_rules.parameters._changes, shadow settings in parameters._shadow; keys starting with '_' are bookkeeping, never rule settings (liveParams). Backtests re-run detectMonitoring and compare with escalated/reported alerts.
+- New feature strings go in src/locales/extra.ts (extraEn/extraFr, same keys); t() falls back to them.

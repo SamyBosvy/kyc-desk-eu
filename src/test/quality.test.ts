@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { qaSample, calibration, reviewResult, opsMetrics, backtest, liveParams, LOOSEN } from '@/lib/quality';
+import { extraEn, extraFr } from '@/locales/extra';
+import { DEMO_QA_REVIEWS } from '@/lib/demo-qa';
+
+const m = (id: string, status: string, over = false) => ({ id, reference: 'NW-' + id, legal_name: 'Co ' + id, status, analyst_name: 'A', sla_due: '2026-12-01T00:00:00Z', facts: over ? { risk_override_reason: 'x' } : {} });
+const a = (id: string, merchant_id: string, status: string, rule = 'structuring') => ({ id, reference: 'ALT-' + id, merchant_id, status, rule, analyst_name: 'A', sla_due: '2026-12-10T00:00:00Z', disposed_at: status === 'open' ? null : '2026-11-20T00:00:00Z', created_at: '2026-11-10T00:00:00Z' });
+
+describe('108 QA sampling', () => {
+  it('always takes risk-targeted files and only closed work', () => {
+    const merchants = [m('1', 'approved', true), m('2', 'review'), m('3', 'approved')];
+    const alerts = [a('9', '1', 'report'), a('8', '1', 'open')];
+    const s = qaSample(merchants, alerts, [{ merchant_id: '3', approved_at: '2026-11-01T00:00:00Z', created_at: '2026-10-01T00:00:00Z' }], '2026-12', 0);
+    expect(s.map((x) => x.reason).sort()).toEqual(['override', 'report']);
+    expect(s.some((x) => x.id === '2' || x.id === '8')).toBe(false);
+  });
+  it('is stable for a seed', () => {
+    const merchants = Array.from({ length: 40 }, (_, i) => m(String(i), 'approved'));
+    expect(qaSample(merchants, [], [], '2026-12', 0.2)).toEqual(qaSample(merchants, [], [], '2026-12', 0.2));
+  });
+  it('fails a review on any failed item and measures calibration', () => {
+    expect(reviewResult({ x: 'pass', y: 'fail' })).toBe('fail');
+    expect(reviewResult({ x: 'pass', y: 'na' })).toBe('pass');
+    expect(calibration(DEMO_QA_REVIEWS[0]!, DEMO_QA_REVIEWS[1]!)).toBe(83);
+  });
+});
+
+describe('109 ops metrics', () => {
+  it('computes conversion per rule and backlog ageing', () => {
+    const r = opsMetrics({ merchants: [m('1', 'review')], alerts: [a('1', '1', 'report'), a('2', '1', 'closed'), a('3', '1', 'open')], decisions: [], reports: [], memos: [{ ai_used: true }, { ai_used: false }], reviews: [] }, new Date('2026-12-06T09:00:00Z'));
+    expect(r.rules[0]).toMatchObject({ rule: 'structuring', alerts: 3, escalation: 33, report: 33 });
+    expect(r.aiAcceptance).toBe(50);
+    expect(r.ageBuckets.find((b) => b.key === 'age_16_30')!.n).toBe(1);
+  });
+});
+
+describe('110 rule backtest', () => {
+  it('reports recall against escalated cases and the below-the-line sample', () => {
+    const tx = Array.from({ length: 5 }, (_, i) => ({ merchant_id: '1', id: 't' + i, amount: 9800, occurred_at: `2026-11-0${i + 1}T10:00:00Z`, type: 'card_payment', payer_country: 'FR', card_fingerprint: 'c' + i, channel: 'online' }));
+    const merchants = [{ id: '1', legal_name: 'Co 1', expected_volume: 100000, created_at: '2025-01-01T00:00:00Z' }];
+    const live = backtest(tx, merchants, [a('1', '1', 'escalated')], 'structuring', { threshold: 10000, count: 5, days: 7 }, new Date('2026-12-06T00:00:00Z'));
+    expect(live.recall).toBe(100);
+    const strict = backtest(tx, merchants, [a('1', '1', 'escalated')], 'structuring', { threshold: 10000, count: 6, days: 7 }, new Date('2026-12-06T00:00:00Z'));
+    expect(strict.missed).toEqual(['Co 1']);
+    expect(strict.belowLine).toEqual(['Co 1']);
+    expect(LOOSEN['structuring']!({ count: 6 }).count).toBe(5);
+  });
+  it('keeps bookkeeping keys out of live parameters', () => {
+    expect(liveParams({ count: 5, _changes: [], _shadow: { count: 4 } })).toEqual({ count: 5 });
+  });
+});
+
+describe('extra strings', () => {
+  it('has a French string for every English one, with narrow spaces', () => {
+    expect(Object.keys(extraFr).sort()).toEqual(Object.keys(extraEn).sort());
+    for (const v of Object.values(extraFr)) expect(v).not.toMatch(/[^  ][:;?!](\s|$)|[  ][:;?!%]/);
+  });
+});
