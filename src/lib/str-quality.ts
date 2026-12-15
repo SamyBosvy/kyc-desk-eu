@@ -16,7 +16,7 @@ export function strQuality(input: { sections: Record<string, unknown>; persons: 
   const all = ['facts', 'transactions', 'suspicion', 'diligence', 'measures'].map(text).join(' ');
   const named = input.persons.filter((p) => all.toLowerCase().includes(p.full_name.toLowerCase().split(' ').slice(-1)[0]!));
   const checks: StrCheck[] = [
-    { key: 'sq_length', ok: facts.length > TRACFIN_SHORT, detail: { n: String(facts.length), median: String(TRACFIN_MEDIAN_FACTS) } },
+    { key: facts.length <= TRACFIN_SHORT ? 'sq_length_short' : 'sq_length', ok: facts.length >= TRACFIN_MEDIAN_FACTS / 2, detail: { n: String(facts.length), median: String(TRACFIN_MEDIAN_FACTS) } },
     { key: 'sq_attachments', ok: input.linkedTx > 0, detail: { n: String(input.linkedTx) } },
     { key: 'sq_persons', ok: all.toLowerCase().includes(input.merchantName.toLowerCase().split(' ')[0]!) && (input.persons.length === 0 || named.length > 0), detail: { n: String(named.length), total: String(input.persons.length) } },
     { key: 'sq_instruments', ok: INSTRUMENT_WORDS.test(all), detail: {} },

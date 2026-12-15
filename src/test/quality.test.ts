@@ -77,7 +77,7 @@ describe('112/113 report quality and register check', () => {
     const { strQuality } = await import('@/lib/str-quality');
     const thin = strQuality({ sections: { facts: 'Odd payments.' }, persons: [{ full_name: 'Leon Brumere' }], merchantName: 'Fernquay Studio', linkedTx: 0, typology: '' });
     expect(thin.score).toBeLessThan(50);
-    const full = strQuality({ sections: { facts: 'Fernquay Studio received card payments from 25 cards. '.repeat(8), suspicion: 'Money-mule pattern.', diligence: 'Leon Brumere owns 40%.', measures: 'Payout hold and enhanced monitoring recommended.' }, persons: [{ full_name: 'Leon Brumere' }], merchantName: 'Fernquay Studio', linkedTx: 28, typology: 'typ_mule' });
+    const full = strQuality({ sections: { facts: 'Fernquay Studio received card payments from 25 cards. '.repeat(25), suspicion: 'Money-mule pattern.', diligence: 'Leon Brumere owns 40%.', measures: 'Payout hold and enhanced monitoring recommended.' }, persons: [{ full_name: 'Leon Brumere' }], merchantName: 'Fernquay Studio', linkedTx: 28, typology: 'typ_mule' });
     expect(full.score).toBe(100);
   });
   it('flags owners missing from the register and share gaps', async () => {
@@ -93,5 +93,16 @@ describe('extra strings do not shadow existing keys', () => {
   it('uses new key names only', async () => {
     const { en } = await import('@/locales/en');
     expect(Object.keys(extraEn).filter((k) => k in en)).toEqual([]);
+  });
+});
+
+describe('114 CDD record', () => {
+  it('flags a stale register extract, ID name gaps and the no-BO path', async () => {
+    const { cddRecord } = await import('@/lib/cdd-record');
+    const now = new Date('2026-12-06T09:00:00Z');
+    const f = cddRecord({ legal_name: 'Co', trading_name: 'Co', country: 'FR', facts: {} }, [{ id: 'p', full_name: 'Ann Lee', nationality: 'FR', date_of_birth: '1990-01-01', roles: ['director'] }], [{ type: 'register', issue_date: '2026-06-01', person_id: null }, { type: 'id', person_id: 'p', name_on_document: 'Anne Lee' }], 0, now);
+    expect(f.find((x) => x.key === 'cdd_register')!.ok).toBe(false);
+    expect(f.find((x) => x.key === 'cdd_names_id')!.detail!['names']).toBe('Ann Lee');
+    expect(f.find((x) => x.key === 'cdd_no_bo')!.ok).toBe(false);
   });
 });
