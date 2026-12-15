@@ -143,3 +143,13 @@ describe('118 registry events', () => {
     expect(EVENT_SCOPE.document_expiry).toEqual(['documents']);
   });
 });
+
+describe('120 marketplace', () => {
+  it('flags outliers, missing owners and high-risk countries and proposes the next sample', async () => {
+    const { marketplaceReview } = await import('@/lib/marketplace');
+    const s = (name: string, v: number, cdd: 'verified' | 'pending' | 'missing_ubo', country = 'NL', sampled = false) => ({ name, country, mcc: '5942', monthly_volume: v, onboarded: '2026-01-01', cdd, sampled });
+    const r = marketplaceReview({ model: 'pf', settlement: 'bulk', sub_merchants: [s('A', 5000, 'verified'), s('B', 4000, 'verified'), s('C', 48000, 'missing_ubo', 'NL', true), s('D', 3000, 'pending', 'ZZ')] }, 75000, ['ZZ']);
+    expect(r.rows.find((x) => x.name === 'C')!.flags).toEqual(['mp_f_missing_ubo', 'mp_f_outlier']);
+    expect(r.nextSample).toEqual(['D']);
+  });
+});
