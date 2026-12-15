@@ -132,3 +132,14 @@ describe('117 shared attributes', () => {
     expect(r[0]!.exited).toEqual(['b']);
   });
 });
+
+describe('118 registry events', () => {
+  it('pairs events with their assessment and scopes the review', async () => {
+    const { pairEvents, EVENT_SCOPE } = await import('@/lib/registry-events');
+    const rows = [{ id: 'e1', merchant_id: 'm', action: 'registry.event', after_data: { type: 'ubo_change', detail: 'x' }, actor_name: 'feed', rationale: 'x', created_at: '2026-12-01T00:00:00Z' }, { id: 'e2', merchant_id: 'm', action: 'registry.event_assessed', after_data: { event_id: 'e1', material: true }, actor_name: 'Ann', rationale: 'new owner', created_at: '2026-12-02T00:00:00Z' }];
+    const ev = pairEvents(rows);
+    expect(ev).toHaveLength(1);
+    expect(ev[0]!.assessed!.material).toBe(true);
+    expect(EVENT_SCOPE.document_expiry).toEqual(['documents']);
+  });
+});
