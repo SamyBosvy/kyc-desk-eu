@@ -238,7 +238,7 @@ function RulesLab({ demo }: { demo: boolean }) {
   return (
     <div className="detail-grid">
       <div className="full-width">
-        <Panel title={t('rl_title')} subtitle={t('rl_sub')}>
+        <Panel title={t('rlab_title')} subtitle={t('rlab_sub')}>
           <div className="whatif-form">
             <label>{t('rule')}<select value={code} onChange={(e) => { setCode(e.target.value); setDraft({}); setRan(null); }}>{Object.keys(FIELDS).map((c) => <option key={c} value={c}>{t(c)}</option>)}</select></label>
             {(FIELDS[code] ?? []).map((k) => (
@@ -248,17 +248,17 @@ function RulesLab({ demo }: { demo: boolean }) {
           </div>
           {!tx.data && <p className="muted">{t('loading')}</p>}
           {ran && <div className="metric-grid mt-4"><Result r={ran.live} title={t('rl_live')} /><Result r={ran.test} title={t('rl_test')} /></div>}
-          <p className="muted mt-4">{t('rl_note')}</p>
+          <p className="muted mt-4">{t('rlab_note')}</p>
         </Panel>
       </div>
       <Panel title={t('rl_shadow')} subtitle={t('rl_shadow_sub')}>
-        {shadowParams && shadowRun ? <><p>{Object.entries(shadowParams).map(([k, v]) => `${t('wi_' + k)} ${v}`).join(' · ')}</p><p><strong>{shadowRun.fired}</strong> {t('rl_fired')} · {t('rl_recall')} {pct(shadowRun.recall, language)}</p><p className="muted">{t('rl_below')}: {shadowRun.flagged.join(', ') || '—'}</p></> : <Empty text={t('em_shadow')} />}
+        {shadowParams && shadowRun ? <><p>{Object.entries(shadowParams).map(([k, v]) => `${t('wi_' + k)} ${v}`).join(' · ')}</p><p><strong>{shadowRun.fired}</strong> {t('rl_fired')} · {t('rl_recall')} {pct(shadowRun.recall, language)}</p><p className="muted">{t('rl_flagged')}: {shadowRun.flagged.join(', ') || '—'}</p></> : <Empty text={t('em_shadow')} />}
       </Panel>
       <Panel title={t('rl_propose')} subtitle={t('rl_propose_sub')}>
         {pending ? (
           <div className="settings-note">
             <p><strong>{pending.by}</strong> · {dateLabel(pending.at, language)}</p>
-            <p>{Object.entries(pending.to).map(([k, v]) => `${t('wi_' + k)} ${String((pending.from as Record<string, unknown>)[k])} → ${String(v)}`).join(' · ')}{pending.shadow ? ' · ' + t('rl_shadow_mode') : ''}</p>
+            <p>{Object.entries(pending.to).filter(([k, v]) => String((pending.from as Record<string, unknown>)[k]) !== String(v)).map(([k, v]) => `${t('wi_' + k)} ${String((pending.from as Record<string, unknown>)[k])} → ${String(v)}`).join(' · ')}{pending.shadow ? ' · ' + t('rl_shadow_mode') : ''}</p>
             <p>{localText(pending.reason, language)}</p>
             {!demo && role && ['owner', 'reviewer'].includes(role.role) && <><textarea aria-label={t('reason')} placeholder={t('reason')} value={reason} onChange={(e) => setReason(e.target.value)} /><div className="flex-actions"><button className="button primary" disabled={dm.isPending} onClick={() => dm.mutate(true)}>{t('approve')}</button><button className="button secondary" disabled={dm.isPending} onClick={() => dm.mutate(false)}>{t('rl_reject')}</button></div></>}
           </div>
@@ -277,7 +277,7 @@ function RulesLab({ demo }: { demo: boolean }) {
           {changes.length === 0 ? <Empty text={t('em_rule_log')} /> : <div className="timeline">{[...changes].reverse().map((c, i) => (
             <div key={i} className="timeline-event"><div>
               <h3>{t(code)} · {c.by}{c.approver ? ` → ${c.approver}` : ''} · <Badge value={c.status === 'approved' ? 'validated' : c.status === 'rejected' ? 'returned' : 'submitted'} label={t('rl_' + c.status)} />{c.shadow ? <span className="badge"> {t('rl_shadow_mode')}</span> : null}</h3>
-              <p>{Object.entries(c.to).map(([k, v]) => `${t('wi_' + k)} ${String((c.from as Record<string, unknown>)[k])} → ${String(v)}`).join(' · ')}</p>
+              <p>{Object.entries(c.to).filter(([k, v]) => String((c.from as Record<string, unknown>)[k]) !== String(v)).map(([k, v]) => `${t('wi_' + k)} ${String((c.from as Record<string, unknown>)[k])} → ${String(v)}`).join(' · ')}</p>
               <p className="muted">{localText(c.reason, language)}</p>
               <time>{dateLabel(c.at, language)}{c.decided_at ? ' · ' + dateLabel(c.decided_at, language) : ''}</time>
             </div></div>

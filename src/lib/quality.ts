@@ -3,7 +3,7 @@
 import { detectMonitoring, type RuleParameters, type SyntheticTransaction } from './monitoring-engine';
 import { relationshipStart } from './tx-tools';
 
-export type QaTarget = { type: 'case' | 'alert'; id: string; reference: string; label: string; analyst: string; closedAt: string; reason: 'random' | 'report' | 'override' | 'deadline' };
+export type QaTarget = { type: 'case' | 'alert'; id: string; reference: string; label: string; analyst: string; closedAt: string; reason: 'random' | 'report' | 'override' | 'late' | 'deadline' };
 export type QaItemResult = 'pass' | 'fail' | 'na';
 export type QaReview = { target_type: 'case' | 'alert'; target_id: string; reviewer: string; at: string; items: Record<string, QaItemResult>; comments: Record<string, string>; errors: string[]; result: 'pass' | 'fail'; reopened: boolean };
 
@@ -21,22 +21,26 @@ type M = { id: string; reference: string; legal_name: string; status: string; an
 type A = { id: string; reference: string; merchant_id: string; status: string; rule: string; analyst_name: string | null; sla_due: string; disposed_at: string | null; created_at: string };
 type D = { merchant_id: string; approved_at: string | null; created_at: string };
 
-/** Random sample at `rate` plus every risk-targeted item: report filed, risk overridden, closed within a day of the deadline. */
+/** Closed after the deadline, or in its last 24 hours: both are QA targets. */
+function timing(due: string, closed: string): 'late' | 'deadline' | null {
+  const gap = new Date(due).getTime() - new Date(closed).getTime();
+  return gap < 0 ? 'late' : gap < 86400000 ? 'deadline' : null;
+}
+
+/** Random sample at `rate` plus every risk-targeted item: report filed, risk overridden, closed late or in the last day. */
 export function qaSample(merchants: M[], alerts: A[], decisions: D[], seed: string, rate = 0.1): QaTarget[] {
   const out: QaTarget[] = [];
   for (const m of merchants.filter((x) => DECIDED.includes(x.status))) {
     const d = decisions.find((x) => x.merchant_id === m.id && x.approved_at);
     const closedAt = d?.approved_at ?? d?.created_at ?? m.sla_due;
     const override = !!(m.facts as Record<string, unknown> | null)?.['risk_override_reason'];
-    const late = new Date(m.sla_due).getTime() - new Date(closedAt).getTime() < 86400000;
-    const reason: QaTarget['reason'] | null = override ? 'override' : late ? 'deadline' : hash(seed + m.id) < rate ? 'random' : null;
+    const reason: QaTarget['reason'] | null = override ? 'override' : timing(m.sla_due, closedAt) ?? (hash(seed + m.id) < rate ? 'random' : null);
     if (reason) out.push({ type: 'case', id: m.id, reference: m.reference, label: m.legal_name, analyst: m.analyst_name ?? '—', closedAt, reason });
   }
   for (const a of alerts.filter((x) => DISPOSED.includes(x.status))) {
     const m = merchants.find((x) => x.id === a.merchant_id);
     const closedAt = a.disposed_at ?? a.created_at;
-    const late = new Date(a.sla_due).getTime() - new Date(closedAt).getTime() < 86400000;
-    const reason: QaTarget['reason'] | null = a.status === 'report' ? 'report' : late ? 'deadline' : hash(seed + a.id) < rate ? 'random' : null;
+    const reason: QaTarget['reason'] | null = a.status === 'report' ? 'report' : timing(a.sla_due, closedAt) ?? (hash(seed + a.id) < rate ? 'random' : null);
     if (reason) out.push({ type: 'alert', id: a.id, reference: a.reference, label: m?.legal_name ?? '', analyst: a.analyst_name ?? '—', closedAt, reason });
   }
   return out.sort((x, y) => y.closedAt.localeCompare(x.closedAt));

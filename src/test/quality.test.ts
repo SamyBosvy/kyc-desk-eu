@@ -88,3 +88,10 @@ describe('112/113 report quality and register check', () => {
     expect(compareRegister([{ name: 'Émilie Virelanc', shares: 60 }], { register: 'x', extracted_at: 'x', owners: [{ name: 'Emilie Virelanc', share: 60 }] })!.mismatch).toBe(false);
   });
 });
+
+describe('extra strings do not shadow existing keys', () => {
+  it('uses new key names only', async () => {
+    const { en } = await import('@/locales/en');
+    expect(Object.keys(extraEn).filter((k) => k in en)).toEqual([]);
+  });
+});
