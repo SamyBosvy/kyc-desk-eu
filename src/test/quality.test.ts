@@ -121,3 +121,14 @@ describe('115/116 priority and mutes', () => {
     expect(muteState(rules, 'm', 'mule', now)!.state).toBe('expired');
   });
 });
+
+describe('117 shared attributes', () => {
+  it('links companies, not cases of the same company, and flags declined customers', async () => {
+    const { sharedAttributes } = await import('@/lib/tx-tools');
+    const m = (id: string, reg: string, status: string, ip: string) => ({ id, registration_number: reg, legal_name: id, status, facts: { contact: { ip } } });
+    const r = sharedAttributes([m('a', 'R1', 'approved', '1.1.1.1'), m('a2', 'R1', 'review', '1.1.1.1'), m('b', 'R2', 'rejected', '1.1.1.1'), m('c', 'R3', 'new', '9.9.9.9')]);
+    expect(r).toHaveLength(1);
+    expect(r[0]!.merchantIds).toEqual(['a', 'b']);
+    expect(r[0]!.exited).toEqual(['b']);
+  });
+});

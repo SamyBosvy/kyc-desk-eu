@@ -83,3 +83,37 @@ export function relationshipStart(m: { created_at: string; facts?: unknown }): s
   const v = f['relationship_established_at'];
   return typeof v === 'string' && v ? v : m.created_at;
 }
+
+export type SharedAttribute = { kind: 'phone' | 'iban' | 'ip' | 'device' | 'address'; value: string; merchantIds: string[]; exited: string[] };
+
+/**
+ * Companies that share a phone, IBAN, IP address, device or address (AMLA linked-transactions criteria:
+ * connected customers, same digital infrastructure). An onboarding and its periodic review are one company.
+ * Declined or exited customers are flagged, so a new applicant linked to one stands out.
+ */
+export function sharedAttributes(merchants: { id: string; status: string; registration_number?: string | null; legal_name: string; facts?: unknown }[]): SharedAttribute[] {
+  const company = (m: (typeof merchants)[number]) => (m.registration_number || m.legal_name).toLowerCase();
+  const groups = new Map<string, { kind: SharedAttribute['kind']; value: string; byCompany: Map<string, string> }>();
+  for (const m of merchants) {
+    const c = ((m.facts ?? {}) as Record<string, unknown>)['contact'] as Record<string, unknown> | undefined;
+    if (!c) continue;
+    for (const kind of ['phone', 'iban', 'ip', 'device', 'address'] as const) {
+      const v = typeof c[kind] === 'string' ? (c[kind] as string) : '';
+      if (!v) continue;
+      const key = kind + ':' + v.replace(/\s+/g, '').toLowerCase();
+      const g = groups.get(key) ?? { kind, value: v, byCompany: new Map() };
+      if (!g.byCompany.has(company(m))) g.byCompany.set(company(m), m.id);
+      groups.set(key, g);
+    }
+  }
+  return [...groups.values()].filter((g) => g.byCompany.size > 1).map((g) => {
+    const ids = [...g.byCompany.values()];
+    return { kind: g.kind, value: g.value, merchantIds: ids, exited: ids.filter((id) => merchants.find((m) => m.id === id)?.status === 'rejected') };
+  }).sort((a, b) => b.exited.length - a.exited.length || b.merchantIds.length - a.merchantIds.length);
+}
+
+/** Shared cards whose payments at the different merchants fall within `days` of each other. */
+export function linkedWithin(txs: Tx[], card: string, days: number): boolean {
+  const ts = txs.filter((t) => t.card_fingerprint === card).map((t) => new Date(t.occurred_at).getTime());
+  return ts.length > 1 && Math.max(...ts) - Math.min(...ts) <= days * 86400000;
+}

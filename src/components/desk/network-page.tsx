@@ -1,3 +1,5 @@
+import { Link2 } from 'lucide-react';
+import { sharedAttributes, linkedWithin } from '@/lib/tx-tools';
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
@@ -16,7 +18,10 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
   const [focus, setFocus] = useState<string | null>(null);
   const startStory = useStartTour('story');
   const tx = useQuery(txQuery(demo));
-  const cards = sharedCards(tx.data ?? []);
+  const [win, setWin] = useState(30);
+  const allCards = sharedCards(tx.data ?? []);
+  const cards = win ? allCards.filter((c) => linkedWithin(tx.data ?? [], c.card, win)) : allCards;
+  const attrs = sharedAttributes(data.merchants as never);
   const company = (id: string) => { const m = data.merchants.find((x) => x.id === id); return m ? `${m.registration_number || m.legal_name}`.toLowerCase() : id; };
   const people = sharedPeople([...data.persons].sort((a, b) => (data.merchants.find((m) => m.id === a.merchant_id)?.reference ?? '').localeCompare(data.merchants.find((m) => m.id === b.merchant_id)?.reference ?? '')), company);
   const name = (id: string) => data.merchants.find((m) => m.id === id);
@@ -24,8 +29,8 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
     const m = name(id);
     return m ? <Link key={id} to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{ id }} search={{ tab: 'monitoring' }} className="chip-link">{m.legal_name} <small>{m.reference}</small></Link> : null;
   };
-  const nodes = [...new Set([...cards.flatMap((c) => c.merchants.map((m) => m.merchantId)), ...people.flatMap((p) => p.entries.map((e) => e.merchant_id))])];
-  const links = [...cards.map((c) => ({ id: c.card, kind: 'card' as const, ms: c.merchants.map((m) => m.merchantId) })), ...people.map((p) => ({ id: p.name, kind: 'person' as const, ms: [...new Set(p.entries.map((e) => e.merchant_id))] }))];
+  const nodes = [...new Set([...cards.flatMap((c) => c.merchants.map((m) => m.merchantId)), ...people.flatMap((p) => p.entries.map((e) => e.merchant_id)), ...attrs.flatMap((a) => a.merchantIds)])];
+  const links = [...cards.map((c) => ({ id: c.card, kind: 'card' as const, ms: c.merchants.map((m) => m.merchantId) })), ...people.map((p) => ({ id: p.name, kind: 'person' as const, ms: [...new Set(p.entries.map((e) => e.merchant_id))] })), ...attrs.map((a) => ({ id: a.kind + ':' + a.value, kind: 'attr' as const, ms: a.merchantIds }))];
   const H = Math.max(nodes.length, links.length) * 44 + 20;
   const offL = ((Math.max(nodes.length, links.length) - nodes.length) * 44) / 2;
   const offR = ((Math.max(nodes.length, links.length) - links.length) * 44) / 2;
@@ -60,14 +65,32 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
               <g key={l.id} transform={`translate(520 ${16 + offR + i * 44})`} className={`net-g ${lit(l.id) ? 'on' : 'off'} ${focus === l.id ? 'picked' : ''}`} onClick={() => pick(l.id)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(l.id); } }} aria-pressed={focus === l.id}>
                 <title>{l.kind === 'card' ? l.id : l.id}</title>
                 <rect width="220" height="28" rx="14" className={`net-node ${l.kind}`} />
-                <text x="12" y="18">{(l.kind === 'card' ? '💳 ' + cardLabel(l.id) : '👤 ' + l.id.slice(0, 24)) + ` · ${l.ms.length}`}</text>
+                <text x="12" y="18">{(l.kind === 'card' ? '💳 ' + cardLabel(l.id) : l.kind === 'attr' ? '🔗 ' + t('attr_' + l.id.split(':')[0]) + ' ' + l.id.split(':').slice(1).join(':').slice(0, 16) : '👤 ' + l.id.slice(0, 24)) + ` · ${l.ms.length}`}</text>
               </g>
             ))}
           </svg>
           {focused && <div className="net-focus"><strong>{focused.legal_name}</strong> <small className="muted">{focused.reference} · {t(focused.risk)}</small> <Link className="button secondary small" to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{ id: focused.id }} search={{ tab: 'monitoring' }}>{t('net_openCase')}</Link></div>}
         </Panel>
       )}
-      <Panel title={t('net_cards')} subtitle={tx.isLoading ? t('loading') : String(cards.length)}>
+      <Panel title={t('attr_title')} subtitle={t('attr_sub')}>
+        {attrs.length === 0 ? <Empty text={t('em_attr')} /> : (
+          <div className="net-list">
+            {attrs.map((a) => (
+              <div key={a.kind + a.value} className="net-row">
+                <Link2 size={15} />
+                <div>
+                  <strong>{t('attr_' + a.kind)} <small className="mono muted">{a.value}</small>{a.exited.length > 0 && <span className="badge risk-high"> {t('attr_exited')}</span>}</strong>
+                  <small>{fill(t('attr_line'), { n: a.merchantIds.length })}</small>
+                  <div className="chips">{a.merchantIds.map((id) => caseLink(id))}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="muted mt-4">{t('attr_note')}</p>
+      </Panel>
+      <div className="mt-6" />
+      <Panel title={t('net_cards')} subtitle={tx.isLoading ? t('loading') : String(cards.length)} action={<label className="inline-field">{t('win_label')}<select value={win} onChange={(e) => setWin(Number(e.target.value))}>{[7, 30, 90, 0].map((d) => <option key={d} value={d}>{d ? fill(t('win_days'), { n: d }) : t('win_all')}</option>)}</select></label>}>
         {cards.length === 0 && !tx.isLoading && <Empty text={t('em_netCards')} />}
         <div className="net-list">
           {cards.map((c) => (

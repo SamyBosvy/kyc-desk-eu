@@ -530,3 +530,5 @@ button.chip-link{border:0;cursor:pointer;font:inherit;font-size:12px}
 .prio-why small.up{color:var(--destructive)}
 .group-row td{background:var(--muted);font-size:12px;padding:6px 12px}
 .button.on{border-color:var(--primary);color:var(--primary)}
+.net-edge.attr{stroke:var(--destructive);stroke-dasharray:4 3}
+.net-node.attr{fill:color-mix(in oklch,var(--destructive) 14%,var(--card))}
