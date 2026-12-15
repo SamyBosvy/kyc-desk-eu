@@ -532,3 +532,11 @@ button.chip-link{border:0;cursor:pointer;font:inherit;font-size:12px}
 .button.on{border-color:var(--primary);color:var(--primary)}
 .net-edge.attr{stroke:var(--destructive);stroke-dasharray:4 3}
 .net-node.attr{fill:color-mix(in oklch,var(--destructive) 14%,var(--card))}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.model-card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--card)}
+.model-card h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:14px}
+.model-card dl{display:grid;gap:6px;margin:0;font-size:12px}
+.model-card dt{color:var(--muted-foreground);font-size:11px}
+.model-card dd{margin:0}
+.lineage{display:block;font-size:10px;color:var(--muted-foreground);margin-top:2px}
+.lineage.ok::before{content:"✓ ";color:var(--success,#16a34a)}

@@ -14,6 +14,7 @@ import { ALERT_CHECKLIST, CASE_CHECKLIST, ERROR_TAGS, backtest, calibration, liv
 import type { RuleParameters } from '@/lib/monitoring-engine';
 import { getMyRole, getQaReviews, saveQaReview, proposeRuleChange, decideRuleChange } from '@/lib/actions.functions';
 import { useConfiguration } from './config-summary';
+import { ModelCards } from './model-cards';
 import { Panel, Empty, Notice, Badge } from './primitives';
 
 type Tab = 'qa' | 'metrics' | 'rules';
@@ -285,6 +286,7 @@ function RulesLab({ demo }: { demo: boolean }) {
           {demo && <Notice>{t('rl_demo_note')}</Notice>}
         </Panel>
       </div>
+      <div className="full-width"><ModelCards demo={demo} /></div>
     </div>
   );
 }
