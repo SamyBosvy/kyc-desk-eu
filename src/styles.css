@@ -550,3 +550,8 @@ button.chip-link{border:0;cursor:pointer;font:inherit;font-size:12px}
 .pinned-body{overflow:auto;padding:12px 14px;flex:1}
 .mb-6{margin-bottom:24px}
 @media (min-width:1280px){body:has(.pinned-side) .page-content{margin-right:440px}}
+/* Compact density */
+.density-compact .desk-table td,.density-compact .desk-table th{padding-top:5px;padding-bottom:5px}
+.density-compact .desk-table td{font-size:12px}
+.density-compact .merchant-symbol{width:24px;height:24px}
+.density-compact .panel{padding:14px}

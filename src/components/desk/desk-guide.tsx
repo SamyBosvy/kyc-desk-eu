@@ -25,6 +25,8 @@ export function DeskGuide({ demo, onStartTour }: { demo: boolean; onStartTour?: 
         <li><kbd>Ctrl</kbd>+<kbd>K</kbd> {t('globalSearch')}</li>
         <li><kbd>J</kbd>/<kbd>K</kbd> {t('ks_rows')}</li>
         <li><kbd>G</kbd> <kbd>Q</kbd>/<kbd>C</kbd>/<kbd>M</kbd>/<kbd>A</kbd>/<kbd>D</kbd> {t('ks_go')}</li>
+        <li><kbd>X</kbd> {t('ks_select')} · <kbd>E</kbd> {t('ks_escalate')} · <kbd>C</kbd> {t('ks_close')} · <kbd>A</kbd> {t('ks_assign')}</li>
+        <li><kbd>G</kbd> <kbd>U</kbd> {t('ks_quality')}</li>
         <li><kbd>?</kbd> {t('ks_help')}</li>
       </ul>
       {demo && (

@@ -426,6 +426,14 @@ export const extraEn: Record<string, string> = {
   tl_proposed: 'Decision proposed',
   tl_approved: 'Second approval',
   tl_memo: 'Memo version saved',
+  ks_select: 'select row',
+  ks_escalate: 'escalate',
+  ks_close: 'close alert',
+  ks_assign: 'pick up case',
+  ks_quality: 'Quality & MI',
+  density: 'Table density',
+  density_comfortable: 'Comfortable',
+  density_compact: 'Compact',
 };
 export const extraFr: Record<string, string> = {
   quality: 'Qualité',
@@ -854,4 +862,12 @@ export const extraFr: Record<string, string> = {
   tl_proposed: 'Décision proposée',
   tl_approved: 'Seconde validation',
   tl_memo: 'Version du mémo enregistrée',
+  ks_select: 'sélectionner la ligne',
+  ks_escalate: 'transmettre',
+  ks_close: 'clôturer l’alerte',
+  ks_assign: 'prendre le dossier',
+  ks_quality: 'Qualité et pilotage',
+  density: 'Densité des tableaux',
+  density_comfortable: 'Confortable',
+  density_compact: 'Compacte',
 };
