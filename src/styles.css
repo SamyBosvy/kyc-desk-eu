@@ -503,3 +503,12 @@ button.chip-link{border:0;cursor:pointer;font:inherit;font-size:12px}
 .bar-row{display:grid;grid-template-columns:110px 1fr 32px;align-items:center;gap:8px;font-size:12px}
 .bar-row i{display:block;height:10px;border-radius:5px;background:var(--primary);min-width:3px}
 .risk-high-text{color:var(--destructive)}
+/* AI work log */
+.ai-run{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:16px;border:1px solid var(--border);border-radius:10px;padding:14px;background:color-mix(in oklch,var(--primary) 4%,var(--card))}
+.ai-run-log{border-left:1px solid var(--border);padding-left:14px;font-size:12px}
+.ai-run-log ul,.ai-run-log ol{margin:4px 0 0;padding-left:18px}
+.ai-text{line-height:1.7}
+.ai-cite{font-size:10px;padding:0 4px;margin-left:2px;border-radius:4px;background:var(--primary);color:#fff;cursor:help}
+.ai-uncited{text-decoration:underline wavy var(--destructive);text-underline-offset:3px}
+.badge.actor-ai,.badge.actor-ai_human{margin-left:6px;background:color-mix(in oklch,var(--primary) 14%,var(--card));color:var(--primary)}
+@media (max-width:760px){.ai-run{grid-template-columns:1fr}.ai-run-log{border-left:0;padding-left:0;border-top:1px solid var(--border);padding-top:10px}}

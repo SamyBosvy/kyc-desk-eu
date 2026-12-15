@@ -56,3 +56,18 @@ describe('extra strings', () => {
     for (const v of Object.values(extraFr)) expect(v).not.toMatch(/[^  ][:;?!](\s|$)|[  ][:;?!%]/);
   });
 });
+
+describe('111 AI evidence', () => {
+  it('drops unknown citations and counts uncited sentences', async () => {
+    const { buildEvidence, parseAiRun, actorKind } = await import('@/lib/ai-evidence');
+    const ev = buildEvidence({ merchant: { id: 'm', legal_name: 'Co' }, persons: [{ id: 'p', full_name: 'Ann' }], hits: [], documents: [] });
+    expect(ev.map((e) => e.id)).toEqual(['E1', 'E2']);
+    const run = parseAiRun('```json\n{"sentences":[{"text":"A.","evidence":["E1","E9"]},{"text":"B.","evidence":[]}],"steps":["x"]}\n```', ev);
+    expect(run.sentences[0]!.evidence).toEqual(['E1']);
+    expect(run.uncited).toBe(1);
+    expect(parseAiRun('plain text', ev).uncited).toBe(1);
+    expect(actorKind('ai.memo_suggested')).toBe('ai');
+    expect(actorKind('ai.suggestion_edited')).toBe('ai_human');
+    expect(actorKind('memos.insert')).toBe('human');
+  });
+});
