@@ -30,7 +30,7 @@ export function RemediationPanel({ data, demo, now }: { data: { merchants: { id:
   return (
     <Panel title={t('rem_title')} subtitle={t('rem_sub')}>
       {rows.length === 0 ? <Empty text={t('em_remediation')} /> : (
-        <table className="desk-table"><thead><tr><th>{t('company')}</th><th>{t('risk')}</th><th>{t('rem_gaps')}</th><th>{t('rem_clock')}</th></tr></thead>
+        <table className="desk-table"><thead><tr><th>{t('merchant')}</th><th>{t('risk')}</th><th>{t('rem_gaps')}</th><th>{t('rem_clock')}</th></tr></thead>
           <tbody>{rows.map(({ m, gaps }) => <tr key={m.id}><td><Link to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{ id: m.id }}><strong>{m.reference}</strong></Link><br /><small className="muted">{m.legal_name}</small></td><td><span className={`badge risk-${m.risk}`}>{t(m.risk)}</span></td><td>{gaps.map((g) => t(g.key + '_short')).join(' · ')}</td><td>{t(remediationClock(m.risk))}</td></tr>)}</tbody></table>
       )}
     </Panel>

@@ -68,7 +68,7 @@ export function RegistryFeed({ merchants, demo }: { merchants: Merchant[]; demo:
       {!demo && live.length > 0 && (
         <details className="mt-4"><summary className="muted">{t('ev_simulate')}</summary>
           <div className="whatif-form mt-4">
-            <select aria-label={t('company')} value={sim.merchant_id} onChange={(e) => setSim({ ...sim, merchant_id: e.target.value })}><option value="">{t('company')}</option>{live.map((x) => <option key={x.id} value={x.id}>{x.reference} · {x.legal_name}</option>)}</select>
+            <select aria-label={t('company')} value={sim.merchant_id} onChange={(e) => setSim({ ...sim, merchant_id: e.target.value })}><option value="">{t('merchant')}</option>{live.map((x) => <option key={x.id} value={x.id}>{x.reference} · {x.legal_name}</option>)}</select>
             <select aria-label={t('ev_type')} value={sim.type} onChange={(e) => setSim({ ...sim, type: e.target.value })}>{Object.keys(EVENT_SCOPE).map((k) => <option key={k} value={k}>{t('ev_type_' + k)}</option>)}</select>
             <input aria-label={t('ev_detail')} placeholder={t('ev_detail')} value={sim.detail} onChange={(e) => setSim({ ...sim, detail: e.target.value })} />
             <button className="button secondary" disabled={!sim.merchant_id || sim.detail.length < 4 || simM.isPending} onClick={() => simM.mutate()}>{t('ev_add')}</button>
