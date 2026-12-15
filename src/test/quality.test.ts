@@ -71,3 +71,20 @@ describe('111 AI evidence', () => {
     expect(actorKind('memos.insert')).toBe('human');
   });
 });
+
+describe('112/113 report quality and register check', () => {
+  it('scores a thin draft low and a complete draft high', async () => {
+    const { strQuality } = await import('@/lib/str-quality');
+    const thin = strQuality({ sections: { facts: 'Odd payments.' }, persons: [{ full_name: 'Leon Brumere' }], merchantName: 'Fernquay Studio', linkedTx: 0, typology: '' });
+    expect(thin.score).toBeLessThan(50);
+    const full = strQuality({ sections: { facts: 'Fernquay Studio received card payments from 25 cards. '.repeat(8), suspicion: 'Money-mule pattern.', diligence: 'Leon Brumere owns 40%.', measures: 'Payout hold and enhanced monitoring recommended.' }, persons: [{ full_name: 'Leon Brumere' }], merchantName: 'Fernquay Studio', linkedTx: 28, typology: 'typ_mule' });
+    expect(full.score).toBe(100);
+  });
+  it('flags owners missing from the register and share gaps', async () => {
+    const { compareRegister } = await import('@/lib/bo-register');
+    const r = compareRegister([{ name: 'Femke Mosselijn', shares: 60 }, { name: 'Joost Lunewald', shares: 40 }], { register: 'x', extracted_at: '2026-11-28', owners: [{ name: 'Femke Mosselijn', share: 100 }] });
+    expect(r!.mismatch).toBe(true);
+    expect(r!.rows.map((x) => x.issue)).toEqual(['share', 'decl_only']);
+    expect(compareRegister([{ name: 'Émilie Virelanc', shares: 60 }], { register: 'x', extracted_at: 'x', owners: [{ name: 'Emilie Virelanc', share: 60 }] })!.mismatch).toBe(false);
+  });
+});

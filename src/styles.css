@@ -512,3 +512,10 @@ button.chip-link{border:0;cursor:pointer;font:inherit;font-size:12px}
 .ai-uncited{text-decoration:underline wavy var(--destructive);text-underline-offset:3px}
 .badge.actor-ai,.badge.actor-ai_human{margin-left:6px;background:color-mix(in oklch,var(--primary) 14%,var(--card));color:var(--primary)}
 @media (max-width:760px){.ai-run{grid-template-columns:1fr}.ai-run-log{border-left:0;padding-left:0;border-top:1px solid var(--border);padding-top:10px}}
+.str-quality{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:12px 0}
+.str-quality-head{display:flex;justify-content:space-between;align-items:center}
+.check-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:12px}
+.check-list li{display:flex;gap:6px;align-items:flex-start}
+.check-list li.ok svg{color:var(--success,#16a34a)}
+.check-list li.warn svg{color:var(--warning,#d97706)}
+.check-list.compact{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
