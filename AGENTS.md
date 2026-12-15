@@ -116,3 +116,4 @@ use the editor.
 - Case profile facts show their source (lib/lineage.ts: register extract / document / customer-declared, with date and verified tick).
 - Quality page has a Query library tab (lib/saved-queries.ts): saved SQL shown with results computed from the loaded rows, CSV export.
 - Dashboard shows the regulatory calendar (reg-calendar.tsx: AMLA CDD RTS final draft, AI Act Art. 50, AMLR 10 Jul 2027, AI Act high-risk 2 Dec 2027) with what changes in the desk; About offers three role paths (tour.tsx ROLE_STEPS rqa/rtm/rmlro).
+- Case page: PinnedSide (case-side.tsx) pins the case timeline, ownership tree or transactions in a right panel beside any tab; the Journal tab opens with CaseTimeline (lib/case-timeline.ts), one filterable feed of actions, AI, documents, screening runs, alerts, decisions and memo versions.

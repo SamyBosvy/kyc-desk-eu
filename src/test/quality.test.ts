@@ -153,3 +153,11 @@ describe('120 marketplace', () => {
     expect(r.nextSample).toEqual(['D']);
   });
 });
+
+describe('127 case timeline', () => {
+  it('merges sources newest first and hides automatic row events', async () => {
+    const { caseTimeline } = await import('@/lib/case-timeline');
+    const tl = caseTimeline({ audit: [{ created_at: '2026-12-01T10:00:00Z', action: 'memos.insert', actor_name: null, actor_id: null, rationale: null }, { created_at: '2026-12-02T10:00:00Z', action: 'ai.memo_suggested', actor_name: 'AI assistant', actor_id: 'u', rationale: null }], documents: [{ type: 'id', issue_date: '2026-01-05', name_on_document: 'Ann', status: 'verified' }], alerts: [], decisions: [{ created_at: '2026-12-03T10:00:00Z', approved_at: null, outcome: 'approved', status: 'pending' }], memo: [], merchant: { facts: { screening_runs: [{ at: '2026-11-30T10:00:00Z', subjects: 3, added: 0 }] } } }, (k) => k);
+    expect(tl.map((e) => e.kind)).toEqual(['decision', 'ai', 'screening', 'document']);
+  });
+});

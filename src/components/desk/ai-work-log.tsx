@@ -55,7 +55,7 @@ export function AiWorkLog({ run, text, merchantId, alertId, demo, onAccept, onEd
 }
 
 /** "AI" or "AI + human" tag next to an audit entry; nothing for purely human actions. */
-export function ActorTag({ action, actor }: { action: string; actor?: string | null }) {
+export function ActorTag({ action, actor }: { action: string; actor?: string | null | undefined }) {
   const { t } = useI18n();
   const k = actorKind(action, actor);
   return k === 'human' ? null : <span className={`badge actor-${k}`}> {t('ai_actor_' + k)}</span>;
