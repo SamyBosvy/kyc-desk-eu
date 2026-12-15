@@ -518,3 +518,15 @@ button.chip-link{border:0;cursor:pointer;font:inherit;font-size:12px}
 .check-list li.ok svg{color:var(--success,#16a34a)}
 .check-list li.warn svg{color:var(--warning,#d97706)}
 .check-list.compact{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+/* Alert triage */
+.pick-cell{width:28px}
+.row-picked td{background:color-mix(in oklch,var(--primary) 6%,var(--card))}
+.bulk-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;margin:0 0 10px;border:1px solid var(--primary);border-radius:10px;background:color-mix(in oklch,var(--primary) 6%,var(--card));font-size:12px}
+.bulk-bar input{flex:1;min-width:200px;font:inherit;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--foreground)}
+.bulk-bar select{font:inherit;padding:5px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--foreground)}
+.prio{cursor:help}
+.prio-why{display:grid;margin-top:3px}
+.prio-why small{font-size:10px;color:var(--muted-foreground);white-space:nowrap}
+.prio-why small.up{color:var(--destructive)}
+.group-row td{background:var(--muted);font-size:12px;padding:6px 12px}
+.button.on{border-color:var(--primary);color:var(--primary)}

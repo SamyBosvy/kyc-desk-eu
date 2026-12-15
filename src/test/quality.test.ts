@@ -106,3 +106,18 @@ describe('114 CDD record', () => {
     expect(f.find((x) => x.key === 'cdd_no_bo')!.ok).toBe(false);
   });
 });
+
+describe('115/116 priority and mutes', () => {
+  it('explains the score with factors that go both ways', async () => {
+    const { alertPriority, muteState } = await import('@/lib/alert-priority');
+    const now = new Date('2026-12-06T09:00:00Z');
+    const merchants = [{ id: 'm', risk: 'high', created_at: '2026-11-01T00:00:00Z', facts: {} }];
+    const al = (id: string, status: string, rule = 'mule') => ({ id, merchant_id: 'm', rule, score: 80, status, sla_due: '2026-12-01T00:00:00Z', created_at: '2026-11-20T00:00:00Z' });
+    const alerts = [al('a', 'open'), al('b', 'escalated', 'spike')];
+    const p = alertPriority(alerts[0]!, { merchants, alerts, hits: [], now });
+    expect(p.factors.map((f) => f.key)).toEqual(['pf_risk_high', 'pf_siblings', 'pf_sibling_escalated', 'pf_overdue', 'pf_new']);
+    expect(p.score).toBe(100);
+    const rules = [{ code: 'mule', parameters: { _mutes: [{ merchant_id: 'm', until: '2026-12-01', reason: 'x', by: 'y' }] } }];
+    expect(muteState(rules, 'm', 'mule', now)!.state).toBe('expired');
+  });
+});
