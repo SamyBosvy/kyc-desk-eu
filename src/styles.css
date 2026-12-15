@@ -540,3 +540,6 @@ button.chip-link{border:0;cursor:pointer;font:inherit;font-size:12px}
 .model-card dd{margin:0}
 .lineage{display:block;font-size:10px;color:var(--muted-foreground);margin-top:2px}
 .lineage.ok::before{content:"✓ ";color:var(--success,#16a34a)}
+.ql-item{display:flex;gap:6px;align-items:center;text-align:left;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:inherit;cursor:pointer}
+.ql-item.on{border-color:var(--primary);color:var(--primary)}
+.sql-block{font-family:ui-monospace,monospace;font-size:12px;background:var(--muted);padding:10px 12px;border-radius:8px;overflow-x:auto;white-space:pre}

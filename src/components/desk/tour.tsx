@@ -22,15 +22,23 @@ export const STORY_STEPS: Step[] = [
   { to: '/monitoring/$id', params: { id: '30000000-0000-4000-8000-000000000006' }, search: {} },
   { to: '/approvals', params: {}, search: {} },
 ];
-type TourName = 'tour' | 'story';
-const TOURS: Record<TourName, Step[]> = { tour: TOUR_STEPS, story: STORY_STEPS };
+const A = (n: number) => `30000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const C = (n: number) => `10000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+/** Three-minute paths by role, for recruiters who only have a few minutes. */
+export const ROLE_STEPS: Record<'rqa' | 'rtm' | 'rmlro', Step[]> = {
+  rqa: [{ to: '/quality', params: {}, search: { tab: 'qa' } }, { to: '/monitoring/$id', params: { id: A(10) }, search: {} }, { to: '/quality', params: {}, search: { tab: 'metrics' } }],
+  rtm: [{ to: '/monitoring', params: {}, search: {} }, { to: '/quality', params: {}, search: { tab: 'rules' } }, { to: '/network', params: {}, search: {} }],
+  rmlro: [{ to: '/monitoring/$id', params: { id: A(6) }, search: {} }, { to: '/cases/$id', params: { id: C(16) }, search: { tab: 'ownership' } }, { to: '/dashboard', params: {}, search: {} }],
+};
+export type TourName = 'tour' | 'story' | 'rqa' | 'rtm' | 'rmlro';
+const TOURS: Record<TourName, Step[]> = { tour: TOUR_STEPS, story: STORY_STEPS, ...ROLE_STEPS };
 type TourState = { name: TourName; step: number };
 
 /** Stored as "name:step"; a bare number is the main tour (older sessions). */
 export function parseTour(v: string | null): TourState {
   if (!v) return { name: 'tour', step: 0 };
   const [a, b] = v.includes(':') ? v.split(':') : ['tour', v];
-  const name: TourName = a === 'story' ? 'story' : 'tour';
+  const name: TourName = a && a in TOURS ? (a as TourName) : 'tour';
   const n = Number(b);
   return { name, step: Number.isInteger(n) && n >= 1 && n <= TOURS[name].length ? n : 0 };
 }
@@ -73,7 +81,7 @@ export function Tour() {
   }, []);
   const { name, step } = state;
   const steps = TOURS[name];
-  const prefix = name === 'story' ? 'story' : 'tour';
+  const prefix = name;
   if (!step) return null;
   const goTo = (n: number) => {
     write({ name, step: n });

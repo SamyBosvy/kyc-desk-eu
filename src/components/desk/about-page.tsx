@@ -9,6 +9,9 @@ export function AboutPage() {
   const { t, language, setLanguage } = useI18n();
   const startTour = useStartTour();
   const startStory = useStartTour('story');
+  const startQa = useStartTour('rqa');
+  const startTm = useStartTour('rtm');
+  const startMlro = useStartTour('rmlro');
   const proofs = [
     { icon: Users, title: 'proofFourEyes', body: 'proofFourEyesBody' },
     { icon: ScrollText, title: 'proofAudit', body: 'proofAuditBody' },
@@ -59,6 +62,19 @@ export function AboutPage() {
         <p className="about-note">
           <ShieldCheck size={13} /> {t('aboutFictional')}
         </p>
+      </section>
+      <section className="about-section">
+        <h2>{t('role_title')}</h2>
+        <p className="muted">{t('role_sub')}</p>
+        <div className="about-grid three">
+          {[['rqa', startQa], ['rtm', startTm], ['rmlro', startMlro]].map(([k, go]) => (
+            <article key={k as string} className="about-card">
+              <h3>{t((k as string) + 'Title')}</h3>
+              <p>{t((k as string) + 'Pitch')}</p>
+              <button className="button secondary mt-4" onClick={go as () => void}>{t('role_start')}</button>
+            </article>
+          ))}
+        </div>
       </section>
       <section className="about-section">
         <h2>{t('aboutProves')}</h2>

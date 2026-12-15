@@ -114,3 +114,5 @@ use the editor.
 - Marketplace scenario: facts.marketplace on NW-2026-009 (lib/marketplace.ts, marketplace-panel.tsx): sub-merchant CDD status, our sample results, flags (missing UBO, pending CDD, high-risk country, 4× median volume, off-line MCC) and the next risk-based sample (DNB sub-merchant good practices).
 - Rules lab ends with ModelCards (model-cards.tsx): purpose, settings (ruleText), owner, last approved change, results and known limits per rule and for the risk model.
 - Case profile facts show their source (lib/lineage.ts: register extract / document / customer-declared, with date and verified tick).
+- Quality page has a Query library tab (lib/saved-queries.ts): saved SQL shown with results computed from the loaded rows, CSV export.
+- Dashboard shows the regulatory calendar (reg-calendar.tsx: AMLA CDD RTS final draft, AI Act Art. 50, AMLR 10 Jul 2027, AI Act high-risk 2 Dec 2027) with what changes in the desk; About offers three role paths (tour.tsx ROLE_STEPS rqa/rtm/rmlro).

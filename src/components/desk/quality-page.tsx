@@ -3,7 +3,8 @@ import { useQuery, useQueryClient, useSuspenseQuery, useMutation } from '@tansta
 import { useServerFn } from '@tanstack/react-start';
 import { Link } from '@tanstack/react-router';
 import { toast } from 'sonner';
-import { ShieldCheck, Gauge, FlaskConical, X } from 'lucide-react';
+import { ShieldCheck, Gauge, FlaskConical, X, Database } from 'lucide-react';
+import { QueryLibrary } from './query-library';
 import { deskQuery, txQuery } from '@/lib/desk.queries';
 import { useI18n, dateLabel } from '@/lib/i18n';
 import { deskNow } from '@/lib/clock';
@@ -17,7 +18,7 @@ import { useConfiguration } from './config-summary';
 import { ModelCards } from './model-cards';
 import { Panel, Empty, Notice, Badge } from './primitives';
 
-type Tab = 'qa' | 'metrics' | 'rules';
+type Tab = 'qa' | 'metrics' | 'rules' | 'queries';
 const pct = (n: number | null | string, lang: string) => (n === null ? '—' : lang === 'fr' ? `${n}\u202f%` : `${n}%`);
 
 export function QualityPage({ demo = true, tab = 'qa' }: { demo?: boolean; tab?: Tab }) {
@@ -27,13 +28,13 @@ export function QualityPage({ demo = true, tab = 'qa' }: { demo?: boolean; tab?:
     <>
       <div className="page-heading"><div><div className="eyebrow">{t('q_eyebrow')}</div><h1>{t('q_title')}</h1><p>{t('q_sub')}</p></div></div>
       <div className="queue-tabs">
-        {(['qa', 'metrics', 'rules'] as const).map((k) => (
+        {(['qa', 'metrics', 'rules', 'queries'] as const).map((k) => (
           <Link key={k} to={base} search={{ tab: k }} className={tab === k ? 'active' : ''}>
-            {k === 'qa' ? <ShieldCheck size={14} /> : k === 'metrics' ? <Gauge size={14} /> : <FlaskConical size={14} />} {t('q_tab_' + k)}
+            {k === 'qa' ? <ShieldCheck size={14} /> : k === 'metrics' ? <Gauge size={14} /> : k === 'rules' ? <FlaskConical size={14} /> : <Database size={14} />} {t('q_tab_' + k)}
           </Link>
         ))}
       </div>
-      <div className="mt-6">{tab === 'qa' ? <QaTab demo={demo} /> : tab === 'metrics' ? <MetricsTab demo={demo} /> : <RulesLab demo={demo} />}</div>
+      <div className="mt-6">{tab === 'qa' ? <QaTab demo={demo} /> : tab === 'metrics' ? <MetricsTab demo={demo} /> : tab === 'rules' ? <RulesLab demo={demo} /> : <QueryLibrary demo={demo} />}</div>
     </>
   );
 }
