@@ -13,7 +13,7 @@ export function CddRecordPanel({ merchant, persons, documents, qualifyingUbos, n
   const fields = cddRecord(merchant, persons, documents, qualifyingUbos, now, decidedAt);
   return (
     <Panel title={t('cdd_title')} subtitle={t('cdd_sub')}>
-      <ul className="check-list">{fields.map((f) => <li key={f.key} className={f.ok ? 'ok' : 'warn'}>{f.ok ? <CheckCircle2 size={14} /> : <CircleAlert size={14} />}<span>{fill(t(f.key), f.detail ?? {})} <small className="muted">· {f.article}</small></span></li>)}</ul>
+      <ul className="check-list">{fields.map((f) => <li key={f.key} className={f.ok ? 'ok' : 'warn'}>{f.ok ? <CheckCircle2 size={14} /> : <CircleAlert size={14} />}<span>{fill(t(f.key === 'cdd_register' && f.detail?.['n'] === '—' ? 'cdd_register_none' : f.key), f.detail ?? {})} <small className="muted">· {f.article}</small></span></li>)}</ul>
       <p className="muted mt-4">{t('cdd_note')}</p>
     </Panel>
   );

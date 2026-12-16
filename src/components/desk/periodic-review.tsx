@@ -36,11 +36,12 @@ export function PreviousReview({ facts, merchant, people, demo }: { facts: Recor
   const changes = reviewChanges({ risk: facts['previous_risk'] as string | undefined, volume: facts['previous_volume'] as number | undefined }, merchant, prev.data ? (prev.data.persons as { full_name: string; pep?: string | null }[]) : null, people);
   const value = (k: string, v: string) => (k === 'from' || k === 'to') && /^\d+$/.test(v) ? currency(Number(v), language) : /^(low|medium|high)$/.test(v) ? t(v) : v;
   return (
-    <Panel title={t('pr_title')} action={<History size={15} className="muted" />}>
-      <p className="muted">{fill(t('pr_since'), { ref: String(facts['previous_reference'] ?? '') })} <Link to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{ id: prevId }} search={{ tab: 'summary' }}>{t('pr_open')}</Link></p>
+    <div className="pr-wrap"><Panel title={t('pr_title')} action={<History size={15} className="muted" />}>
+      <div className="panel-pad"><p className="muted">{fill(t('pr_since'), { ref: String(facts['previous_reference'] ?? '') })} <Link to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{ id: prevId }} search={{ tab: 'summary' }}>{t('pr_open')}</Link></p>
       {changes.length === 0 ? <p>{t('pr_noChange')}</p> : (
         <ul className="pr-changes">{changes.map((c, i) => <li key={i}>{fill(t(c.key), Object.fromEntries(Object.entries(c.vars ?? {}).map(([k, v]) => [k, value(k, v)])))}</li>)}</ul>
       )}
-    </Panel>
+      </div>
+    </Panel></div>
   );
 }
