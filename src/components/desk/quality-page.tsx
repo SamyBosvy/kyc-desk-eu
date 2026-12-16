@@ -239,8 +239,9 @@ function RulesLab({ demo }: { demo: boolean }) {
     <div className="detail-grid">
       <div className="full-width">
         <Panel title={t('rlab_title')} subtitle={t('rlab_sub')}>
+          <div className="panel-pad">
           <div className="whatif-form">
-            <label>{t('rule')}<select value={code} onChange={(e) => { setCode(e.target.value); setDraft({}); setRan(null); }}>{Object.keys(FIELDS).map((c) => <option key={c} value={c}>{t(c)}</option>)}</select></label>
+            <label>{t('rule')}<select value={code} onChange={(e) => { setCode(e.target.value); setDraft({}); setRan(null); }}>{Object.keys(FIELDS).map((c) => <option key={c} value={c}>{t(c)}</option>)}</select><small aria-hidden="true">&nbsp;</small></label>
             {(FIELDS[code] ?? []).map((k) => (
               <label key={k}>{t('wi_' + k)}<input type="number" min={0} value={Number(params[k] ?? 0)} onChange={(e) => { setDraft({ ...draft, [k]: Number(e.target.value) }); setRan(null); }} /><small className="muted">{fill(t('wi_live'), { v: String(live[k] ?? '—') })}</small></label>
             ))}
@@ -249,10 +250,11 @@ function RulesLab({ demo }: { demo: boolean }) {
           {!tx.data && <p className="muted">{t('loading')}</p>}
           {ran && <div className="metric-grid mt-4"><Result r={ran.live} title={t('rl_live')} /><Result r={ran.test} title={t('rl_test')} /></div>}
           <p className="muted mt-4">{t('rlab_note')}</p>
+          </div>
         </Panel>
       </div>
       <Panel title={t('rl_shadow')} subtitle={t('rl_shadow_sub')}>
-        {shadowParams && shadowRun ? <><p>{Object.entries(shadowParams).map(([k, v]) => `${t('wi_' + k)} ${v}`).join(' · ')}</p><p><strong>{shadowRun.fired}</strong> {t('rl_fired')} · {t('rl_recall')} {pct(shadowRun.recall, language)}</p><p className="muted">{t('rl_flagged')}: {shadowRun.flagged.join(', ') || '—'}</p></> : <Empty text={t('em_shadow')} />}
+        {shadowParams && shadowRun ? <div className="panel-pad"><p>{Object.entries(shadowParams).map(([k, v]) => `${t('wi_' + k)} ${v}`).join(' · ')}</p><p><strong>{shadowRun.fired}</strong> {t('rl_fired')} · {t('rl_recall')} {pct(shadowRun.recall, language)}</p><p className="muted">{t('rl_flagged')}: {shadowRun.flagged.join(', ') || '—'}</p></div> : <Empty text={t('em_shadow')} />}
       </Panel>
       <Panel title={t('rl_propose')} subtitle={t('rl_propose_sub')}>
         {pending ? (

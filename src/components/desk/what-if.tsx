@@ -40,6 +40,7 @@ export function WhatIf({ demo }: { demo: boolean }) {
           <select value={code} onChange={(e) => { setCode(e.target.value); setParams({}); setRan(null); }}>
             {Object.keys(EDITABLE).map((c) => <option key={c} value={c}>{t(c)}</option>)}
           </select>
+          <small aria-hidden="true">&nbsp;</small>
         </label>
         {fields.map((k) => (
           <label key={k}>

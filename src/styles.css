@@ -555,3 +555,5 @@ button.chip-link{border:0;cursor:pointer;font:inherit;font-size:12px}
 .density-compact .desk-table td{font-size:12px}
 .density-compact .merchant-symbol{width:24px;height:24px}
 .density-compact .panel{padding:14px}
+
+.panel-pad{padding:0 20px 20px}.panel>.whatif-form{padding:0 20px 16px}.panel>.whatif-result{margin:0 20px 20px}.whatif-form .button{margin-bottom:17px}.memo-sections>textarea,.settings-note>textarea{display:block;width:100%;border:1px solid var(--border);border-radius:5px;background:var(--background);padding:10px;color:var(--foreground);font-size:11px;min-height:75px;resize:vertical;margin:10px 0}.memo-sections>.check-line{display:flex;gap:6px;align-items:center;margin:0 0 12px;font-size:11px}
