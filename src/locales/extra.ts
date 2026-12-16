@@ -389,7 +389,7 @@ export const extraEn: Record<string, string> = {
   rqa1Title: 'The QA sample',
   rqa1Body: 'Closed work sampled at random plus every risky file. Two reviewers disagree on one report: see the calibration.',
   rqa2Title: 'A file that failed QA',
-  rqa2Body: 'This alert was closed as "customer explained" with nothing on file. QA failed it and sent it back.',
+  rqa2Body: 'This alert was closed on invoices that explain only part of the excess. QA failed it and opened a rework alert, ALT-2026-013.',
   rqa3Title: 'Ops metrics',
   rqa3Body: 'Backlog age, throughput per analyst, escalation rate per rule and the QA pass rate.',
   rtmTitle: 'Monitoring analyst',
@@ -446,6 +446,7 @@ export const extraEn: Record<string, string> = {
   rules_lab_link: 'Open the Rules lab',
   rework_notice: 'Rework after QA of {ref}: {note}',
   cdd_names_id_ok: 'Names recorded exactly as on the ID document',
+  rl_no_known: 'no escalated or reported case for this rule yet',
 };
 export const extraFr: Record<string, string> = {
   quality: 'Qualité',
@@ -837,7 +838,7 @@ export const extraFr: Record<string, string> = {
   rqa1Title: 'L’échantillon de contrôle',
   rqa1Body: 'Travail clos tiré au hasard et tous les dossiers à risque. Deux contrôleurs divergent sur une déclaration\u202f: voir le calibrage.',
   rqa2Title: 'Un dossier non conforme',
-  rqa2Body: 'Cette alerte a été clôturée «\u202fexplication du client\u202f» sans justificatif. Le contrôle l’a jugée non conforme et renvoyée.',
+  rqa2Body: 'Cette alerte a été clôturée sur des factures qui n’expliquent qu’une partie de l’excédent. Le contrôle l’a jugée non conforme et a ouvert une alerte de reprise, ALT-2026-013.',
   rqa3Title: 'Indicateurs',
   rqa3Body: 'Ancienneté du stock, productivité par analyste, taux de transmission par règle et taux de conformité.',
   rtmTitle: 'Analyste surveillance',
@@ -894,4 +895,5 @@ export const extraFr: Record<string, string> = {
   rules_lab_link: 'Ouvrir le laboratoire des règles',
   rework_notice: 'Reprise après la revue qualité de {ref}\u202f: {note}',
   cdd_names_id_ok: 'Noms enregistrés exactement comme sur la pièce d’identité',
+  rl_no_known: 'aucun cas transmis ou déclaré pour cette règle à ce jour',
 };

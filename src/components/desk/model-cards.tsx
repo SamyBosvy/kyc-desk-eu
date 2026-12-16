@@ -4,6 +4,7 @@ import { deskQuery } from '@/lib/desk.queries';
 import { ruleText } from '@/lib/config-text';
 import { currency } from '@/lib/i18n';
 import { liveParams, ruleChanges } from '@/lib/quality';
+import { DEMO_CHANGES } from '@/lib/demo-rule-changes';
 import { useConfiguration } from './config-summary';
 import { Panel } from './primitives';
 
@@ -23,7 +24,7 @@ export function ModelCards({ demo }: { demo: boolean }) {
           const r = rules.find((x) => x.code === code);
           const al = data.alerts.filter((a) => a.rule === code);
           const esc = al.filter((a) => a.status === 'escalated' || a.status === 'report').length;
-          const last = ruleChanges(r?.parameters).filter((c) => c.status === 'approved').slice(-1)[0];
+          const last = (demo ? DEMO_CHANGES[code] ?? [] : ruleChanges(r?.parameters)).filter((c) => c.status === 'approved' && !c.shadow).slice(-1)[0];
           return (
             <article key={code} className="model-card">
               <h3>{t(code)} <span className={`badge ${r?.enabled ? 'risk-low' : ''}`}>{t(r?.enabled ? 'mc2_on' : 'mc2_off')}</span></h3>

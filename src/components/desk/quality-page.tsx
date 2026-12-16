@@ -9,6 +9,7 @@ import { deskQuery, txQuery } from '@/lib/desk.queries';
 import { useI18n, dateLabel } from '@/lib/i18n';
 import { deskNow } from '@/lib/clock';
 import { fill } from '@/lib/alert-explain';
+import { DEMO_CHANGES } from '@/lib/demo-rule-changes';
 import { localText } from '@/lib/demo-fr';
 import { DEMO_QA_REVIEWS } from '@/lib/demo-qa';
 import { ALERT_CHECKLIST, CASE_CHECKLIST, ERROR_TAGS, backtest, calibration, liveParams, opsMetrics, qaSample, qaStats, ruleChanges, type QaItemResult, type QaReview, type QaTarget, type RuleChange } from '@/lib/quality';
@@ -196,10 +197,7 @@ function MetricsTab({ demo }: { demo: boolean }) {
 
 const FIELDS: Record<string, (keyof RuleParameters)[]> = { structuring: ['threshold', 'count', 'days'], rapid: ['payout_ratio', 'hours', 'count', 'days'], mule: ['cards', 'countries', 'merchant_age_days'], spike: ['multiple'], refund: ['rate'] };
 
-const DEMO_CHANGES: Record<string, RuleChange[]> = {
-  structuring: [{ at: '2026-10-02T09:00:00Z', by: 'Mila Varenne', from: { threshold: 10000, count: 4, days: 7 }, to: { threshold: 10000, count: 5, days: 7 }, reason: 'Backtest: count 4 fired on 9 merchants with no escalation; count 5 keeps both known cases. / Test rétrospectif : le seuil 4 alertait 9 commerçants sans transmission ; 5 garde les deux cas connus.', status: 'approved', approver: 'Inès Quarel', decided_at: '2026-10-03T14:00:00Z' }],
-  mule: [{ at: '2026-11-20T10:00:00Z', by: 'Elias Montrel', from: { cards: 20, countries: 5, merchant_age_days: 90 }, to: { cards: 18, countries: 5, merchant_age_days: 90 }, reason: 'Run 18 cards in shadow for a month after Ormeclair and Fernquay. / Tester 18 cartes en mode fantôme pendant un mois après Ormeclair et Fernquay.', status: 'approved', approver: 'Inès Quarel', decided_at: '2026-11-21T09:00:00Z', shadow: true }],
-};
+
 
 function RulesLab({ demo }: { demo: boolean }) {
   const { t, language } = useI18n();
@@ -231,7 +229,7 @@ function RulesLab({ demo }: { demo: boolean }) {
   const pending = changes.find((c) => c.status === 'proposed');
   const Result = ({ r, title }: { r: ReturnType<typeof backtest>; title: string }) => (
     <div className="metric-card"><p className="fact-label">{title}</p>
-      <p><strong>{r.fired}</strong> {t('rl_fired')} · {t('rl_recall')} <strong>{pct(r.recall, language)}</strong> ({r.caught}/{r.knownBad}) · {t('rl_productivity')} <strong>{pct(r.productivity, language)}</strong></p>
+      <p><strong>{r.fired}</strong> {t('rl_fired')} · {r.knownBad ? <>{t('rl_recall')} <strong>{pct(r.recall, language)}</strong> ({r.caught}/{r.knownBad})</> : t('rl_no_known')} · {t('rl_productivity')} <strong>{pct(r.productivity, language)}</strong></p>
       {r.missed.length > 0 && <p className="risk-high-text">{t('rl_missed')}: {r.missed.join(', ')}</p>}
       {r.falsePositives.length > 0 && <p className="muted">{t('rl_fp')}: {r.falsePositives.join(', ')}</p>}
       <p className="muted">{t('rl_below')}: {r.belowLine.length ? r.belowLine.join(', ') : '—'}</p>

@@ -29,7 +29,7 @@ describe('108 QA sampling', () => {
 describe('109 ops metrics', () => {
   it('computes conversion per rule and backlog ageing', () => {
     const r = opsMetrics({ merchants: [m('1', 'review')], alerts: [a('1', '1', 'report'), a('2', '1', 'closed'), a('3', '1', 'open')], decisions: [], reports: [], memos: [{ ai_used: true }, { ai_used: false }], reviews: [] }, new Date('2026-12-06T09:00:00Z'));
-    expect(r.rules[0]).toMatchObject({ rule: 'structuring', alerts: 3, escalation: 33, report: 33 });
+    expect(r.rules[0]).toMatchObject({ rule: 'structuring', alerts: 3, decided: 2, escalation: 50, report: 50 });
     expect(r.aiAcceptance).toBe(50);
     expect(r.ageBuckets.find((b) => b.key === 'age_16_30')!.n).toBe(1);
   });

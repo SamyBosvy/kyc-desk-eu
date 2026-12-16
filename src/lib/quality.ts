@@ -13,6 +13,8 @@ export const ERROR_TAGS = ['err_evidence', 'err_rationale', 'err_policy', 'err_t
 
 const DECIDED = ['approved', 'conditions', 'rejected'];
 const DISPOSED = ['closed', 'escalated', 'report'];
+/** Same definition as the Monitoring page and SLA badges: an alert is done once closed or reported; escalated alerts are still open work (for the AML officer). */
+export const DONE_ALERT = ['closed', 'report'];
 
 /** Small deterministic hash so the "random" sample is stable for a given seed (a month, say). */
 function hash(s: string): number { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
@@ -21,13 +23,13 @@ type M = { id: string; reference: string; legal_name: string; status: string; an
 type A = { id: string; reference: string; merchant_id: string; status: string; rule: string; analyst_name: string | null; sla_due: string; disposed_at: string | null; created_at: string };
 type D = { merchant_id: string; approved_at: string | null; created_at: string };
 
-/** Closed after the deadline, or in its last 24 hours: both are QA targets. */
-function timing(due: string, closed: string): 'late' | 'deadline' | null {
-  const gap = new Date(due).getTime() - new Date(closed).getTime();
-  return gap < 0 ? 'late' : gap < 86400000 ? 'deadline' : null;
+/** Deadlines are calendar dates: closing any time on the due day is on time; only a later close is a QA target. */
+function timing(due: string, closed: string): 'late' | null {
+  const end = new Date(due.slice(0, 10) + 'T23:59:59Z').getTime();
+  return new Date(closed).getTime() > end ? 'late' : null;
 }
 
-/** Random sample at `rate` plus every risk-targeted item: report filed, risk overridden, closed late or in the last day. */
+/** Random sample at `rate` plus every risk-targeted item: report filed, risk overridden or closed after its due date. */
 export function qaSample(merchants: M[], alerts: A[], decisions: D[], seed: string, rate = 0.1): QaTarget[] {
   const out: QaTarget[] = [];
   for (const m of merchants.filter((x) => DECIDED.includes(x.status))) {
@@ -69,7 +71,7 @@ function days(from: string, to: string | Date) { return Math.max(0, (new Date(to
 export function opsMetrics(input: { merchants: M[]; alerts: A[]; decisions: D[]; reports: { alert_id: string | null }[]; memos: { ai_used?: boolean | null }[]; reviews: QaReview[] }, now: Date) {
   const { merchants, alerts, decisions, memos, reviews } = input;
   const open = merchants.filter((m) => !DECIDED.includes(m.status));
-  const openAlerts = alerts.filter((a) => !DISPOSED.includes(a.status));
+  const openAlerts = alerts.filter((a) => !DONE_ALERT.includes(a.status));
   const disposed = alerts.filter((a) => a.disposed_at);
   const ageBuckets = [
     { key: 'age_0_5', n: 0 }, { key: 'age_6_15', n: 0 }, { key: 'age_16_30', n: 0 }, { key: 'age_30', n: 0 },
@@ -77,9 +79,10 @@ export function opsMetrics(input: { merchants: M[]; alerts: A[]; decisions: D[];
   for (const a of openAlerts) { const d = days(a.created_at, now); ageBuckets[d <= 5 ? 0 : d <= 15 ? 1 : d <= 30 ? 2 : 3]!.n++; }
   const rules = [...new Set(alerts.map((a) => a.rule))].map((rule) => {
     const rs = alerts.filter((a) => a.rule === rule);
-    const esc = rs.filter((a) => a.status === 'escalated' || a.status === 'report').length;
-    const rep = rs.filter((a) => a.status === 'report').length;
-    return { rule, alerts: rs.length, escalation: Math.round((esc / rs.length) * 100), report: Math.round((rep / rs.length) * 100) };
+    const decided = rs.filter((a) => DISPOSED.includes(a.status));
+    const esc = decided.filter((a) => a.status === 'escalated' || a.status === 'report').length;
+    const rep = decided.filter((a) => a.status === 'report').length;
+    return { rule, alerts: rs.length, decided: decided.length, escalation: decided.length ? Math.round((esc / decided.length) * 100) : 0, report: decided.length ? Math.round((rep / decided.length) * 100) : 0 };
   }).sort((x, y) => y.alerts - x.alerts);
   const analysts = [...new Set(alerts.map((a) => a.analyst_name ?? '—'))].map((name) => {
     const mine = disposed.filter((a) => (a.analyst_name ?? '—') === name);
