@@ -17,7 +17,7 @@ A merchant onboarding (KYB) and transaction-monitoring review desk for payments 
 - Structured decision memo, with an optional AI draft that is always labelled "Suggestion IA, à vérifier"
 
 **Transaction monitoring**
-- Six owner-editable rules: structuring, rapid in-and-out, mule pattern, high-risk corridor, volume spike, refund/chargeback abuse
+- Six monitoring rules: structuring, rapid in-and-out, mule pattern, high-risk corridor, volume spike, refund/chargeback abuse. Thresholds change only through the Rules lab: backtest, optional shadow run, then one person proposes and a second approves
 - Alert page with the rule explained in plain words, a transaction timeline, and the onboarding profile compared with actual activity
 - Adverse-media search log
 - Close, escalate, or prepare a training suspicious-transaction report draft, with a tipping-off warning on every screen
@@ -46,7 +46,7 @@ A merchant onboarding (KYB) and transaction-monitoring review desk for payments 
 
 ## Demo
 
-A public read-only demo runs on a fictional payments firm, Northwind Payments. It has 20 merchant case files, about 6 months of synthetic transactions for 8 approved merchants, 12 monitoring alerts and fictional news items.
+A public read-only demo runs on a fictional payments firm, Northwind Payments. It has 22 merchant case files, about 6 months of synthetic transactions for 8 approved merchants, 13 monitoring alerts and fictional news items.
 
 ## Stack
 
@@ -56,11 +56,22 @@ Built with [Lovable](https://lovable.dev): TanStack Start, TypeScript, Tailwind 
 
 ## Screenshots
 
-Screenshots are added once the demo is published (queue, case file, ownership tree, alert, network, dashboard).
+Live demo: https://eu-kyc-compass.lovable.app (read-only, fictional data; no sign-in needed).
+
+| | |
+|---|---|
+| ![My queue](public/screenshots/01-queue.webp) | ![Monitoring queue](public/screenshots/02-monitoring.webp) |
+| My queue: cases and alerts in priority order | Monitoring: alerts ranked by an explained priority score |
+| ![Alert with AI work log](public/screenshots/03-alert-ai.webp) | ![Report quality check](public/screenshots/04-report-quality.webp) |
+| Alert with the AI work log: every claim cites numbered evidence | Suspicious activity report draft with a quality check |
+| ![Network map](public/screenshots/05-network.webp) | ![QA review](public/screenshots/06-quality-qa.webp) |
+| Network map: shared cards, owners and contact details | Quality assurance: sample, pass rate, calibration |
+| ![Rules lab](public/screenshots/07-rules-lab.webp) | ![Case file in French](public/screenshots/08-case-fr.webp) |
+| Rules lab: backtest, shadow rule, maker-checker change | A case file in French |
 
 ## Status
 
-December 2026: feature-complete demo, 79 automated tests. Publishing next.
+December 2026: feature-complete and published as a public read-only demo at https://eu-kyc-compass.lovable.app. 132 automated tests.
 
 ---
 

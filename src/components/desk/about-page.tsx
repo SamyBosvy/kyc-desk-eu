@@ -4,6 +4,9 @@ import { useI18n } from '@/lib/i18n';
 import { Brand } from './primitives';
 import { useStartTour } from './tour';
 
+/** Screens taken from the public demo, in public/screenshots. */
+const SHOTS = ['01-queue', '02-monitoring', '03-alert-ai', '04-report-quality', '05-network', '06-quality-qa', '07-rules-lab', '08-case-fr'];
+
 /** Public landing page for recruiters and visitors: what the desk is, what it proves, how to try it. */
 export function AboutPage() {
   const { t, language, setLanguage } = useI18n();
@@ -62,6 +65,20 @@ export function AboutPage() {
         <p className="about-note">
           <ShieldCheck size={13} /> {t('aboutFictional')}
         </p>
+      </section>
+      <section className="about-section">
+        <h2>{t('shots_title')}</h2>
+        <p className="muted">{t('shots_sub')}</p>
+        <div className="about-shots">
+          {SHOTS.map((f, i) => (
+            <figure key={f} className="about-shot">
+              <a href={`/screenshots/${f}.webp`} target="_blank" rel="noreferrer">
+                <img src={`/screenshots/${f}.webp`} alt={t('shot_' + (i + 1))} width={1394} height={864} loading="lazy" decoding="async" />
+              </a>
+              <figcaption>{t('shot_' + (i + 1))}</figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
       <section className="about-section">
         <h2>{t('role_title')}</h2>
