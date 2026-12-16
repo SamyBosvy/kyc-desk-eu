@@ -177,3 +177,24 @@ describe('bug scan 3 fixes', () => {
     expect(f.find((x) => x.key === 'cdd_legal_trade')?.ok).toBe(false);
   });
 });
+
+describe('bug scan 3 fixes (labels and rules)', () => {
+  it('translates tab titles but keeps names', async () => {
+    const { tabTitle } = await import('@/lib/i18n');
+    expect(tabTitle('Monitoring · KYC Desk', 'fr')).toBe('Surveillance · KYC Desk');
+    expect(tabTitle('Ormeclair Services · KYC Desk', 'fr')).toBe('Ormeclair Services · KYC Desk');
+    expect(tabTitle('Pilotage · KYC Desk', 'en')).toBe('Dashboard · KYC Desk');
+  });
+  it('labels transaction types apart from rule names', async () => {
+    const { txType } = await import('@/lib/tx-type');
+    const t = (k: string) => (extraEn as Record<string, string>)[k] ?? k;
+    expect(txType(t, 'refund')).toBe('Refund');
+  });
+  it('raises EDD and forced-high from marketplace sub-merchants', async () => {
+    const { eddTriggers, forcedHighReasons } = await import('@/lib/case-insights');
+    const merchant = { country: 'NL', mcc: '5942', sector: 'retail', expected_volume: 30000, facts: { marketplace: { model: 'm', settlement: 'bulk', sub_merchants: [{ name: 'A', country: 'NL', mcc: '5942', monthly_volume: 5000, onboarded: '2026-01-01', cdd: 'verified' }, { name: 'B', country: 'ZZ', mcc: '5999', monthly_volume: 20000, onboarded: '2026-01-01', cdd: 'missing_ubo' }] } } };
+    const s = { high_risk_countries: ['ZZ'] };
+    expect(forcedHighReasons([], [], merchant, [], false, s).map((r) => r.key)).toContain('forcedSubMerchant');
+    expect(eddTriggers([], merchant, [], false, true, s).map((r) => r.key)).toContain('trigMarketplace');
+  });
+});

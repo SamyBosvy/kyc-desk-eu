@@ -28,7 +28,7 @@ export function AiWorkLog({ run, text, merchantId, alertId, demo, onAccept, onEd
         <p className="fact-label">{t('aiLabel')} · <span className="badge">{t('ai_actor_ai')}</span></p>
         <p className="ai-text">{sentences.map((s, i) => (
           <span key={i} className={s.evidence.length ? '' : 'ai-uncited'}>{s.text}{' '}
-            {s.evidence.map((id) => <sup key={id} className="ai-cite" title={label(id)?.fact ?? id}>{id}</sup>)}{' '}
+            {s.evidence.map((id) => <sup key={id} className="ai-cite" title={label(id)?.fact ?? id}>[{id}]</sup>)}{' '}
           </span>
         ))}</p>
         {run && run.uncited > 0 && <p className="risk-high-text">{fill(t('ai_uncited'), { n: String(run.uncited) })}</p>}

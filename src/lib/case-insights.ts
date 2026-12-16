@@ -1,3 +1,4 @@
+import { marketplaceReview, type Marketplace } from './marketplace';
 import {checkEntityTin} from './compliance';
 
 // Pure helpers behind the Ownership, Screening, EDD, Tax and Risk tabs.
@@ -57,7 +58,15 @@ export function riskBreakdown(factors: Record<string, number>, weights: Record<s
 
 type Person = {full_name: string; pep: string; nationality: string; residence: string};
 type Hit = {disposition: string; list_type: string};
-type Merchant = {country: string; mcc: string; sector: string; expected_volume: number | string};
+type Merchant = {country: string; mcc: string; sector: string; expected_volume: number | string; facts?: unknown};
+
+/** Marketplace merchants: flags found on their sub-merchants (lib/marketplace.ts) feed the risk and EDD rules. */
+function marketplaceFlags(merchant: Merchant, s: Settings) {
+  const mp = (merchant.facts as Record<string, unknown> | null | undefined)?.['marketplace'] as Marketplace | undefined;
+  if (!mp?.sub_merchants?.length) return null;
+  const r = marketplaceReview(mp, Number(merchant.expected_volume), s.high_risk_countries ?? []);
+  return { countries: r.rows.filter((x) => x.flags.includes('mp_f_country')).map((x) => x.name), missingUbo: r.rows.filter((x) => x.cdd === 'missing_ubo').map((x) => x.name), share: r.share };
+}
 
 export function forcedHighReasons(persons: Person[], hits: Hit[], merchant: Merchant, links: LinkRow[], complexUnresolved: boolean, s: Settings) {
   const out: {key: string; detail: string}[] = [];
@@ -67,6 +76,8 @@ export function forcedHighReasons(persons: Person[], hits: Hit[], merchant: Merc
   const countries = [merchant.country, ...persons.flatMap(p => [p.nationality, p.residence]), ...links.map(l => l.owner_country ?? '')].filter(c => c && hr.has(c));
   if (countries.length) out.push({key: 'forcedCountry', detail: [...new Set(countries)].join(', ')});
   if (complexUnresolved) out.push({key: 'forcedComplex', detail: ''});
+  const mp = marketplaceFlags(merchant, s);
+  if (mp?.countries.length) out.push({key: 'forcedSubMerchant', detail: mp.countries.join(', ')});
   return out;
 }
 
@@ -83,6 +94,8 @@ export function eddTriggers(persons: Person[], merchant: Merchant, links: LinkRo
   const mult = Number(s.volume_edd_multiple ?? 3);
   if (norm && Number(merchant.expected_volume) > norm * mult) out.push({key: 'trigVolume', detail: `${Number(merchant.expected_volume)} > ${mult} × ${norm}`});
   if (!sourceOfFunds) out.push({key: 'trigFunds', detail: ''});
+  const mp = marketplaceFlags(merchant, s);
+  if (mp && (mp.countries.length || mp.missingUbo.length || (mp.share ?? 0) > 100 * mult)) out.push({key: 'trigMarketplace', detail: [...mp.countries, ...mp.missingUbo].join(', ') + (mp.share != null ? ` · ${mp.share}%` : '')});
   return out;
 }
 

@@ -121,3 +121,6 @@ use the editor.
 - Rule decisions keep every '_' bookkeeping key (mutes, shadow) except _changes; thresholds change only through the Rules lab (updateMonitoringRule rejects numeric changes, USE_RULES_LAB). Mutes are set and lifted by a reviewer or owner, lower priority by 20 and stop new synthetic alerts for that merchant+rule.
 - Bulk close only sends visible open alerts and skips (never fails on) alerts without an adverse-media search or not open; a QA fail with "send back" opens a linked rework alert (facts.rework_of) or a scoped review case for the original analyst (openReviewCase), since closed alerts and decided cases are locked.
 - The CDD record judges a decided case at its decision date (asOf), not today.
+- Marketplace sub-merchant flags (high-risk country, missing UBO, outsized volume) feed forcedHighReasons and eddTriggers (forcedSubMerchant, trigMarketplace).
+- Transaction types use txType() (txt_* keys) because they share names with rule codes; browser tab titles are translated client-side by tabTitle() in the i18n provider.
+- QA timing: a due date is a calendar day, so only closing after the due day is 'late'; the demo rule change log lives in lib/demo-rule-changes.ts and feeds both the Rules lab and the rule cards.

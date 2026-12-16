@@ -20,9 +20,9 @@ export function RegCalendar({ demo }: { demo: boolean }) {
           const days = Math.ceil((new Date(i.date).getTime() - now.getTime()) / 86400000);
           return (
             <div key={i.key} className="timeline-event"><div>
-              <h3>{dateLabel(i.date, language)} · {t(i.key)} <span className={`badge ${days < 0 ? 'risk-low' : ''}`}>{t(i.status)}</span></h3>
+              <h3>{dateLabel(i.date, language)} · {t(i.key)} <span className={`badge ${days < 0 && i.status !== 'rc_s_draft' ? 'risk-low' : ''}`}>{t(i.status)}</span></h3>
               <p>{t(i.key + '_desk')}</p>
-              <time>{days < 0 ? t('rc_past') : `${days} ${t('days')}`}</time>
+              <time>{i.status === 'rc_s_draft' ? t('rc_pending_oj') : days < 0 ? t('rc_past') : `${days} ${t('days')}`}</time>
             </div></div>
           );
         })}

@@ -1,3 +1,4 @@
+import { txType } from '@/lib/tx-type';
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Download, Search } from 'lucide-react';
@@ -28,7 +29,7 @@ export function TxExplorer({ merchantId, reference, declared, demo, live = true 
       <div className="tx-filters">
         <select aria-label={t('txType')} value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>
           <option value="">{t('tx_allTypes')}</option>
-          {types.map((x) => <option key={x} value={x}>{t(x)}</option>)}
+          {types.map((x) => <option key={x} value={x}>{txType(t, x)}</option>)}
         </select>
         <select aria-label={t('country')} value={f.country} onChange={(e) => setF({ ...f, country: e.target.value })}>
           <option value="">{t('tx_allCountries')}</option>
@@ -50,7 +51,7 @@ export function TxExplorer({ merchantId, reference, declared, demo, live = true 
           <thead><tr><th>{t('date')}</th><th>{t('txType')}</th><th>{t('amount')}</th><th>{t('country')}</th><th>{t('tx_card')}</th></tr></thead>
           <tbody>
             {[...rows].reverse().slice(0, shown).map((x) => (
-              <tr key={x.id}><td>{dt(x.occurred_at)}</td><td>{t(x.type)}</td><td className="mono">{currency(Number(x.amount), language)}</td><td>{countryCode(x.payer_country, t)}</td><td className="mono">{x.card_fingerprint ?? '—'}</td></tr>
+              <tr key={x.id}><td>{dt(x.occurred_at)}</td><td>{txType(t, x.type)}</td><td className="mono">{currency(Number(x.amount), language)}</td><td>{countryCode(x.payer_country, t)}</td><td className="mono">{x.card_fingerprint ?? '—'}</td></tr>
             ))}
           </tbody>
         </table>

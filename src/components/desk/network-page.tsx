@@ -81,7 +81,7 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
                 <div>
                   <strong>{t('attr_' + a.kind)} <small className="mono muted">{a.value}</small>{a.exited.length > 0 && <span className="badge risk-high"> {t('attr_exited')}</span>}</strong>
                   <small>{fill(t('attr_line'), { n: a.merchantIds.length })}</small>
-                  <div className="chips">{a.merchantIds.map((id) => caseLink(id))}</div>
+                  <div className="chips">{a.merchantIds.map((id) => <span key={id} className="chip-wrap">{caseLink(id)}{a.exited.includes(id) && <span className="badge risk-high">{t('attr_declined_tag')}</span>}</span>)}</div>
                 </div>
               </div>
             ))}
@@ -97,7 +97,7 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
             <div key={c.card} className="net-row">
               <CreditCard size={15} />
               <div>
-                <strong>{cardLabel(c.card)} <small className="mono muted">{c.card}</small></strong>
+                <strong title={c.card}>{cardLabel(c.card)}</strong>
                 <small>{fill(t('net_cardLine'), { n: c.merchants.length, tx: c.count, amount: currency(Math.round(c.amount), language) })}</small>
                 <div className="chips">{c.merchants.map((m) => caseLink(m.merchantId))}</div>
               </div>

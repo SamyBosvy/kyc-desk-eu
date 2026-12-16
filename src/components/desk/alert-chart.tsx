@@ -1,3 +1,4 @@
+import { txType } from '@/lib/tx-type';
 import {useI18n, dateLabel, currency} from '@/lib/i18n';
 
 type Tx = {id: string; occurred_at: string; amount: number; type: string};
@@ -38,7 +39,7 @@ export function AlertChart({txs, threshold}: {txs: Tx[]; threshold?: number | nu
           const v = Math.abs(tx.amount);
           return (
             <rect key={tx.id} x={px - barW / 2} y={y(v)} width={barW} height={Math.max(1, y(0) - y(v))} rx={2} fill={colour(tx.type)}>
-              <title>{`${dateLabel(tx.occurred_at, language)} · ${t(tx.type)} · ${currency(tx.amount, language)}`}</title>
+              <title>{`${dateLabel(tx.occurred_at, language)} · ${txType(t, tx.type)} · ${currency(tx.amount, language)}`}</title>
             </rect>
           );
         })}
@@ -48,7 +49,7 @@ export function AlertChart({txs, threshold}: {txs: Tx[]; threshold?: number | nu
       </svg>
       <figcaption className="chart-legend">
         {types.map(type => (
-          <span key={type}><i style={{background: colour(type)}} />{t(type)}</span>
+          <span key={type}><i style={{background: colour(type)}} />{txType(t, type)}</span>
         ))}
         {threshold ? <span><i className="dash" />{t('chartThreshold')}</span> : null}
       </figcaption>
