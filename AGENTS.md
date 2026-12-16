@@ -124,3 +124,5 @@ use the editor.
 - Marketplace sub-merchant flags (high-risk country, missing UBO, outsized volume) feed forcedHighReasons and eddTriggers (forcedSubMerchant, trigMarketplace).
 - Transaction types use txType() (txt_* keys) because they share names with rule codes; browser tab titles are translated client-side by tabTitle() in the i18n provider.
 - QA timing: a due date is a calendar day, so only closing after the due day is 'late'; the demo rule change log lives in lib/demo-rule-changes.ts and feeds both the Rules lab and the rule cards.
+- Every user-client update that the database can refuse ends with .select() and throws NOT_ALLOWED when no row changed, so a refused save never reports success.
+- Sign-up assigns the invited role and creates the profile in registerInvitedAccount (service client, upsert that never overwrites); no trigger on auth.users is relied on.
