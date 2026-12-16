@@ -8,7 +8,7 @@ export function I18nProvider({children}:{children:ReactNode}){
  const [language,setLanguageState]=useState<Language>('en'); const [theme,setTheme]=useState('light');
  useEffect(()=>{document.documentElement.lang=language;},[language]);
  // Route heads are English (server-rendered); keep the browser tab title in the interface language.
- useEffect(()=>{if(typeof document==='undefined')return;const apply=()=>{const tl=document.title;const fixed=tabTitle(tl,language);if(fixed!==tl)document.title=fixed;};apply();const el=document.querySelector('title');if(!el)return;const obs=new MutationObserver(apply);obs.observe(el,{childList:true,characterData:true,subtree:true});return ()=>obs.disconnect();},[language]);
+ useEffect(()=>{if(typeof document==='undefined')return;const apply=()=>{const tl=document.title;const fixed=tabTitle(tl,language);if(fixed!==tl)document.title=fixed;};apply();const obs=new MutationObserver(apply);obs.observe(document.head,{childList:true,characterData:true,subtree:true});return ()=>obs.disconnect();},[language]);
  // The language is remembered per browser; read after mount so the server render (English) hydrates cleanly.
  useEffect(()=>{let saved:string|null=null;try{saved=localStorage.getItem('kyc-lang');}catch{/* storage unavailable */}if(saved==='fr'||saved==='en')setLanguageState(saved);},[]);
  const setLanguage=(l:Language)=>{setLanguageState(l);try{localStorage.setItem('kyc-lang',l);}catch{/* storage unavailable */}};
