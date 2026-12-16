@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
 import { X, Plus } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 import { getConfiguration, updateConfiguration, updateMonitoringRule } from '@/lib/actions.functions';
 import { eddCountries } from '@/lib/risk-lists';
 import { useI18n } from '@/lib/i18n';
@@ -114,10 +115,11 @@ export function ConfigurationEditor() {
                 <h3>{t(rule.code)}<button className={`toggle ${rule.enabled ? 'enabled' : ''}`} aria-label={`${t('edit')} ${t(rule.code)}`} onClick={() => rules.mutate({ data: { id: rule.id, enabled: !rule.enabled, parameters: rule.parameters as Record<string, number | string | string[]> } })}><span /></button></h3>
                 <div className="cfg-grid">
                   {(RULE_FIELDS[rule.code] ?? []).map((k) => (
-                    <label key={k} className="cfg-field"><span>{t('wi_' + k)}</span><input type="number" min={0} value={Number(params[k] ?? 0)} onChange={(e) => setRuleDrafts({ ...ruleDrafts, [rule.id]: { ...(ruleDrafts[rule.id] ?? {}), [k]: Number(e.target.value) } })} /></label>
+                    <label key={k} className="cfg-field"><span>{t('wi_' + k)}</span><input type="number" readOnly value={Number(params[k] ?? 0)} /></label>
                   ))}
                   {rule.code === 'corridor' && <Chips values={((rule.parameters as Record<string, unknown>)['countries'] as string[]) ?? []} onChange={(v) => rules.mutate({ data: { id: rule.id, enabled: rule.enabled, parameters: { ...(rule.parameters as Record<string, number | string | string[]>), countries: v } } })} placeholder={t('cfg_countryHint')} />}
                 </div>
+                <p className="muted mt-2">{t('rules_via_lab')} <Link to="/desk/quality" search={{ tab: 'rules' } as never}>{t('rules_lab_link')}</Link></p>
                 {ruleDrafts[rule.id] && <button className="button secondary" disabled={rules.isPending} onClick={() => rules.mutate({ data: { id: rule.id, enabled: rule.enabled, parameters: params } }, { onSuccess: () => setRuleDrafts({ ...ruleDrafts, [rule.id]: undefined as never }) })}>{t('save')}</button>}
               </div>
             );

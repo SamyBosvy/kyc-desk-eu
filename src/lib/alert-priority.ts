@@ -8,7 +8,7 @@ export type Factor = { key: string; delta: number };
 const OPEN = ['open', 'review'];
 const DAY = 86400000;
 
-export function alertPriority(a: Alert, ctx: { merchants: Merchant[]; alerts: Alert[]; hits: Hit[]; now: Date }): { score: number; factors: Factor[] } {
+export function alertPriority(a: Alert, ctx: { merchants: Merchant[]; alerts: Alert[]; hits: Hit[]; now: Date; rules?: { code: string; parameters: unknown }[] }): { score: number; factors: Factor[] } {
   const m = ctx.merchants.find((x) => x.id === a.merchant_id);
   const facts = (m?.facts ?? {}) as Record<string, unknown>;
   const factors: Factor[] = [];
@@ -24,6 +24,7 @@ export function alertPriority(a: Alert, ctx: { merchants: Merchant[]; alerts: Al
   if (ageDays < 90) factors.push({ key: 'pf_new', delta: 5 });
   if (ageDays > 730) factors.push({ key: 'pf_long', delta: -10 });
   if (ctx.alerts.some((x) => x.id !== a.id && x.merchant_id === a.merchant_id && x.rule === a.rule && x.status === 'closed')) factors.push({ key: 'pf_closed_before', delta: -10 });
+  if (ctx.rules && muteState(ctx.rules, a.merchant_id, a.rule, ctx.now)?.state === 'active') factors.push({ key: 'pf_muted', delta: -20 });
   const score = Math.max(0, Math.min(100, Math.round(a.score * 0.7 + factors.reduce((s, f) => s + f.delta, 0))));
   return { score, factors };
 }

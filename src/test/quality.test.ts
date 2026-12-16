@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { qaSample, calibration, reviewResult, opsMetrics, backtest, liveParams, LOOSEN } from '@/lib/quality';
 import { extraEn, extraFr } from '@/locales/extra';
 import { DEMO_QA_REVIEWS } from '@/lib/demo-qa';
+import { cddRecord } from '@/lib/cdd-record';
 
 const m = (id: string, status: string, over = false) => ({ id, reference: 'NW-' + id, legal_name: 'Co ' + id, status, analyst_name: 'A', sla_due: '2026-12-01T00:00:00Z', facts: over ? { risk_override_reason: 'x' } : {} });
 const a = (id: string, merchant_id: string, status: string, rule = 'structuring') => ({ id, reference: 'ALT-' + id, merchant_id, status, rule, analyst_name: 'A', sla_due: '2026-12-10T00:00:00Z', disposed_at: status === 'open' ? null : '2026-11-20T00:00:00Z', created_at: '2026-11-10T00:00:00Z' });
@@ -159,5 +160,20 @@ describe('127 case timeline', () => {
     const { caseTimeline } = await import('@/lib/case-timeline');
     const tl = caseTimeline({ audit: [{ created_at: '2026-12-01T10:00:00Z', action: 'memos.insert', actor_name: null, actor_id: null, rationale: null }, { created_at: '2026-12-02T10:00:00Z', action: 'ai.memo_suggested', actor_name: 'AI assistant', actor_id: 'u', rationale: null }], documents: [{ type: 'id', issue_date: '2026-01-05', name_on_document: 'Ann', status: 'verified' }], alerts: [], decisions: [{ created_at: '2026-12-03T10:00:00Z', approved_at: null, outcome: 'approved', status: 'pending' }], memo: [], merchant: { facts: { screening_runs: [{ at: '2026-11-30T10:00:00Z', subjects: 3, added: 0 }] } } }, (k) => k);
     expect(tl.map((e) => e.kind)).toEqual(['decision', 'ai', 'screening', 'document']);
+  });
+});
+
+describe('bug scan 3 fixes', () => {
+  it('judges the register extract at the decision date, not today', () => {
+    const m = { legal_name: 'Co', trading_name: 'Co', country: 'FR', facts: {} };
+    const people = [{ id: 'p', full_name: 'Ann Lee', nationality: 'FR', date_of_birth: '1990-01-01', roles: ['director'] }];
+    const docs = [{ type: 'register', issue_date: '2026-06-01', person_id: null, name_on_document: null }];
+    const later = new Date('2027-06-01T00:00:00Z');
+    expect(cddRecord(m, people, docs as never, 1, later).find((f) => f.key === 'cdd_register')?.ok).toBe(false);
+    expect(cddRecord(m, people, docs as never, 1, later, '2026-06-20T00:00:00Z').find((f) => f.key === 'cdd_register')?.ok).toBe(true);
+  });
+  it('fails the trade-name check when no trade name is recorded', () => {
+    const f = cddRecord({ legal_name: 'Co', trading_name: '', country: 'FR', facts: {} }, [], [], 1, new Date());
+    expect(f.find((x) => x.key === 'cdd_legal_trade')?.ok).toBe(false);
   });
 });

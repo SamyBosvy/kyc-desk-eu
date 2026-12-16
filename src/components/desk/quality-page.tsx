@@ -132,7 +132,7 @@ function QaDialog({ demo, target, onClose }: { demo: boolean; target: QaTarget; 
   const [errors, setErrors] = useState<string[]>([]);
   const [reopen, setReopen] = useState(false);
   const save = useServerFn(saveQaReview);
-  const m = useMutation({ mutationFn: () => save({ data: { target_type: target.type, target_id: target.id, items: result, comments, errors, reopened: reopen } }), onSuccess: () => { qc.invalidateQueries({ queryKey: ['qa-reviews'] }); toast.success(t('saved')); onClose(); }, onError: (e) => toast.error(t((e as Error).message.includes('FOUR_EYES') ? 'q_own_work' : (e as Error).message.includes('APPROVER') ? 'q_reviewer_only' : 'q_comment_needed')) });
+  const m = useMutation({ mutationFn: () => save({ data: { target_type: target.type, target_id: target.id, items: result, comments, errors, reopened: reopen } }), onSuccess: (r) => { qc.invalidateQueries({ queryKey: ['qa-reviews'] }); qc.invalidateQueries({ queryKey: ['desk'] }); toast.success(r?.rework ? fill(t('q_rework_opened'), { ref: r.rework }) : t('saved')); onClose(); }, onError: (e) => { const msg = (e as Error).message; toast.error(t(msg.includes('FOUR_EYES') ? 'q_own_work' : msg.includes('APPROVER') ? 'q_reviewer_only' : msg.includes('RATIONALE') ? 'q_comment_needed' : 'error')); } });
   const failing = Object.values(result).includes('fail');
   const missing = items.some((k) => result[k] === 'fail' && (comments[k] ?? '').trim().length < 8);
   return (
@@ -227,7 +227,7 @@ function RulesLab({ demo }: { demo: boolean }) {
   const done = () => { qc.invalidateQueries({ queryKey: ['configuration'] }); toast.success(t('saved')); setDraft({}); setReason(''); setRan(null); };
   const err = (e: unknown) => toast.error(t((e as Error).message.includes('FOUR_EYES') ? 'q_own_change' : (e as Error).message.includes('PENDING') ? 'rl_pending' : 'q_not_allowed'));
   const pm = useMutation({ mutationFn: () => propose({ data: { id: rule!.id, to: params as Record<string, number>, reason, shadow } }), onSuccess: done, onError: err });
-  const dm = useMutation({ mutationFn: (approve: boolean) => decide({ data: { id: rule!.id, approve, comment: reason || (approve ? 'Approved after backtest review' : 'Rejected after backtest review') } }), onSuccess: done, onError: err });
+  const dm = useMutation({ mutationFn: (approve: boolean) => decide({ data: { id: rule!.id, approve, comment: reason.trim() } }), onSuccess: done, onError: err });
   const pending = changes.find((c) => c.status === 'proposed');
   const Result = ({ r, title }: { r: ReturnType<typeof backtest>; title: string }) => (
     <div className="metric-card"><p className="fact-label">{title}</p>
@@ -262,7 +262,7 @@ function RulesLab({ demo }: { demo: boolean }) {
             <p><strong>{pending.by}</strong> · {dateLabel(pending.at, language)}</p>
             <p>{Object.entries(pending.to).filter(([k, v]) => String((pending.from as Record<string, unknown>)[k]) !== String(v)).map(([k, v]) => `${t('wi_' + k)} ${String((pending.from as Record<string, unknown>)[k])} → ${String(v)}`).join(' · ')}{pending.shadow ? ' · ' + t('rl_shadow_mode') : ''}</p>
             <p>{localText(pending.reason, language)}</p>
-            {!demo && role && ['owner', 'reviewer'].includes(role.role) && <><textarea aria-label={t('reason')} placeholder={t('reason')} value={reason} onChange={(e) => setReason(e.target.value)} /><div className="flex-actions"><button className="button primary" disabled={dm.isPending} onClick={() => dm.mutate(true)}>{t('approve')}</button><button className="button secondary" disabled={dm.isPending} onClick={() => dm.mutate(false)}>{t('rl_reject')}</button></div></>}
+            {!demo && role && ['owner', 'reviewer'].includes(role.role) && (pending as { by_id?: string }).by_id !== role.id && <><textarea aria-label={t('reason')} placeholder={t('rl_decide_reason')} value={reason} onChange={(e) => setReason(e.target.value)} /><div className="flex-actions"><button className="button primary" disabled={dm.isPending || reason.trim().length < 8} onClick={() => dm.mutate(true)}>{t('approve')}</button><button className="button secondary" disabled={dm.isPending || reason.trim().length < 8} onClick={() => dm.mutate(false)}>{t('rl_reject')}</button></div></>}{!demo && role && (pending as { by_id?: string }).by_id === role.id && <p className="muted">{t('q_own_change')}</p>}
           </div>
         ) : (
           <div className="memo-sections">
