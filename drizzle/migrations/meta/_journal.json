@@ -8,6 +8,13 @@
       "when": 1796558868868,
       "tag": "0000_qualify_auto_edd_case_pep",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797580000000,
+      "tag": "0001_refuse_uninvited_signup",
+      "breakpoints": true
     }
   ]
 }
