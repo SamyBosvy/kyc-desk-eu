@@ -126,3 +126,4 @@ use the editor.
 - QA timing: a due date is a calendar day, so only closing after the due day is 'late'; the demo rule change log lives in lib/demo-rule-changes.ts and feeds both the Rules lab and the rule cards.
 - Every user-client update that the database can refuse ends with .select() and throws NOT_ALLOWED when no row changed, so a refused save never reports success.
 - Sign-up assigns the invited role and creates the profile in registerInvitedAccount (service client, upsert that never overwrites); no trigger on auth.users is relied on.
+- The private desk sidebar links the audit log (/desk/audit, key 'journal'); the demo has no audit page.

@@ -469,6 +469,7 @@ export const extraEn: Record<string, string> = {
   shot_7: 'Rules lab: backtest a threshold, then one person proposes and another approves.',
   shot_8: 'A merchant case file in French, with the risk summary and next steps.',
   cdd_register_none: 'No register extract on file (needed within the last 3 months)',
+  short_journal: 'Audit',
 };
 export const extraFr: Record<string, string> = {
   quality: 'Qualité',
@@ -940,4 +941,5 @@ export const extraFr: Record<string, string> = {
   shot_7: 'Labo des règles : tester un seuil, puis une personne propose et une autre valide.',
   shot_8: 'Un dossier commerçant en français, avec la synthèse du risque et les prochaines étapes.',
   cdd_register_none: 'Aucun extrait du registre au dossier (exigé de moins de 3 mois)',
+  short_journal: 'Journal',
 };
