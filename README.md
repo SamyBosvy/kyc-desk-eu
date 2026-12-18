@@ -56,7 +56,7 @@ Built with [Lovable](https://lovable.dev): TanStack Start, TypeScript, Tailwind 
 
 ## Screenshots
 
-Live demo: https://eu-kyc-compass.lovable.app (read-only, fictional data; no sign-in needed).
+Live demo: https://kycdesk.samybosvy.com (read-only, fictional data; no sign-in needed). Project page: https://kycdesk.samybosvy.com/about
 
 5-minute video walkthrough: https://www.loom.com/share/91de0b3e4ca94cb88d75284183594a30
 
@@ -73,7 +73,7 @@ Live demo: https://eu-kyc-compass.lovable.app (read-only, fictional data; no sig
 
 ## Status
 
-December 2026: feature-complete and published as a public read-only demo at https://eu-kyc-compass.lovable.app. 132 automated tests.
+December 2026: feature-complete and published as a public read-only demo at https://kycdesk.samybosvy.com. 156 automated tests.
 
 ---
 
