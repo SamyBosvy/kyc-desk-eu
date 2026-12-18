@@ -128,3 +128,4 @@ use the editor.
 - Sign-up assigns the invited role and creates the profile in registerInvitedAccount (service client, upsert that never overwrites); no trigger on auth.users is relied on.
 - The private desk sidebar links the audit log (/desk/audit, key 'journal'); the demo has no audit page.
 - Sign-up is also refused in the database: the refuse_uninvited_signup trigger (migration 0001, BEFORE INSERT on auth.users) raises INVITE_REQUIRED for any email not on allowed_emails. It only refuses; roles and profiles are still written by registerInvitedAccount. Why: the public key is in every browser, so a direct Auth API sign-up must be blocked by the database, not the page.
+- Search: only /about is indexed (index, follow + canonical, listed in public/sitemap.xml). Every other page inherits noindex from __root (the deepest route's robots tag wins). robots.txt allows crawling so crawlers can read those noindex tags.

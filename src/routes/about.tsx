@@ -1,4 +1,4 @@
 import {createFileRoute} from '@tanstack/react-router';
 import {AboutPage} from '@/components/desk/about-page';
 import {pageHead} from '@/lib/desk.queries';
-export const Route=createFileRoute('/about')({head:()=>pageHead('About'),component:()=><AboutPage/>});
+export const Route=createFileRoute('/about')({head:()=>{const head=pageHead('About');const desc='KYC and AML review desk for EU payment merchants: onboarding checks, UBO tree, sanctions and PEP screening, transaction monitoring and four-eyes approval. Synthetic data. Built by Samy Bosvy.';return {meta:[...head.meta.map((m)=>('name' in m&&m.name==='description')||('property' in m&&m.property==='og:description')?{...m,content:desc}:m),{name:'robots',content:'index, follow'},{property:'og:url',content:'https://kycdesk.samybosvy.com/about'}],links:[{rel:'canonical',href:'https://kycdesk.samybosvy.com/about'}]};},component:()=><AboutPage/>});
