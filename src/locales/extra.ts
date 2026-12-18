@@ -471,6 +471,7 @@ export const extraEn: Record<string, string> = {
   cdd_register_none: 'No register extract on file (needed within the last 3 months)',
   short_journal: 'Audit',
   aboutVideo: 'Watch the 5-minute video',
+  aboutLinkedIn: 'Samy Bosvy on LinkedIn',
   copyright: '© 2026 Samy Bosvy. All rights reserved.',
 };
 export const extraFr: Record<string, string> = {
@@ -945,5 +946,6 @@ export const extraFr: Record<string, string> = {
   cdd_register_none: 'Aucun extrait du registre au dossier (exigé de moins de 3 mois)',
   short_journal: 'Journal',
   aboutVideo: 'Voir la vidéo de 5 minutes',
+  aboutLinkedIn: 'Samy Bosvy sur LinkedIn',
   copyright: '© 2026 Samy Bosvy. Tous droits réservés.',
 };

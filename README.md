@@ -60,6 +60,8 @@ Live demo: https://kycdesk.samybosvy.com (read-only, fictional data; no sign-in 
 
 5-minute video walkthrough: https://www.loom.com/share/91de0b3e4ca94cb88d75284183594a30
 
+Built by Samy Bosvy ([LinkedIn](https://www.linkedin.com/in/samy-bosvy)).
+
 | | |
 |---|---|
 | ![My queue](public/screenshots/01-queue.webp) | ![Monitoring queue](public/screenshots/02-monitoring.webp) |

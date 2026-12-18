@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { Compass, PlayCircle, Video, LogIn, Users, ScrollText, Sparkles, Scale, FolderSearch, Activity, Newspaper, ClipboardCheck, GraduationCap, Globe, Database, ShieldCheck, Waypoints, SlidersHorizontal, CalendarClock, Github } from 'lucide-react';
+import { Compass, PlayCircle, Video, Linkedin, LogIn, Users, ScrollText, Sparkles, Scale, FolderSearch, Activity, Newspaper, ClipboardCheck, GraduationCap, Globe, Database, ShieldCheck, Waypoints, SlidersHorizontal, CalendarClock, Github } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { Brand } from './primitives';
 import { useStartTour } from './tour';
@@ -60,10 +60,16 @@ export function AboutPage() {
             <PlayCircle size={15} />
             {t('aboutDemo')}
           </Link>
-          <a href={LOOM_URL} className="button secondary" target="_blank" rel="noreferrer">
-            <Video size={15} />
-            {t('aboutVideo')}
-          </a>
+          <div className="flex flex-col items-start gap-2">
+            <a href={LOOM_URL} className="button secondary" target="_blank" rel="noreferrer">
+              <Video size={15} />
+              {t('aboutVideo')}
+            </a>
+            <a href="https://www.linkedin.com/in/samy-bosvy" className="button secondary text-sm" target="_blank" rel="noopener noreferrer">
+              <Linkedin size={13} />
+              {t('aboutLinkedIn')}
+            </a>
+          </div>
           <Link to="/auth" className="button ghost">
             <LogIn size={15} />
             {t('aboutSignIn')}
