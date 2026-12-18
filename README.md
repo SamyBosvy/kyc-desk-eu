@@ -58,6 +58,8 @@ Built with [Lovable](https://lovable.dev): TanStack Start, TypeScript, Tailwind 
 
 Live demo: https://eu-kyc-compass.lovable.app (read-only, fictional data; no sign-in needed).
 
+5-minute video walkthrough: https://www.loom.com/share/91de0b3e4ca94cb88d75284183594a30
+
 | | |
 |---|---|
 | ![My queue](public/screenshots/01-queue.webp) | ![Monitoring queue](public/screenshots/02-monitoring.webp) |

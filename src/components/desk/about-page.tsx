@@ -1,8 +1,11 @@
 import { Link } from '@tanstack/react-router';
-import { Compass, PlayCircle, LogIn, Users, ScrollText, Sparkles, Scale, FolderSearch, Activity, Newspaper, ClipboardCheck, GraduationCap, Globe, Database, ShieldCheck, Waypoints, SlidersHorizontal, CalendarClock, Github } from 'lucide-react';
+import { Compass, PlayCircle, Video, LogIn, Users, ScrollText, Sparkles, Scale, FolderSearch, Activity, Newspaper, ClipboardCheck, GraduationCap, Globe, Database, ShieldCheck, Waypoints, SlidersHorizontal, CalendarClock, Github } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { Brand } from './primitives';
 import { useStartTour } from './tour';
+
+/** Five-minute recorded walkthrough of the public demo. */
+const LOOM_URL = 'https://www.loom.com/share/91de0b3e4ca94cb88d75284183594a30';
 
 /** Screens taken from the public demo, in public/screenshots. */
 const SHOTS = ['01-queue', '02-monitoring', '03-alert-ai', '04-report-quality', '05-network', '06-quality-qa', '07-rules-lab', '08-case-fr'];
@@ -57,6 +60,10 @@ export function AboutPage() {
             <PlayCircle size={15} />
             {t('aboutDemo')}
           </Link>
+          <a href={LOOM_URL} className="button secondary" target="_blank" rel="noreferrer">
+            <Video size={15} />
+            {t('aboutVideo')}
+          </a>
           <Link to="/auth" className="button ghost">
             <LogIn size={15} />
             {t('aboutSignIn')}
