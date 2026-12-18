@@ -20,7 +20,7 @@ export const DEMO_QA_REVIEWS: QaReview[] = [
     comments: { qa_a_rationale: 'Invoices on file cover only part of the €62,000 above the declared volume; the rest is not explained. / Les factures au dossier ne couvrent qu’une partie des 62\u202f000\u00a0€ au-delà du volume déclaré\u202f; le reste n’est pas expliqué.', qa_a_disposition: 'Sent back for rework: ALT-2026-013. / Renvoyée pour reprise\u202f: ALT-2026-013.' } },
   { target_type: 'case', target_id: C(10), reviewer: 'Inès Quarel', at: '2026-11-27T09:00:00Z', result: 'pass', reopened: false, errors: [],
     items: { qa_c_ids: 'pass', qa_c_ubo: 'pass', qa_c_screening: 'pass', qa_c_risk: 'pass', qa_c_edd: 'pass', qa_c_memo: 'pass', qa_c_approval: 'pass' },
-    comments: { qa_c_approval: 'Volume cap matches the memo. / Le plafond de volume correspond au mémo.' } },
+    comments: { qa_c_approval: 'Volume cap matches the memo. / Le plafond de volume correspond à la note de décision.' } },
   { target_type: 'case', target_id: C(20), reviewer: 'Tomas Brevik', at: '2026-11-28T16:40:00Z', result: 'pass', reopened: false, errors: [],
     items: { qa_c_ids: 'pass', qa_c_ubo: 'pass', qa_c_screening: 'pass', qa_c_risk: 'pass', qa_c_edd: 'na', qa_c_memo: 'pass', qa_c_approval: 'pass' },
     comments: {} },

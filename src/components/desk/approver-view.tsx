@@ -14,7 +14,7 @@ export function ApproverView({ outcome, rationale, preparedBy, controls, conditi
       <section>
         <h3>{t('av_proposal')}</h3>
         <p><Badge value={outcome} label={t(`propose_${outcome}`)} /> <small className="muted">{preparedBy}</small></p>
-        <blockquote className="av-rationale">{rationale}</blockquote>
+        <blockquote className="av-rationale">{localText(rationale, language)}</blockquote>
         {conditions && (
           <ul className="av-conditions">
             {conditions.volume_cap ? <li>{t('cd_cap')}: {currency(Number(conditions.volume_cap), language)}</li> : null}

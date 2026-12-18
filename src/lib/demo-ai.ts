@@ -9,6 +9,14 @@ const EVIDENCE: Evidence[] = [
   { id: 'E5', kind: 'media', ref: 'media-006', label: 'Ormeclair Services', fact: 'Media search on the company: nothing relevant' },
 ];
 
+const EVIDENCE_FR: Record<string, { label: string; fact: string }> = {
+  E1: { label: 'Ormeclair Services', fact: 'Ormeclair Services, Belgique, services\u202f; en activité depuis le 24 août 2026' },
+  E2: { label: 'Leon Brumere', fact: 'Leon Brumere, associé d’Ormeclair Services et de Fernquay Studio' },
+  E3: { label: 'ALT-2026-006', fact: 'Schéma de mules\u202f: 25 nouvelles cartes émises dans 5 pays en 3 jours' },
+  E4: { label: '3 remboursements · 1\u202f200\u00a0€', fact: '3 remboursements pour un total de 1\u202f200\u00a0€ vers des cartes françaises n’ayant jamais payé le commerçant' },
+  E5: { label: 'Ormeclair Services', fact: 'Recherche presse sur la société\u202f: rien de pertinent' },
+};
+
 const EN = {
   sentences: [
     { text: 'Ormeclair Services received 25 card payments from 25 new cards issued in five countries within three days.', evidence: ['E1', 'E3'] },
@@ -22,7 +30,7 @@ const EN = {
 const FR = {
   sentences: [
     { text: 'Ormeclair Services a reçu 25 paiements de 25 nouvelles cartes émises dans cinq pays en trois jours.', evidence: ['E1', 'E3'] },
-    { text: 'Elle a ensuite remboursé 1 200 EUR vers des cartes françaises qui ne l’avaient jamais payée, voie de sortie observée dans les schémas de mules financières.', evidence: ['E4'] },
+    { text: 'Elle a ensuite remboursé 1\u202f200\u00a0€ vers des cartes françaises qui ne l’avaient jamais payée, mode de sortie des fonds observé dans les schémas de mules financières.', evidence: ['E4'] },
     { text: 'Leon Brumere détient aussi Fernquay Studio{N}: les deux commerçants doivent être examinés ensemble.'.replace('{N}', ' '), evidence: ['E2'] },
     { text: 'La recherche presse ne relève rien de pertinent{N}; cela ne lève pas le soupçon.'.replace('{N}', ' '), evidence: ['E5'] },
   ],
@@ -33,5 +41,6 @@ const FR = {
 export function demoAiRun(language: string): AiRun {
   const v = language === 'fr' ? FR : EN;
   const used = [...new Set(v.sentences.flatMap((s) => s.evidence))];
-  return { ...v, evidence: EVIDENCE, used, uncited: 0, text: v.sentences.map((s) => s.text).join(' ') };
+  const evidence = language === 'fr' ? EVIDENCE.map((e) => ({ ...e, ...(EVIDENCE_FR[e.id] ?? {}) })) : EVIDENCE;
+  return { ...v, evidence, used, uncited: 0, text: v.sentences.map((s) => s.text).join(' ') };
 }
