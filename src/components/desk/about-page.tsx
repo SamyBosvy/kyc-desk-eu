@@ -85,8 +85,8 @@ export function AboutPage() {
         <div className="about-shots">
           {SHOTS.map((f, i) => (
             <figure key={f} className="about-shot">
-              <a href={`/screenshots/${f}.webp`} target="_blank" rel="noreferrer">
-                <img src={`/screenshots/${f}.webp`} alt={t('shot_' + (i + 1))} width={1394} height={864} loading="lazy" decoding="async" />
+              <a href={`/screenshots/${f}${language === 'fr' ? '-fr' : ''}.webp`} target="_blank" rel="noreferrer">
+                <img src={`/screenshots/${f}${language === 'fr' ? '-fr' : ''}.webp`} alt={t('shot_' + (i + 1))} width={1394} height={864} loading="lazy" decoding="async" />
               </a>
               <figcaption>{t('shot_' + (i + 1))}</figcaption>
             </figure>

@@ -79,5 +79,6 @@ export function localText(text: string | null | undefined, language: string): st
   if (language === 'fr' && FR[v]) return FR[v]!;
   // Stored press-search terms end with a fixed English phrase.
   if (language === 'fr' && v.endsWith(' + beneficial owners')) return v.replace(/ \+ beneficial owners$/, ' + bénéficiaires effectifs');
+  if (language === 'fr' && v.endsWith(' (synthetic mailing address)')) return v.replace(/ \(synthetic mailing address\)$/, ' (adresse postale fictive)');
   return v;
 }

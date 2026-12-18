@@ -15,6 +15,13 @@
       "when": 1797580000000,
       "tag": "0001_refuse_uninvited_signup",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797589736163,
+      "tag": "0002_fix_fr_wording_nw_2026_020_document",
+      "breakpoints": true
     }
   ]
 }
