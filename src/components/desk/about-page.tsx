@@ -137,6 +137,7 @@ export function AboutPage() {
       <footer className="about-footer">
         <span>{t('aboutAuthor')} · <a href="https://github.com/SamyBosvy" target="_blank" rel="noopener noreferrer" className="about-link"><Github size={13} /> GitHub</a></span>
         <span>{t('aboutDisclaimer')}</span>
+        <span>{t('copyright')}</span>
       </footer>
     </div>
   );

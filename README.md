@@ -78,3 +78,5 @@ December 2026: feature-complete and published as a public read-only demo at http
 ---
 
 Built by Samy Bosvy.
+
+© 2026 Samy Bosvy. All rights reserved. See [LICENSE](LICENSE).
