@@ -6,6 +6,7 @@
 - [x] Exercise security, rules and browser flows; document manual setup.
 
 ## Owner-dependent activation
+- [x] Apply the approved homepage SEO correction while keeping other pages excluded from search.
 - [ ] Owner creates and confirms their account; verify two-person signed-in workflow with two invited accounts.
 - [ ] Optional invitation emails: add RESEND_API_KEY and a verified RESEND_FROM_EMAIL sender; copy-link fallback remains available.
 - [ ] Publish and verify native installation on HTTPS; AI drafting and private file uploads require invited-session checks.
