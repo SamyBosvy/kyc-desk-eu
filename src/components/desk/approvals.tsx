@@ -30,7 +30,7 @@ export function ApprovalsPage({demo = true}: {demo?: boolean}) {
     <>
       <div className="page-heading">
         <div>
-          <div className="eyebrow">{longDateLabel(now, language).toUpperCase()}</div>
+          <div className="eyebrow">{longDateLabel(now, language)}</div>
           <h1>{t('approvals')}</h1>
           <p>{t('approvalSub')}</p>
         </div>
@@ -75,7 +75,7 @@ export function ApprovalsPage({demo = true}: {demo?: boolean}) {
                     const m = data.merchants.find(x => x.id === r.merchant_id);
                     return (
                       <tr key={r.id}>
-                        <td><strong>{m?.legal_name ?? '—'}</strong></td>
+                        <td><strong>{m?.legal_name ?? '—'}</strong><br /><small className="muted mono">{data.alerts.find(a => a.id === r.alert_id)?.reference}</small></td>
                         <td><Badge value={r.status} /></td>
                         <td>{waiting(r.created_at)}</td>
                         <td>{t('owner')}</td>

@@ -2,8 +2,9 @@ import { Link2 } from 'lucide-react';
 import { sharedAttributes, linkedWithin } from '@/lib/tx-tools';
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { CreditCard, Users } from 'lucide-react';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { CreditCard, UserRound, Users } from 'lucide-react';
+import { useClientQuery } from '@/lib/use-client-query';
 import { useI18n, currency, dateLabel } from '@/lib/i18n';
 import { deskQuery, txQuery } from '@/lib/desk.queries';
 import { sharedCards, sharedPeople } from '@/lib/tx-tools';
@@ -17,7 +18,7 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
   const { data } = useSuspenseQuery(deskQuery(demo));
   const [focus, setFocus] = useState<string | null>(null);
   const startStory = useStartTour('story');
-  const tx = useQuery(txQuery(demo));
+  const tx = useClientQuery(txQuery(demo));
   const [win, setWin] = useState(30);
   const allCards = sharedCards(tx.data ?? []);
   const cards = win ? allCards.filter((c) => linkedWithin(tx.data ?? [], c.card, win)) : allCards;
@@ -34,6 +35,9 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
   const H = Math.max(nodes.length, links.length) * 44 + 20;
   const offL = ((Math.max(nodes.length, links.length) - nodes.length) * 44) / 2;
   const offR = ((Math.max(nodes.length, links.length) - links.length) * 44) / 2;
+  const short = (s: string, max: number) => (s.length > max ? s.slice(0, max - 1).trimEnd() + '…' : s);
+  const linkLabel = (l: (typeof links)[number]) => (l.kind === 'card' ? cardLabel(l.id) : l.kind === 'attr' ? `${t('attr_' + l.id.split(':')[0])} ${l.id.split(':').slice(1).join(':')}` : l.id);
+  const LinkIcon = { card: CreditCard, attr: Link2, person: UserRound };
   const cardLabel = (id: string) => `${t('net_card')} ••••${id.slice(-4)}`;
   const touches = (l: (typeof links)[number]) => focus === null || l.id === focus || l.ms.includes(focus);
   const lit = (id: string) => focus === null || id === focus || links.some((l) => (l.id === focus && l.ms.includes(id)) || (l.ms.includes(focus) && (l.id === id || l.ms.includes(id))));
@@ -50,24 +54,25 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
               l.ms.map((mId) => {
                 const j = nodes.indexOf(mId);
                 const y1 = 30 + offR + i * 44, y2 = 30 + offL + j * 44;
-                return <path key={l.id + mId} d={`M 520 ${y1} C 400 ${y1}, 340 ${y2}, 230 ${y2}`} className={`net-edge ${l.kind} ${touches(l) && (focus === null || l.id === focus || mId === focus || l.ms.includes(focus)) ? 'on' : 'off'}`} />;
+                return <path key={l.id + mId} d={`M 470 ${y1} C 370 ${y1}, 330 ${y2}, 230 ${y2}`} className={`net-edge ${l.kind} ${touches(l) && (focus === null || l.id === focus || mId === focus || l.ms.includes(focus)) ? 'on' : 'off'}`} />;
               }),
             )}
             {nodes.map((id, j) => (
               <g key={id} transform={`translate(20 ${16 + offL + j * 44})`} className={`net-g ${lit(id) ? 'on' : 'off'} ${focus === id ? 'picked' : ''}`} onClick={() => pick(id)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(id); } }} aria-pressed={focus === id}>
-                <title>{name(id)?.legal_name} · {name(id)?.reference}</title>
+                <title>{`${name(id)?.legal_name ?? ''} · ${name(id)?.reference ?? ''}`}</title>
                 <rect width="210" height="28" rx="7" className={`net-node merchant risk-${name(id)?.risk ?? 'low'}`} />
                 <circle cx="14" cy="14" r="4" className={`net-dot risk-${name(id)?.risk ?? 'low'}`} />
-                <text x="26" y="18">{(name(id)?.legal_name ?? '').slice(0, 24)}</text>
+                <text x="26" y="18">{short(name(id)?.legal_name ?? '', 26)}</text>
               </g>
             ))}
-            {links.map((l, i) => (
-              <g key={l.id} transform={`translate(520 ${16 + offR + i * 44})`} className={`net-g ${lit(l.id) ? 'on' : 'off'} ${focus === l.id ? 'picked' : ''}`} onClick={() => pick(l.id)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(l.id); } }} aria-pressed={focus === l.id}>
-                <title>{l.kind === 'card' ? l.id : l.id}</title>
-                <rect width="220" height="28" rx="14" className={`net-node ${l.kind}`} />
-                <text x="12" y="18">{(l.kind === 'card' ? '💳 ' + cardLabel(l.id) : l.kind === 'attr' ? '🔗 ' + t('attr_' + l.id.split(':')[0]) + ' ' + l.id.split(':').slice(1).join(':').slice(0, 16) : '👤 ' + l.id.slice(0, 24)) + ` · ${l.ms.length}`}</text>
+            {links.map((l, i) => { const Icon = LinkIcon[l.kind]; return (
+              <g key={l.id} transform={`translate(470 ${16 + offR + i * 44})`} className={`net-g ${lit(l.id) ? 'on' : 'off'} ${focus === l.id ? 'picked' : ''}`} onClick={() => pick(l.id)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(l.id); } }} aria-pressed={focus === l.id}>
+                <title>{linkLabel(l)}</title>
+                <rect width="270" height="28" rx="14" className={`net-node ${l.kind}`} />
+                <Icon x="11" y="7" width="14" height="14" className="net-icon" />
+                <text x="32" y="18">{`${short(linkLabel(l), 32)} · ${l.ms.length}`}</text>
               </g>
-            ))}
+            ); })}
           </svg>
           {focused && <div className="net-focus"><strong>{focused.legal_name}</strong> <small className="muted">{focused.reference} · {t(focused.risk)}</small> <Link className="button secondary small" to={demo ? '/cases/$id' : '/desk/cases/$id'} params={{ id: focused.id }} search={{ tab: 'monitoring' }}>{t('net_openCase')}</Link></div>}
         </Panel>
@@ -79,7 +84,7 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
               <div key={a.kind + a.value} className="net-row">
                 <Link2 size={15} />
                 <div>
-                  <strong>{t('attr_' + a.kind)} <small className="mono muted">{a.value}</small>{a.exited.length > 0 && <span className="badge risk-high"> {t('attr_exited')}</span>}</strong>
+                  <strong>{t('attr_' + a.kind)} <small className="mono muted">{a.value}</small>{a.exited.length > 0 && <span className="badge risk-high">{t('attr_exited')}</span>}</strong>
                   <small>{fill(t('attr_line'), { n: a.merchantIds.length })}</small>
                   <div className="chips">{a.merchantIds.map((id) => <span key={id} className="chip-wrap">{caseLink(id)}{a.exited.includes(id) && <span className="badge risk-high">{t('attr_declined_tag')}</span>}</span>)}</div>
                 </div>
@@ -89,7 +94,6 @@ export function NetworkPage({ demo = true }: { demo?: boolean }) {
         )}
         <p className="muted mt-4">{t('attr_note')}</p>
       </Panel>
-      <div className="mt-6" />
       <Panel title={t('net_cards')} subtitle={tx.isLoading ? t('loading') : String(cards.length)} action={<label className="inline-field">{t('win_label')}<select value={win} onChange={(e) => setWin(Number(e.target.value))}>{[7, 30, 90, 0].map((d) => <option key={d} value={d}>{d ? fill(t('win_days'), { n: d }) : t('win_all')}</option>)}</select></label>}>
         {cards.length === 0 && !tx.isLoading && <Empty text={t('em_netCards')} />}
         <div className="net-list">

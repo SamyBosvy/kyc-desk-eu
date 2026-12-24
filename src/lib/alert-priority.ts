@@ -1,3 +1,5 @@
+import { isPastDue } from '@/lib/deadlines';
+
 // Explainable alert priority: a base score from the rule, then named factors that raise or lower it.
 // Shown in the queue with its reasons so the analyst can see why one alert comes before another.
 type Alert = { id: string; merchant_id: string; rule: string; score: number; status: string; sla_due: string; created_at: string };
@@ -18,7 +20,7 @@ export function alertPriority(a: Alert, ctx: { merchants: Merchant[]; alerts: Al
   const sibling = ctx.alerts.filter((x) => x.id !== a.id && x.merchant_id === a.merchant_id && Math.abs(new Date(x.created_at).getTime() - new Date(a.created_at).getTime()) <= 30 * DAY);
   if (sibling.length) factors.push({ key: 'pf_siblings', delta: Math.min(15, sibling.length * 5) });
   if (sibling.some((x) => x.status === 'escalated' || x.status === 'report')) factors.push({ key: 'pf_sibling_escalated', delta: 10 });
-  if (OPEN.includes(a.status) && new Date(a.sla_due) < ctx.now) factors.push({ key: 'pf_overdue', delta: 10 });
+  if (OPEN.includes(a.status) && isPastDue(a.sla_due, ctx.now)) factors.push({ key: 'pf_overdue', delta: 10 });
   const start = typeof facts['relationship_established_at'] === 'string' ? (facts['relationship_established_at'] as string) : m?.created_at;
   const ageDays = start ? (ctx.now.getTime() - new Date(start).getTime()) / DAY : 0;
   if (ageDays < 90) factors.push({ key: 'pf_new', delta: 5 });

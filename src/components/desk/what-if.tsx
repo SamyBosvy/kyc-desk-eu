@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { FlaskConical, Play } from 'lucide-react';
+import { useClientQuery } from '@/lib/use-client-query';
 import { useI18n } from '@/lib/i18n';
 import { deskQuery, txQuery } from '@/lib/desk.queries';
 import { whatIf } from '@/lib/tx-tools';
@@ -22,7 +23,7 @@ const EDITABLE: Record<string, (keyof RuleParameters)[]> = {
 export function WhatIf({ demo }: { demo: boolean }) {
   const { t } = useI18n();
   const { data } = useSuspenseQuery(deskQuery(demo));
-  const tx = useQuery(txQuery(demo));
+  const tx = useClientQuery(txQuery(demo));
   const config = useConfiguration(demo);
   const rules = (config.data?.rules ?? []) as { code: string; enabled: boolean; parameters: RuleParameters }[];
   const [code, setCode] = useState('structuring');

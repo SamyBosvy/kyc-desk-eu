@@ -16,7 +16,7 @@ export function AlertChart({txs, threshold}: {txs: Tx[]; threshold?: number | nu
   const x = (ms: number) => L + ((ms - t0) / span) * (W - L - R);
   const y = (v: number) => T + (1 - v / maxAmount) * (H - T - B);
   const barW = Math.max(3, Math.min(14, (W - L - R) / (txs.length * 1.6)));
-  const colour = (type: string) => (type === 'card_payment' ? 'var(--chart-payment, #3730A3)' : type === 'payout' ? 'var(--chart-payout, #475569)' : 'var(--chart-refund, #D97706)');
+  const colour = (type: string) => (type === 'card_payment' ? 'var(--primary)' : type === 'payout' ? 'var(--muted-foreground)' : 'var(--warning)');
   const mid = t0 + span / 2;
   const total = txs.reduce((n, tx) => n + tx.amount, 0);
   const types = [...new Set(txs.map(tx => tx.type))];
@@ -29,8 +29,8 @@ export function AlertChart({txs, threshold}: {txs: Tx[]; threshold?: number | nu
         <text x={L - 8} y={y(maxAmount / 1.1)} textAnchor="end" dominantBaseline="middle" fontSize={11} fill="currentColor" opacity={0.7}>{currency(Math.round(maxAmount / 1.1), language)}</text>
         {threshold ? (
           <g>
-            <line x1={L} x2={W - R} y1={y(threshold)} y2={y(threshold)} stroke="#DC2626" strokeDasharray="5 4" />
-            <text x={W - R} y={y(threshold) - 6} textAnchor="end" fontSize={11} fill="#DC2626">{t('chartThreshold')} {currency(threshold, language)}</text>
+            <line x1={L} x2={W - R} y1={y(threshold)} y2={y(threshold)} stroke="var(--danger)" strokeDasharray="5 4" />
+            <text x={W - R} y={y(threshold) - 6} textAnchor="end" fontSize={11} fill="var(--danger)">{t('chartThreshold')} {currency(threshold, language)}</text>
           </g>
         ) : null}
         {txs.map((tx, i) => {

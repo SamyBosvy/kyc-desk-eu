@@ -1,8 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { LockKeyhole } from 'lucide-react';
 import { getConfiguration } from '@/lib/actions.functions';
 import { getDemoConfiguration } from '@/lib/desk.functions';
+import { useClientQuery } from '@/lib/use-client-query';
 import { useI18n, currency } from '@/lib/i18n';
 import { fill } from '@/lib/alert-explain';
 import { percent, ruleText, sortRules } from '@/lib/config-text';
@@ -12,7 +11,7 @@ import { Panel, Notice, Badge } from './primitives';
 export function useConfiguration(demo: boolean) {
   const demoFn = useServerFn(getDemoConfiguration);
   const privateFn = useServerFn(getConfiguration);
-  return useQuery({ queryKey: ['configuration', demo ? 'demo' : 'private'], queryFn: () => (demo ? demoFn() : privateFn()) });
+  return useClientQuery({ queryKey: ['configuration', demo ? 'demo' : 'private'], queryFn: () => (demo ? demoFn() : privateFn()) });
 }
 
 /** Read-only view of the live workspace configuration for the demo and for non-owners. */
@@ -49,7 +48,6 @@ export function ConfigSummary({ demo }: { demo: boolean }) {
         ))}
         <div className="mt-4">
           <Notice>
-            <LockKeyhole size={14} />
             {t('unavailable')}
           </Notice>
         </div>
