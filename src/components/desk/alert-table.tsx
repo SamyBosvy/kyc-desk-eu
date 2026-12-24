@@ -28,12 +28,16 @@ export function AlertTable({ demo, rows, merchants, alerts, hits, rules, now, so
   const roleFn = useServerFn(getMyRole);
   const role = useQuery({ queryKey: ['my-role'], queryFn: () => roleFn(), enabled: !demo, staleTime: 300000 }).data;
   const approver = demo || (!!role && ['owner', 'reviewer'].includes(role.role));
-  const list = sort === 'priority' ? [...rows].sort((x, y) => (prio.get(y.id)!.score - prio.get(x.id)!.score) * (dir === 'asc' ? -1 : 1)) : sorted(rows);
+  // Finished alerts need no triage: they stay below the open ones whatever their score.
+  const finished = (a: A) => ['closed', 'report'].includes(a.status);
+  const list = sort === 'priority' ? [...rows].sort((x, y) => Number(finished(x)) - Number(finished(y)) || (prio.get(y.id)!.score - prio.get(x.id)!.score) * (dir === 'asc' ? -1 : 1)) : sorted(rows);
   const groups = useMemo(() => {
     if (!grouped) return [{ key: '', items: list }];
     const by = new Map<string, A[]>();
+    // A merchant ranks by its open alerts; one with only finished alerts comes last.
+    const top = (items: A[]) => Math.max(-1, ...items.filter((a) => !finished(a)).map((a) => prio.get(a.id)!.score));
     for (const a of list) by.set(a.merchant_id, [...(by.get(a.merchant_id) ?? []), a]);
-    return [...by].map(([key, items]) => ({ key, items })).sort((x, y) => Math.max(...y.items.map((a) => prio.get(a.id)!.score)) - Math.max(...x.items.map((a) => prio.get(a.id)!.score)));
+    return [...by].map(([key, items]) => ({ key, items })).sort((x, y) => top(y.items) - top(x.items));
   }, [grouped, list, prio]);
   const openIds = rows.filter((a) => a.status === 'open').map((a) => a.id);
   // Only boxes still visible and open count: a filter, sort or page change never closes hidden alerts.
@@ -58,7 +62,7 @@ export function AlertTable({ demo, rows, merchants, alerts, hits, rules, now, so
     return (
       <tr key={a.id} className={sel.includes(a.id) ? 'row-picked' : ''}>
         <td className="pick-cell">{openIds.includes(a.id) && <input type="checkbox" aria-label={`${t('bulk_pick')} ${a.reference}`} checked={sel.includes(a.id)} onChange={() => toggle(a.id)} />}</td>
-        <td><Link className="merchant-cell" to={demo ? '/monitoring/$id' : '/desk/monitoring/$id'} params={{ id: a.id }}><span className={`merchant-symbol symbol-${tileTone(a.merchant_id)}`}><Activity size={16} /></span><span><strong>{m?.legal_name}</strong><small>{a.reference}{muted && <span className={`badge ${muted.state === 'active' ? '' : 'risk-medium'}`} title={localText(muted.mute.reason, language)}> <BellOff size={11} /> {muted.state === 'active' ? `${t('muted_until')} ${dateLabel(muted.mute.until, language)}` : t('mute_expired')}</span>}</small></span></Link></td>
+        <td><Link className="merchant-cell" to={demo ? '/monitoring/$id' : '/desk/monitoring/$id'} params={{ id: a.id }}><span className={`merchant-symbol symbol-${tileTone(a.merchant_id)}`}><Activity size={16} /></span><span><strong>{m?.legal_name}</strong><small>{a.reference}{muted && ' '}{muted && <span className={`badge ${muted.state === 'active' ? '' : 'risk-medium'}`} title={localText(muted.mute.reason, language)}><BellOff size={11} /> {muted.state === 'active' ? `${t('muted_until')} ${dateLabel(muted.mute.until, language)}` : t('mute_expired')}</span>}</small></span></Link></td>
         <td>{t(a.rule)}</td>
         <td><span className={`badge prio risk-${p.score >= 75 ? 'high' : p.score >= 50 ? 'medium' : 'low'}`} title={`${t('prio_base')} ${Math.round(a.score * 0.7)}\n${why}`}>{pct(p.score)}</span><div className="prio-why">{p.factors.slice(0, 2).map((f) => <small key={f.key} className={f.delta > 0 ? 'up' : 'down'}>{f.delta > 0 ? '▲' : '▼'} {t(f.key)}</small>)}</div></td>
         <td><Badge value={a.status} /></td>

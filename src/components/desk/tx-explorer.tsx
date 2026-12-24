@@ -1,7 +1,7 @@
 import { txType } from '@/lib/tx-type';
 import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { Download, Search } from 'lucide-react';
+import { useClientQuery } from '@/lib/use-client-query';
 import { useI18n, currency } from '@/lib/i18n';
 import { txForQuery } from '@/lib/desk.queries';
 import { filterTx, monthlyTotals, toCsv, type TxFilter } from '@/lib/tx-tools';
@@ -12,7 +12,7 @@ import { Panel } from './primitives';
 /** Every transaction of one merchant, with filters, monthly totals against the declared volume and CSV export. */
 export function TxExplorer({ merchantId, reference, declared, demo, live = true }: { merchantId: string; reference: string; declared: number; demo: boolean; live?: boolean }) {
   const { t, language } = useI18n();
-  const q = useQuery(txForQuery(demo, [merchantId]));
+  const q = useClientQuery(txForQuery(demo, [merchantId]));
   const all = useMemo(() => (q.data ?? []).filter((x) => x.merchant_id === merchantId), [q.data, merchantId]);
   const [f, setF] = useState<TxFilter>({ type: '', country: '', card: '' });
   const [shown, setShown] = useState(25);

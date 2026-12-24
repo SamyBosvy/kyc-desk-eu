@@ -19,7 +19,7 @@ export function ModelCards({ demo }: { demo: boolean }) {
   const pct = (n: number) => (language === 'fr' ? `${n} %` : `${n}%`);
   return (
     <Panel title={t('mc2_title')} subtitle={t('mc2_sub')}>
-      <div className="card-grid">
+      <div className="card-grid panel-pad">
         {RULES.map((code) => {
           const r = rules.find((x) => x.code === code);
           const al = data.alerts.filter((a) => a.rule === code);

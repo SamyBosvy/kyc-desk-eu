@@ -129,3 +129,6 @@ use the editor.
 - The private desk sidebar links the audit log (/desk/audit, key 'journal'); the demo has no audit page.
 - Sign-up is also refused in the database: the refuse_uninvited_signup trigger (migration 0001, BEFORE INSERT on auth.users) raises INVITE_REQUIRED for any email not on allowed_emails. It only refuses; roles and profiles are still written by registerInvitedAccount. Why: the public key is in every browser, so a direct Auth API sign-up must be blocked by the database, not the page.
 - Search: only /about is indexed (index, follow + canonical, listed in public/sitemap.xml). Every other page inherits noindex from __root (the deepest route's robots tag wins). robots.txt allows crawling so crawlers can read those noindex tags.
+- Deadlines are calendar days: use isPastDue / overdueCases / overdueAlerts / casesDueSoon (src/lib/deadlines.ts) everywhere, never compare timestamps.
+- Queries that are not prefetched by a loader go through useClientQuery (src/lib/use-client-query.ts) so the first client render matches the server; every list read in desk.functions.ts ends with a fixed order (ties broken by id) for the same reason.
+- Show computed figures with figure() (src/lib/i18n.tsx): French uses a decimal comma and a space before %.

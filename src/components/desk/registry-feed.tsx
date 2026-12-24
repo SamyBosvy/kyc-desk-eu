@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
 import { Radio } from 'lucide-react';
+import { useClientQuery } from '@/lib/use-client-query';
 import { useI18n, dateLabel } from '@/lib/i18n';
 import { localText } from '@/lib/demo-fr';
 import { DEMO_EVENTS, EVENT_SCOPE, pairEvents, type RegistryEvent } from '@/lib/registry-events';
@@ -18,7 +19,7 @@ export function RegistryFeed({ merchants, demo }: { merchants: Merchant[]; demo:
   const qc = useQueryClient();
   const nav = useNavigate();
   const fetchEvents = useServerFn(getRegistryEvents);
-  const q = useQuery({ queryKey: ['registry-events', demo], queryFn: async () => (demo ? DEMO_EVENTS : pairEvents(await fetchEvents())), staleTime: 30000 });
+  const q = useClientQuery({ queryKey: ['registry-events', demo], queryFn: async () => (demo ? DEMO_EVENTS : pairEvents(await fetchEvents())), staleTime: 30000 });
   const events = q.data ?? [];
   const [open, setOpen] = useState<string | null>(null);
   const [note, setNote] = useState('');

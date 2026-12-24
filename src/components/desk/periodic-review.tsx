@@ -1,8 +1,9 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
 import { RefreshCw, History } from 'lucide-react';
+import { useClientQuery } from '@/lib/use-client-query';
 import { useI18n, currency } from '@/lib/i18n';
 import { caseQuery, deskQuery } from '@/lib/desk.queries';
 import { openReviews } from '@/lib/trends';
@@ -14,7 +15,7 @@ import { Panel } from './primitives';
 /** On a live relationship: open its periodic review as a new case. */
 export function StartReviewButton({ id, demo }: { id: string; demo: boolean }) {
   const { t } = useI18n();
-  const desk = useQuery(deskQuery(demo));
+  const desk = useClientQuery(deskQuery(demo));
   const open = desk.data ? openReviews(desk.data.merchants as { id: string; reference: string; status: string; sla_due?: string; facts?: unknown }[]).get(id) : undefined;
   const navigate = useNavigate();
   const start = useServerFn(startPeriodicReview);
@@ -31,7 +32,7 @@ export function StartReviewButton({ id, demo }: { id: string; demo: boolean }) {
 export function PreviousReview({ facts, merchant, people, demo }: { facts: Record<string, unknown>; merchant: { risk: string; expected_volume: number | string }; people: { full_name: string; roles?: string[] | null; pep?: string | null }[]; demo: boolean }) {
   const { t, language } = useI18n();
   const prevId = typeof facts['previous_case_id'] === 'string' ? (facts['previous_case_id'] as string) : null;
-  const prev = useQuery({ ...caseQuery(prevId ?? '', demo), enabled: !!prevId });
+  const prev = useClientQuery({ ...caseQuery(prevId ?? '', demo), enabled: !!prevId });
   if (!prevId) return null;
   const changes = reviewChanges({ risk: facts['previous_risk'] as string | undefined, volume: facts['previous_volume'] as number | undefined }, merchant, prev.data ? (prev.data.persons as { full_name: string; pep?: string | null }[]) : null, people);
   const value = (k: string, v: string) => (k === 'from' || k === 'to') && /^\d+$/.test(v) ? currency(Number(v), language) : /^(low|medium|high)$/.test(v) ? t(v) : v;

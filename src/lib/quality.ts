@@ -1,6 +1,7 @@
 // Second-line tools: QA sampling of closed work, ops metrics and rule backtesting.
 // Everything here is pure so the demo and the private desk compute the same numbers.
 import { detectMonitoring, type RuleParameters, type SyntheticTransaction } from './monitoring-engine';
+import { isPastDue } from './deadlines';
 import { relationshipStart } from './tx-tools';
 
 export type QaTarget = { type: 'case' | 'alert'; id: string; reference: string; label: string; analyst: string; closedAt: string; reason: 'random' | 'report' | 'override' | 'late' | 'deadline' };
@@ -91,7 +92,7 @@ export function opsMetrics(input: { merchants: M[]; alerts: A[]; decisions: D[];
   });
   return {
     timeToDisposition: disposed.length ? +(disposed.reduce((s, a) => s + days(a.created_at, a.disposed_at!), 0) / disposed.length).toFixed(1) : 0,
-    slaBreachRate: open.length + openAlerts.length ? Math.round(((open.filter((m) => new Date(m.sla_due) < now).length + openAlerts.filter((a) => new Date(a.sla_due) < now).length) / (open.length + openAlerts.length)) * 100) : 0,
+    slaBreachRate: open.length + openAlerts.length ? Math.round(((open.filter((m) => isPastDue(m.sla_due, now)).length + openAlerts.filter((a) => isPastDue(a.sla_due, now)).length) / (open.length + openAlerts.length)) * 100) : 0,
     ageBuckets,
     rules,
     analysts,

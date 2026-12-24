@@ -6,7 +6,8 @@ import { toast } from 'sonner';
 import { ShieldCheck, Gauge, FlaskConical, X, Database } from 'lucide-react';
 import { QueryLibrary } from './query-library';
 import { deskQuery, txQuery } from '@/lib/desk.queries';
-import { useI18n, dateLabel } from '@/lib/i18n';
+import { useClientQuery } from '@/lib/use-client-query';
+import { useI18n, dateLabel, figure } from '@/lib/i18n';
 import { deskNow } from '@/lib/clock';
 import { fill } from '@/lib/alert-explain';
 import { DEMO_CHANGES } from '@/lib/demo-rule-changes';
@@ -42,7 +43,7 @@ export function QualityPage({ demo = true, tab = 'qa' }: { demo?: boolean; tab?:
 
 function useReviews(demo: boolean) {
   const fn = useServerFn(getQaReviews);
-  return useQuery({ queryKey: ['qa-reviews', demo], queryFn: async () => (demo ? DEMO_QA_REVIEWS : ((await fn()) as unknown as QaReview[])), staleTime: 30000 });
+  return useClientQuery({ queryKey: ['qa-reviews', demo], queryFn: async () => (demo ? DEMO_QA_REVIEWS : ((await fn()) as unknown as QaReview[])), staleTime: 30000 });
 }
 function useRole(demo: boolean) {
   const fn = useServerFn(getMyRole);
@@ -85,7 +86,7 @@ function QaTab({ demo }: { demo: boolean }) {
                     <td>{s.analyst}</td>
                     <td>{dateLabel(s.closedAt, language)}</td>
                     <td><span className={`badge ${s.reason === 'random' ? '' : 'risk-medium'}`}>{t('q_reason_' + s.reason)}</span></td>
-                    <td>{done.length ? done.map((r, i) => <span key={i} className={`badge ${r.result === 'pass' ? 'risk-low' : 'risk-high'}`}>{t('q_' + r.result)}{r.reopened ? ' · ' + t('q_reopened') : ''}</span>) : <span className="muted">{t('q_todo')}</span>}</td>
+                    <td>{done.length ? <span className="chips">{done.map((r, i) => <span key={i} className={`badge ${r.result === 'pass' ? 'risk-low' : 'risk-high'}`}>{t('q_' + r.result)}{r.reopened ? ' · ' + t('q_reopened') : ''}</span>)}</span> : <span className="muted">{t('q_todo')}</span>}</td>
                     <td><button className="button secondary" onClick={() => setOpen(s)}>{t(done.length ? 'q_add_review' : 'q_review')}</button></td>
                   </tr>
                 );
@@ -104,7 +105,7 @@ function QaTab({ demo }: { demo: boolean }) {
         <Panel title={t('q_calibration')} subtitle={t('q_calibration_sub')}>
           {pairs.length === 0 ? <Empty text={t('em_calibration')} /> : pairs.map((p) => (
             <div key={p.a.target_id} className="rule-row">
-              <h3>{refOf(p.a)} · {p.a.reviewer} / {p.b.reviewer} · <span className={`badge ${p.score >= 90 ? 'risk-low' : 'risk-medium'}`}>{fill(t('q_agree'), { n: String(p.score) })}</span></h3>
+              <h3>{refOf(p.a)} · {p.a.reviewer} / {p.b.reviewer} <span className={`badge ${p.score >= 90 ? 'risk-low' : 'risk-medium'}`}>{fill(t('q_agree'), { n: String(p.score) })}</span></h3>
               <p className="muted">{Object.keys({ ...p.a.items, ...p.b.items }).filter((k) => p.a.items[k] !== p.b.items[k]).map((k) => `${t(k)}: ${t('q_' + (p.a.items[k] ?? 'na'))} ≠ ${t('q_' + (p.b.items[k] ?? 'na'))}`).join(' · ')}</p>
             </div>
           ))}
@@ -113,7 +114,7 @@ function QaTab({ demo }: { demo: boolean }) {
       <div className="full-width">
         <Panel title={t('q_log')}>
           {reviews.length === 0 ? <Empty text={t('em_qa_log')} /> : <div className="timeline">{reviews.map((r, i) => (
-            <div className="timeline-event" key={i}><div><h3>{refOf(r)} · {r.reviewer} · <span className={`badge ${r.result === 'pass' ? 'risk-low' : 'risk-high'}`}>{t('q_' + r.result)}</span></h3>
+            <div className="timeline-event" key={i}><div><h3>{refOf(r)} · {r.reviewer} <span className={`badge ${r.result === 'pass' ? 'risk-low' : 'risk-high'}`}>{t('q_' + r.result)}</span></h3>
               {Object.entries(r.comments).filter(([, v]) => v).map(([k, v]) => <p key={k}><strong>{t(k)}</strong> — {localText(v, language)}</p>)}
               <time>{dateLabel(r.at, language)}</time></div></div>
           ))}</div>}
@@ -171,7 +172,7 @@ function MetricsTab({ demo }: { demo: boolean }) {
   const m = opsMetrics({ merchants: data.merchants as never, alerts: data.alerts as never, decisions: data.decisions as never, reports: data.reports as never, memos: data.memos as never, reviews }, deskNow(demo));
   const max = Math.max(1, ...m.ageBuckets.map((b) => b.n));
   const cards = [
-    ['mi_ttd', `${m.timeToDisposition} ${t('days')}`, 'mi_ttd_f'], ['mi_sla', pct(m.slaBreachRate, language), 'mi_sla_f'], ['mi_override', pct(m.overrideRate, language), 'mi_override_f'],
+    ['mi_ttd', `${figure(m.timeToDisposition, language)} ${t('days')}`, 'mi_ttd_f'], ['mi_sla', pct(m.slaBreachRate, language), 'mi_sla_f'], ['mi_override', pct(m.overrideRate, language), 'mi_override_f'],
     ['mi_ai', pct(m.aiAcceptance, language), 'mi_ai_f'], ['mi_qa', pct(m.qaPassRate, language), 'mi_qa_f'],
   ];
   return (
@@ -181,13 +182,13 @@ function MetricsTab({ demo }: { demo: boolean }) {
         <div className="bar-list">{m.ageBuckets.map((b) => <div key={b.key} className="bar-row"><span>{t(b.key)}</span><i style={{ width: `${(b.n / max) * 100}%` }} /><strong>{b.n}</strong></div>)}</div>
       </Panel>
       <Panel title={t('mi_analysts')} subtitle={t('mi_analysts_sub')}>
-        <table className="desk-table"><thead><tr><th>{t('analyst')}</th><th>{t('mi_closed')}</th><th>{t('mi_per_day')}</th><th>{t('mi_avg')}</th></tr></thead>
-          <tbody>{m.analysts.map((a) => <tr key={a.name}><td>{a.name}</td><td>{a.closed}</td><td>{a.perDay}</td><td>{a.avgDays}</td></tr>)}</tbody></table>
+        <div className="table-scroll"><table className="desk-table"><thead><tr><th>{t('analyst')}</th><th>{t('mi_closed')}</th><th>{t('mi_per_day')}</th><th>{t('mi_avg')}</th></tr></thead>
+          <tbody>{m.analysts.map((a) => <tr key={a.name}><td>{a.name}</td><td>{a.closed}</td><td>{figure(a.perDay, language)}</td><td>{figure(a.avgDays, language)}</td></tr>)}</tbody></table></div>
       </Panel>
       <div className="full-width">
         <Panel title={t('mi_rules')} subtitle={t('mi_rules_sub')}>
-          <table className="desk-table"><thead><tr><th>{t('rule')}</th><th>{t('mi_alerts')}</th><th>{t('mi_escalation')}</th><th>{t('mi_report')}</th></tr></thead>
-            <tbody>{m.rules.map((r) => <tr key={r.rule}><td>{t(r.rule)}</td><td>{r.alerts}</td><td>{pct(r.escalation, language)}</td><td>{pct(r.report, language)}</td></tr>)}</tbody></table>
+          <div className="table-scroll"><table className="desk-table"><thead><tr><th>{t('rule')}</th><th>{t('mi_alerts')}</th><th>{t('mi_escalation')}</th><th>{t('mi_report')}</th></tr></thead>
+            <tbody>{m.rules.map((r) => <tr key={r.rule}><td>{t(r.rule)}</td><td>{r.alerts}</td><td>{pct(r.escalation, language)}</td><td>{pct(r.report, language)}</td></tr>)}</tbody></table></div>
           <p className="muted mt-4">{t('mi_rules_note')}</p>
         </Panel>
       </div>
@@ -203,7 +204,7 @@ function RulesLab({ demo }: { demo: boolean }) {
   const { t, language } = useI18n();
   const qc = useQueryClient();
   const { data } = useSuspenseQuery(deskQuery(demo));
-  const tx = useQuery(txQuery(demo));
+  const tx = useClientQuery(txQuery(demo));
   const config = useConfiguration(demo);
   const role = useRole(demo).data;
   const rules = (config.data?.rules ?? []) as { id: string; code: string; enabled: boolean; parameters: unknown }[];
@@ -284,7 +285,7 @@ function RulesLab({ demo }: { demo: boolean }) {
               <time>{dateLabel(c.at, language)}{c.decided_at ? ' · ' + dateLabel(c.decided_at, language) : ''}</time>
             </div></div>
           ))}</div>}
-          {demo && <Notice>{t('rl_demo_note')}</Notice>}
+          {demo && <div className="panel-pad"><Notice>{t('rl_demo_note')}</Notice></div>}
         </Panel>
       </div>
       <div className="full-width"><ModelCards demo={demo} /></div>

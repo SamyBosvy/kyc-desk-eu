@@ -60,7 +60,6 @@ export function AboutPage() {
             <PlayCircle size={15} />
             {t('aboutDemo')}
           </Link>
-          <div className="flex flex-col items-start gap-2">
             <a href={LOOM_URL} className="button secondary" target="_blank" rel="noreferrer">
               <Video size={15} />
               {t('aboutVideo')}
@@ -69,7 +68,6 @@ export function AboutPage() {
               <Linkedin size={13} />
               {t('aboutLinkedIn')}
             </a>
-          </div>
           <Link to="/auth" className="button ghost">
             <LogIn size={15} />
             {t('aboutSignIn')}
@@ -95,7 +93,7 @@ export function AboutPage() {
       </section>
       <section className="about-section">
         <h2>{t('role_title')}</h2>
-        <p className="muted">{t('role_sub')}</p>
+        <p className="muted about-lead">{t('role_sub')}</p>
         <div className="about-grid three">
           {[['rqa', startQa], ['rtm', startTm], ['rmlro', startMlro]].map(([k, go]) => (
             <article key={k as string} className="about-card">

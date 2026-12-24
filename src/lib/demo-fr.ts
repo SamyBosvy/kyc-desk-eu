@@ -1,3 +1,5 @@
+import { plainCountryText } from './country';
+
 // French versions of the English text stored in the demo data (audit notes, risk overrides,
 // approval conditions, EDD answers). Text the user types on their own desk is shown as typed.
 const FR: Record<string, string> = {
@@ -12,7 +14,7 @@ const FR: Record<string, string> = {
   'Review memo drafted: payout hold until the owners explain the shared cards and the refunds.': 'Note de revue rédigée\u202f: blocage des reversements jusqu’à ce que les bénéficiaires expliquent les cartes communes et les remboursements.',
   'Event-driven review opened after mule-pattern alert ALT-2026-007: risk raised to high, payout hold recommended pending the report validation.': 'Revue déclenchée par l’alerte «\u202fmule\u202f» ALT-2026-007\u202f: risque relevé à élevé, blocage des reversements recommandé dans l’attente de la validation de la déclaration.',
   'Review memo drafted: keep the payout hold and complete enhanced due diligence before deciding on the relationship.': 'Note de revue rédigée\u202f: maintenir le blocage des reversements et terminer la vigilance renforcée avant de décider de la relation.',
-  'Eight payments from fictional high-risk country ZZ, on the configured synthetic corridor list.': 'Huit paiements en provenance du pays fictif à haut risque ZZ, inscrit sur la liste des corridors configurée.',
+  'Eight payments from fictional high-risk country ZZ, on the configured synthetic corridor list.': 'Huit paiements en provenance du pays fictif à haut risque, inscrit sur la liste des corridors configurée.',
   'Three EUR 20,000 receipts followed by EUR 19,000 payouts within 24 hours, repeated within 30 days.': 'Trois encaissements de 20 000 € suivis de reversements de 19 000 € sous 24 h, répétés sur 30 jours.',
   'Independent fictional reviewer, distinct from preparer, verified evidence and confirmed the documented outcome. No automated decision.': 'Un validateur fictif indépendant, distinct de l’analyste ayant préparé le dossier, a vérifié les pièces et confirmé la décision documentée. Aucune décision automatisée.',
   'Complete sourced fictional report drafted from 28 linked transactions, case evidence and documented media searches.': 'Projet de déclaration fictif complet et sourcé, rédigé à partir de 28 opérations liées, des pièces du dossier et des recherches presse documentées.',
@@ -21,7 +23,7 @@ const FR: Record<string, string> = {
   'Submitted to a distinct fictional compliance owner for independent validation.': 'Soumis pour validation indépendante à un responsable LCB-FT fictif, distinct de l’auteur.',
   'Six near-threshold payments; separate fictional wholesale invoices explain the pattern; independently closed.': 'Six paiements proches du seuil ; des factures de gros fictives distinctes expliquent le schéma ; clôture indépendante.',
   'Six payments of EUR 9,200–9,700 within a seven-day window; economic explanation requested.': 'Six paiements de 9 200 à 9 700 € sur sept jours ; explication économique demandée.',
-  'Eight ZZ-origin payments; identify purpose and supporting synthetic evidence.': 'Huit paiements en provenance de ZZ ; établir leur objet et les justificatifs.',
+  'Eight ZZ-origin payments; identify purpose and supporting synthetic evidence.': 'Huit paiements en provenance du pays fictif à haut risque ; établir leur objet et les justificatifs.',
   'Distinct fictional compliance owner independently verified every section and source. Validated training draft retained; no real report filed.': 'Un responsable LCB-FT fictif, distinct de l’auteur, a vérifié chaque section et chaque source. Projet de formation validé et conservé ; aucune déclaration réelle transmise.',
   'November volume EUR 289,500 versus EUR 75,000 expected; no seasonal or contractual explanation.': 'Volume de novembre de 289 500 € pour 75 000 € attendus ; aucune explication saisonnière ou contractuelle.',
   'Unexplained synthetic activity escalated for human compliance-owner review; no real filing.': 'Activité fictive inexpliquée transmise au responsable LCB-FT pour examen ; aucune déclaration réelle.',
@@ -75,10 +77,10 @@ const FR: Record<string, string> = {
 export function localText(text: string | null | undefined, language: string): string {
   const v = (text ?? '').trim();
   const parts = v.split(' / ');
-  if (parts.length === 2 && parts[0] && parts[1]) return language === 'fr' ? parts[1] : parts[0];
+  if (parts.length === 2 && parts[0] && parts[1]) return language === 'fr' ? parts[1].replace(/ ([:;?!])/g, '\u202f$1') : parts[0];
   if (language === 'fr' && FR[v]) return FR[v]!;
   // Stored press-search terms end with a fixed English phrase.
   if (language === 'fr' && v.endsWith(' + beneficial owners')) return v.replace(/ \+ beneficial owners$/, ' + bénéficiaires effectifs');
   if (language === 'fr' && v.endsWith(' (synthetic mailing address)')) return v.replace(/ \(synthetic mailing address\)$/, ' (adresse postale fictive)');
-  return v;
+  return language === 'en' ? plainCountryText(v, language) : v;
 }
